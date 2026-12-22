@@ -11,3 +11,5 @@
 - [x] Bloco C: varredura de fotos em celular e desktop
 - [x] Organização de pastas por arrasto com encaixe preciso
 - [x] Página de Estatísticas gerais (todos os tempos, por time e jogadores por campeonato)
+
+- [x] Selected security fixes: sharing, statistics, SolaraHub and screenshots; verified and findings updated

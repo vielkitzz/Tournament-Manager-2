@@ -1,109 +1,35 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
-
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-};
+import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { AccessError, callerClient, requireLinkedClub, solaraRequest } from "../_shared/solaraAccess.ts";
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") {
-    return new Response("ok", { headers: corsHeaders });
-  }
-
+  const reply = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  if (req.method !== "POST") return reply({ error: "Method not allowed" }, 405);
   try {
-    const { teamId, solarahub_club_id } = await req.json();
-
-    if (!teamId || !solarahub_club_id) {
-      return new Response(JSON.stringify({ error: "teamId e solarahub_club_id são obrigatórios" }), {
-        status: 400,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
-
-    const tm2Url = Deno.env.get("SUPABASE_URL")!;
-    const tm2AnonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
-    const tm2ServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-
-    // 1. Cliente de AUTENTICAÇÃO
-    // Usa o token da requisição apenas para checar quem é o usuário logado.
-    const tm2AuthClient = createClient(tm2Url, tm2AnonKey, {
-      global: { headers: { Authorization: req.headers.get("Authorization")! } },
-    });
-
-    const {
-      data: { user },
-      error: userError,
-    } = await tm2AuthClient.auth.getUser();
-    if (userError || !user) throw new Error("Usuário não autenticado no TM2");
-
-    // 2. Cliente ADMIN
-    // Isolado: NÃO repassa o header do usuário. Isso garante o Bypass absoluto do RLS.
-    const tm2AdminClient = createClient(tm2Url, tm2ServiceKey, {
-      auth: {
-        autoRefreshToken: false,
-        persistSession: false,
-      },
-    });
-
-    // 3. Cliente SolaraHub
-    const solaraUrl = Deno.env.get("SOLARAHUB_URL")!;
-    const solaraKey = Deno.env.get("SOLARAHUB_ANON_KEY")!;
-    const solaraClient = createClient(solaraUrl, solaraKey);
-
-    // 4. Busca os jogadores no SolaraHub
-    const { data: solaraPlayers, error: fetchError } = await solaraClient
-      .from("players")
-      .select("*")
-      .eq("club_id", solarahub_club_id);
-
+    const client = callerClient(req);
+    const parsed = solaraRequest.required({ teamId: true }).safeParse(await req.json().catch(() => null));
+    if (!parsed.success) return reply({ error: "Invalid request", fields: parsed.error.flatten().fieldErrors }, 400);
+    const access = await requireLinkedClub(client, parsed.data.solarahub_club_id, parsed.data.teamId);
+    const solara = createClient(Deno.env.get("SOLARAHUB_URL")!, Deno.env.get("SOLARAHUB_ANON_KEY")!);
+    const { data: source, error: fetchError } = await solara.from("players").select("*").eq("club_id", access.clubId);
     if (fetchError) throw fetchError;
-
-    if (!solaraPlayers || solaraPlayers.length === 0) {
-      return new Response(JSON.stringify({ success: true, message: "Nenhum jogador encontrado", players: [] }), {
-        status: 200,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
-
-    // 5. Formata os jogadores para a tabela do TM2
-    const playersToInsert = solaraPlayers.map((p: any) => ({
-      user_id: user.id,
-      team_id: teamId,
-      master_player_id: p.id,
-      name: p.name,
-      nationality: p.nationality,
-      position: p.position,
-      age: p.age,
-      shirt_number: p.shirt_number,
-      skill: p.habilidade ?? 70,
-      photo_url: p.photo_url,
-      season_year: p.season_year,
+    if (!source?.length) return reply({ success: true, message: "Nenhum jogador encontrado", players: [], imported: 0 });
+    // Match existing rows only inside this owner's team; never upsert by a global master ID.
+    const { data: existing, error: existingError } = await client.from("players").select("id, master_player_id").eq("team_id", access.teamId).eq("user_id", access.user.id);
+    if (existingError) throw existingError;
+    const byMaster = new Map((existing || []).map((p: any) => [p.master_player_id, p.id]));
+    const players = source.map((p: any) => ({
+      id: byMaster.get(p.id) || crypto.randomUUID(), user_id: access.user.id, team_id: access.teamId,
+      master_player_id: p.id, name: p.name, nationality: p.nationality, position: p.position,
+      age: p.age, shirt_number: p.shirt_number, skill: p.habilidade ?? 70, photo_url: p.photo_url, season_year: p.season_year,
     }));
-
-    // 6. UPSERT com o ADMIN CLIENT
-    // O Supabase irá ignorar o RLS e escrever diretamente no banco.
-    const { data: insertedPlayers, error: insertError } = await tm2AdminClient
-      .from("players")
-      .upsert(playersToInsert, { onConflict: "master_player_id" })
-      .select();
-
+    const { data: imported, error: insertError } = await client.from("players").upsert(players, { onConflict: "id" }).select();
     if (insertError) throw insertError;
-
-    return new Response(
-      JSON.stringify({
-        success: true,
-        players: insertedPlayers,
-        imported: insertedPlayers?.length ?? 0, // ← isso faltava
-      }),
-      {
-        status: 200,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      },
-    );
-  } catch (err: any) {
-    return new Response(JSON.stringify({ error: err.message }), {
-      status: 500,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
+    return reply({ success: true, players: imported, imported: imported?.length ?? 0 });
+  } catch (error) {
+    if (error instanceof AccessError) return reply({ error: error.message }, error.status);
+    console.error("Squad import failed");
+    return reply({ error: "Unable to import squad" }, 500);
   }
 });

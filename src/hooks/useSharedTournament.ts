@@ -110,7 +110,14 @@ export function useSharedTournament(token: string | undefined): SharedTournament
   const fetchData = useCallback(async () => {
     if (!token) { setError(true); setLoading(false); return; }
 
+    setLoading(true);
+    setError(false);
+    setTournament(null);
+    setTeams([]);
+    setTeamHistories([]);
+    setRole(null);
     try {
+      // The RPC checks visibility and verified caller identity before returning data.
       const { data, error: rpcErr } = await (supabase as any).rpc("get_shared_tournament_full", { p_token: token });
 
       if (rpcErr || !data) {

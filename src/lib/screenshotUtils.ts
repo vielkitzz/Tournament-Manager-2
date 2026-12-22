@@ -14,16 +14,18 @@ function escapeHtml(v: string) {
   return v.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c] as string));
 }
 
-function collectHeadStyles(): string {
-  const parts: string[] = [];
-  document.querySelectorAll('link[rel="stylesheet"]').forEach((l) => {
-    const href = (l as HTMLLinkElement).href;
-    if (href) parts.push(`<link rel="stylesheet" href="${href}">`);
+export function copyHeadStyles(target: Document): void {
+  document.querySelectorAll('link[rel="stylesheet"]').forEach((source) => {
+    const link = target.createElement("link");
+    link.rel = "stylesheet";
+    link.href = (source as HTMLLinkElement).href;
+    target.head.appendChild(link);
   });
-  document.querySelectorAll("style").forEach((s) => {
-    parts.push(`<style>${s.textContent || ""}</style>`);
+  document.querySelectorAll("style").forEach((source) => {
+    const style = target.createElement("style");
+    style.textContent = source.textContent || "";
+    target.head.appendChild(style);
   });
-  return parts.join("\n");
 }
 
 /**
@@ -345,8 +347,13 @@ async function renderInDesktopFrame(
       photo.palette !== "custom" && bodyStyle.backgroundImage && bodyStyle.backgroundImage !== "none";
 
     doc.open();
-    doc.write(`<!DOCTYPE html><html class="${themeClass}" data-theme="${themeAttr}"><head><meta charset="utf-8">${collectHeadStyles()}
-<style>${inlineVars(element)}
+    doc.write('<!DOCTYPE html><html><head><meta charset="utf-8"></head><body><div id="capture-root"></div></body></html>');
+    doc.close();
+    doc.documentElement.className = themeClass;
+    doc.documentElement.setAttribute("data-theme", themeAttr);
+    copyHeadStyles(doc);
+    const captureStyle = doc.createElement("style");
+    captureStyle.textContent = `${inlineVars(element)}
 ${paletteCss(photo)}
  ${resolvedThemeCss(element, photo)}
 ${contrastCss(photo)}
@@ -408,8 +415,8 @@ ${contrastCss(photo)}
 #photo-header .photo-logo{width:2.9rem;height:2.9rem;object-fit:contain;flex:0 0 auto;}
 #photo-header h1{margin:0;font-size:1.65rem;line-height:1.15;font-weight:800;letter-spacing:-0.02em;color:hsl(var(--foreground));}
 #photo-header p{margin:0.25rem 0 0;font-size:0.95rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:hsl(var(--primary));}
-</style></head><body><div id="capture-root"></div></body></html>`);
-    doc.close();
+`;
+    doc.head.appendChild(captureStyle);
 
     const root = doc.getElementById("capture-root");
     if (!root) throw new Error("Área de captura não encontrada");
