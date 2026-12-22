@@ -13,3 +13,6 @@
 - [x] Página de Estatísticas gerais (todos os tempos, por time e jogadores por campeonato)
 
 - [x] Selected security fixes: sharing, statistics, SolaraHub and screenshots; verified and findings updated
+
+- [x] Editor de skins: estilos, controles em português e prévia ao vivo
+- [x] Editor de skins: fontes, compatibilidade e testes (42 testes; prévia isolada desktop/mobile)

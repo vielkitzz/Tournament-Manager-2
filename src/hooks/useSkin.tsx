@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, ReactNode } from "react";
+import { googleFontsUrl, skinSurfaceCss } from "@/lib/skinStyles";
 import { saveImage, loadImage, deleteImages } from "./useSkinImageStore";
 
 /**
@@ -24,6 +25,11 @@ export interface SkinGradient {
 export interface SkinExtras {
   /** Border radius in rem (overrides --radius). */
   radius?: number;
+  stylePreset?: string;
+  surfaceOpacity?: number;
+  glassBlur?: number;
+  borderWidth?: number;
+  relief?: number;
   /** Optional data URL of a background image applied to body. */
   backgroundImage?: string | null;
   backgroundSize?: "cover" | "contain" | "auto";
@@ -71,14 +77,14 @@ export const SKIN_TOKEN_GROUPS: { label: string; tokens: { key: string; label: s
     tokens: [
       { key: "background", label: "Fundo" },
       { key: "foreground", label: "Texto" },
-      { key: "card", label: "Card" },
-      { key: "card-foreground", label: "Texto do card" },
-      { key: "popover", label: "Popover" },
-      { key: "popover-foreground", label: "Texto do popover" },
-      { key: "muted", label: "Muted" },
-      { key: "muted-foreground", label: "Texto muted" },
+      { key: "card", label: "Cartão" },
+      { key: "card-foreground", label: "Texto do cartão" },
+      { key: "popover", label: "Menu suspenso" },
+      { key: "popover-foreground", label: "Texto do menu" },
+      { key: "muted", label: "Superfície discreta" },
+      { key: "muted-foreground", label: "Texto secundário discreto" },
       { key: "border", label: "Borda" },
-      { key: "input", label: "Input" },
+      { key: "input", label: "Campo de entrada" },
     ],
   },
   {
@@ -94,24 +100,28 @@ export const SKIN_TOKEN_GROUPS: { label: string; tokens: { key: string; label: s
     ],
   },
   {
-    label: "Status",
+    label: "Estados",
     tokens: [
       { key: "destructive", label: "Destrutivo" },
       { key: "destructive-foreground", label: "Texto destrutivo" },
       { key: "success", label: "Sucesso" },
       { key: "warning", label: "Aviso" },
-      { key: "info", label: "Info" },
+      { key: "warning-foreground", label: "Texto de aviso" },
+      { key: "info", label: "Informação" },
       { key: "highlight", label: "Destaque" },
     ],
   },
   {
-    label: "Sidebar",
+    label: "Menu lateral",
     tokens: [
-      { key: "sidebar-background", label: "Fundo sidebar" },
-      { key: "sidebar-foreground", label: "Texto sidebar" },
-      { key: "sidebar-primary", label: "Primário sidebar" },
-      { key: "sidebar-accent", label: "Acento sidebar" },
-      { key: "sidebar-border", label: "Borda sidebar" },
+      { key: "sidebar-background", label: "Fundo do menu lateral" },
+      { key: "sidebar-foreground", label: "Texto do menu lateral" },
+      { key: "sidebar-primary", label: "Destaque do menu lateral" },
+      { key: "sidebar-primary-foreground", label: "Texto do destaque lateral" },
+      { key: "sidebar-accent", label: "Seleção do menu lateral" },
+      { key: "sidebar-accent-foreground", label: "Texto da seleção lateral" },
+      { key: "sidebar-border", label: "Borda do menu lateral" },
+      { key: "sidebar-ring", label: "Foco do menu lateral" },
     ],
   },
 ];
@@ -345,6 +355,13 @@ function applySkinExtrasToDocument(skin: Skin) {
     root.style.setProperty("--radius", `${extras.radius}rem`);
   }
 
+  const googleUrl = googleFontsUrl([extras.fontSans || "", extras.fontHeading || ""]);
+  let googleLink = document.getElementById("tm2-skin-google-fonts") as HTMLLinkElement | null;
+  if (googleUrl) {
+    if (!googleLink) { googleLink = document.createElement("link"); googleLink.id = "tm2-skin-google-fonts"; googleLink.rel = "stylesheet"; document.head.appendChild(googleLink); }
+    googleLink.href = googleUrl;
+  } else googleLink?.remove();
+
   // Font URL (Google Fonts etc.)
   let link = document.getElementById(FONT_LINK_ID) as HTMLLinkElement | null;
   if (extras.fontUrl && extras.fontUrl.trim()) {
@@ -376,7 +393,7 @@ function applySkinExtrasToDocument(skin: Skin) {
     document.head.appendChild(style);
   }
 
-  const rules: string[] = [];
+  const rules: string[] = [skinSurfaceCss(extras)];
 
   // Headings font
   if (extras.fontHeading && extras.fontHeading.trim()) {
@@ -388,7 +405,7 @@ function applySkinExtrasToDocument(skin: Skin) {
   // Font sans no body
   if (extras.fontSans && extras.fontSans.trim()) {
     rules.push(
-      `body, * { font-family: ${toFontFamily(extras.fontSans)}, ui-sans-serif, system-ui, sans-serif !important; }`,
+      `body, button, input, textarea, select { font-family: ${toFontFamily(extras.fontSans)}, ui-sans-serif, system-ui, sans-serif !important; }`,
     );
   }
 
@@ -573,14 +590,15 @@ export function SkinProvider({ children }: { children: ReactNode }) {
 
   // Apply active skin — resolve imagens do IndexedDB antes de aplicar
   useEffect(() => {
+    let cancelled = false;
     async function apply() {
       let skin = activeSkin;
       if (skin.extras?.backgroundImage?.startsWith("idb:")) {
         const [, skinId, key] = skin.extras.backgroundImage.split(":");
-        const dataUrl = await loadImage(skinId, key);
+        const dataUrl = await loadImage(skinId, key).catch(() => null);
         skin = { ...skin, extras: { ...skin.extras, backgroundImage: dataUrl } };
       }
-      applySkinToDocument(skin);
+      if (!cancelled) applySkinToDocument(skin);
     }
     apply();
     try {
@@ -588,6 +606,7 @@ export function SkinProvider({ children }: { children: ReactNode }) {
     } catch {
       /* ignore */
     }
+    return () => { cancelled = true; };
   }, [activeSkin]);
 
   const setActiveSkin = useCallback((id: string) => setActiveId(id), []);
@@ -600,6 +619,8 @@ export function SkinProvider({ children }: { children: ReactNode }) {
         label: label.trim() || "Skin personalizada",
         base: base ?? from?.base ?? "dark",
         tokens: from ? { ...from.tokens } : {},
+        extras: from?.extras ? structuredClone(from.extras) : undefined,
+        logoUrl: from?.logoUrl,
       };
       hasMutatedRef.current = true;
       setCustomSkins((prev) => [...prev, skin]);
@@ -629,7 +650,7 @@ export function SkinProvider({ children }: { children: ReactNode }) {
 
   const resetCustomSkin: SkinContextValue["resetCustomSkin"] = useCallback((id) => {
     hasMutatedRef.current = true;
-    setCustomSkins((prev) => prev.map((s) => (s.id === id ? { ...s, tokens: {} } : s)));
+    setCustomSkins((prev) => prev.map((s) => (s.id === id ? { ...s, tokens: {}, extras: {} } : s)));
   }, []);
 
   const deleteCustomSkin: SkinContextValue["deleteCustomSkin"] = useCallback((id) => {
