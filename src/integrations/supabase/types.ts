@@ -24,6 +24,7 @@ export type Database = {
           sync_enabled: boolean | null
           tm2_team_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -59,6 +60,7 @@ export type Database = {
           updated_at: string
           vermelhos: number | null
         }
+        ComputedFields: never
         Insert: {
           amarelos?: number | null
           assistencias?: number | null
@@ -113,6 +115,7 @@ export type Database = {
           team_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           age?: number | null
           created_at?: string
@@ -154,6 +157,7 @@ export type Database = {
           user_id: string | null
           visibility: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string | null
@@ -182,6 +186,7 @@ export type Database = {
           team_b_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -212,6 +217,7 @@ export type Database = {
           status: string | null
           tm2_team_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           error_message?: string | null
@@ -241,6 +247,7 @@ export type Database = {
           sort_order: number
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -275,6 +282,7 @@ export type Database = {
           team_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           abbreviation?: string | null
           colors?: string | null
@@ -315,6 +323,7 @@ export type Database = {
           target_player_id: string
           target_team_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           source_club_id: string
@@ -352,6 +361,7 @@ export type Database = {
           short_name: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           abbreviation?: string | null
           colors?: string | null
@@ -403,6 +413,7 @@ export type Database = {
           role: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           email?: string | null
@@ -430,6 +441,7 @@ export type Database = {
           sort_order: number
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -477,6 +489,7 @@ export type Database = {
           user_id: string | null
           year: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           finalized?: string | null
@@ -542,7 +555,7 @@ export type Database = {
     Functions: {
       check_logo_ownership: { Args: { object_name: string }; Returns: boolean }
       force_skill_sync_from_master: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           new_skill: number
           old_skill: number
