@@ -228,7 +228,7 @@ function SkinEditor({
 
           {section === "styles" && <section className="space-y-3">
             <h3 className="text-sm font-semibold">Escolha um ponto de partida</h3>
-            <p className="text-xs text-muted-foreground">Os estilos ajustam efeitos, bordas e tipografia, sem apagar suas cores, imagens ou fontes importadas. Tudo continua editável.</p>
+            <p className="text-xs text-muted-foreground">Os estilos se aplicam à interface, incluindo cards, menus e botões. Ajustam efeitos, bordas e tipografia, sem apagar suas cores, imagens ou fontes importadas. Tudo continua editável.</p>
             <div className="grid grid-cols-2 gap-3">{SKIN_STYLES.map(style => <button key={style.id} type="button" aria-pressed={extras.stylePreset === style.id} onClick={() => updateExtras(skin.id, { ...style.extras, stylePreset: style.id })} className={cn("rounded-xl border p-4 text-left transition-colors", extras.stylePreset === style.id ? "border-primary bg-primary/10" : "border-border bg-card hover:border-primary/50")}><span className="block text-sm font-semibold">{style.label}</span><span className="block mt-1 text-xs text-muted-foreground">{style.description}</span></button>)}</div>
           </section>}
           {section === "colors" && SKIN_TOKEN_GROUPS.map((group) => (
@@ -279,6 +279,13 @@ function SkinEditor({
           </section>
 
           {section === "effects" && <section className="rounded-lg border border-border bg-card/50 p-3 space-y-4">
+            <h4 className="text-sm font-semibold">Transparência dos cards</h4>
+            <p className="text-xs text-muted-foreground">Altera apenas o fundo dos cards, inclusive com gradiente. Textos e escudos permanecem nítidos.</p>
+            <div>
+              <div className="flex justify-between text-xs mb-2"><span>Transparência dos cards</span><span>{Math.round((1 - (extras.cardOpacity ?? extras.surfaceOpacity ?? 1)) * 100)}%</span></div>
+              <Slider aria-label="Transparência dos cards" value={[Math.round((1 - (extras.cardOpacity ?? extras.surfaceOpacity ?? 1)) * 100)]} min={0} max={100} step={1} onValueChange={([v]) => updateExtras(skin.id, { cardOpacity: 1 - v / 100 })} />
+              <div className="flex justify-between text-xs text-muted-foreground mt-2"><span>0% · Sólido</span><span>100% · Transparente</span></div>
+            </div>
             {([{key:'surfaceOpacity',label:'Opacidade das superfícies',min:0.1,max:1,step:0.05,value:extras.surfaceOpacity ?? 1,unit:'%'},{key:'glassBlur',label:'Desfoque do vidro',min:0,max:40,step:1,value:extras.glassBlur ?? 0,unit:'px'},{key:'borderWidth',label:'Espessura das bordas',min:0,max:5,step:0.5,value:extras.borderWidth ?? 1,unit:'px'},{key:'relief',label:'Relevo 3D',min:0,max:12,step:1,value:extras.relief ?? 0,unit:'px'}] as const).map(control => <div key={control.key}><div className="flex justify-between text-xs mb-2"><span>{control.label}</span><span>{control.unit === '%' ? Math.round(control.value*100) : control.value}{control.unit}</span></div><Slider aria-label={control.label} value={[control.value]} min={control.min} max={control.max} step={control.step} onValueChange={([v]) => updateExtras(skin.id,{[control.key]:v})} /></div>)}
           </section>}
           {/* Tipografia */}

@@ -27,6 +27,8 @@ export interface SkinExtras {
   radius?: number;
   stylePreset?: string;
   surfaceOpacity?: number;
+  /** Card background opacity, independent of other surfaces (0..1). */
+  cardOpacity?: number;
   glassBlur?: number;
   borderWidth?: number;
   relief?: number;
@@ -455,7 +457,7 @@ function applySkinExtrasToDocument(skin: Skin) {
   }
 
   // Card gradient
-  if (gradients.card?.enabled) {
+  if (gradients.card?.enabled && !['cardOpacity', 'surfaceOpacity', 'glassBlur', 'borderWidth', 'relief'].some(k => k in extras)) {
     const css = buildGradientCss(gradients.card);
     rules.push(`:root{--gradient-card:${css};}`);
     rules.push(`.bg-card{background-image:${css} !important;}`);

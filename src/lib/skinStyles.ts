@@ -13,12 +13,15 @@ export function googleFontsUrl(names: string[]): string {
   return families.length ? `https://fonts.googleapis.com/css2?${families.map(n => `family=${encodeURIComponent(n).replace(/%20/g, '+')}:wght@400;500;600;700`).join('&')}&display=swap` : '';
 }
 export function surfaceProperties(extras: SkinExtras, token = 'card'): Record<string, string | number> {
-  const opacity = Math.min(1, Math.max(0, extras.surfaceOpacity ?? 1));
+  const opacity = Math.min(1, Math.max(0, (token === 'card' ? extras.cardOpacity : undefined) ?? extras.surfaceOpacity ?? 1));
   const blur = Math.max(0, extras.glassBlur ?? 0);
   const relief = Math.max(0, extras.relief ?? 0);
   const shadow = Math.max(0, extras.shadowIntensity ?? 1);
   return {
     backgroundColor: `hsl(var(--${token}) / ${opacity})`,
+    ...(token === 'card' ? extras.gradients?.card?.enabled
+      ? { backgroundImage: `linear-gradient(${extras.gradients.card.angle}deg, color-mix(in srgb, ${extras.gradients.card.from} ${opacity * 100}%, transparent), color-mix(in srgb, ${extras.gradients.card.to} ${opacity * 100}%, transparent))`, backgroundColor: 'transparent' }
+      : { backgroundImage: 'none' } : {}),
     backdropFilter: blur ? `blur(${blur}px)` : 'none',
     borderWidth: `${extras.borderWidth ?? 1}px`,
     borderRadius: `${extras.radius ?? 0.75}rem`,
@@ -26,7 +29,9 @@ export function surfaceProperties(extras: SkinExtras, token = 'card'): Record<st
   };
 }
 export function skinSurfaceCss(extras: SkinExtras): string {
-  if (!['surfaceOpacity', 'glassBlur', 'borderWidth', 'relief'].some(k => k in extras)) return '';
+  if (!['cardOpacity', 'surfaceOpacity', 'glassBlur', 'borderWidth', 'relief'].some(k => k in extras)) return '';
   const rule = (token: string) => Object.entries(surfaceProperties(extras, token)).map(([k, v]) => `${k.replace(/[A-Z]/g, c => `-${c.toLowerCase()}`)}:${v} !important`).join(';');
-  return `.bg-card{${rule('card')}}\n.bg-popover{${rule('popover')}}\n[data-sidebar="sidebar"],aside.app-sidebar{${rule('sidebar-background')}}\nbutton.bg-primary{${rule('primary')}}`;
+  const cards = `.bg-card,[class*="bg-card/"],.card-gradient{${rule('card')}}`;
+  if (!['surfaceOpacity', 'glassBlur', 'borderWidth', 'relief'].some(k => k in extras)) return cards;
+  return `${cards}\n.bg-popover{${rule('popover')}}\n[data-sidebar="sidebar"],aside.app-sidebar{${rule('sidebar-background')}}\nbutton.bg-primary{${rule('primary')}}`;
 }
