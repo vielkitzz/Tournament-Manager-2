@@ -1,2 +1,3 @@
 # Architecture
 - SolaraHub edge functions share caller validation in `supabase/functions/_shared/solaraAccess.ts`; resolve the registered link with caller-scoped access before any external query or player write.
+- SkinProvider owns the theme mode; ThemeProvider delegates to it, and typed skinDefaults supplies all base tokens without reading active DOM styles. This prevents mixed modes and inherited custom palettes.

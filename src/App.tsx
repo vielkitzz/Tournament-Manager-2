@@ -61,8 +61,8 @@ const queryClient = new QueryClient({
 
 const App = () => (
   <ErrorBoundary>
-    <ThemeProvider>
-      <SkinProvider>
+    <SkinProvider>
+      <ThemeProvider>
         <QueryClientProvider client={queryClient}>
         <AuthProvider>
           <StoreInitializer />
@@ -110,8 +110,8 @@ const App = () => (
           </TooltipProvider>
         </AuthProvider>
         </QueryClientProvider>
-      </SkinProvider>
-    </ThemeProvider>
+      </ThemeProvider>
+    </SkinProvider>
   </ErrorBoundary>
 );
 

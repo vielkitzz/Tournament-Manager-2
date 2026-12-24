@@ -76,16 +76,16 @@ export default function AppSidebar({ onNavigate }: AppSidebarProps) {
     `flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] font-medium transition-all duration-150 ${
       isActive
         ? "bg-primary/10 text-primary border border-primary/20"
-        : "text-muted-foreground hover:text-foreground hover:bg-secondary/60"
+        : "text-sidebar-foreground/70 hover:text-sidebar-foreground hover:bg-sidebar-accent/60"
     }`;
 
   const actionBtnClasses =
-    "w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] font-medium text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-all duration-150";
+    "w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] font-medium text-sidebar-foreground/70 hover:text-sidebar-foreground hover:bg-sidebar-accent/60 transition-all duration-150";
 
   const dashboardItem = navSections[0].items[0];
 
   return (
-    <aside className="w-60 h-screen bg-sidebar border-r border-sidebar-border flex flex-col overflow-y-auto">
+    <aside data-sidebar="sidebar" aria-label="Menu principal" className="w-60 h-screen bg-sidebar text-sidebar-foreground border-r border-sidebar-border flex flex-col overflow-y-auto">
       {/* Logo */}
       <div className="px-5 pt-6 pb-6 flex items-center gap-2.5">
         <Link to="/" onClick={onNavigate}>
@@ -101,7 +101,7 @@ export default function AppSidebar({ onNavigate }: AppSidebarProps) {
       <nav className="flex-1 px-3 space-y-5 overflow-y-auto">
         {navSections.map((section) => (
           <div key={section.label}>
-            <p className="text-[10px] font-bold text-muted-foreground/70 uppercase tracking-[0.15em] mb-1.5 px-3">
+            <p className="text-[10px] font-bold text-sidebar-foreground/70 uppercase tracking-[0.15em] mb-1.5 px-3">
               {section.label}
             </p>
             <div className="space-y-0.5">
@@ -123,7 +123,7 @@ export default function AppSidebar({ onNavigate }: AppSidebarProps) {
 
         {/* Dados */}
         <div>
-          <p className="text-[10px] font-bold text-muted-foreground/70 uppercase tracking-[0.15em] mb-1.5 px-3">
+          <p className="text-[10px] font-bold text-sidebar-foreground/70 uppercase tracking-[0.15em] mb-1.5 px-3">
             DADOS
           </p>
           <div className="space-y-0.5">
@@ -152,7 +152,7 @@ export default function AppSidebar({ onNavigate }: AppSidebarProps) {
         {/* Theme toggle */}
         <button
           onClick={toggleTheme}
-          className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-md text-[11px] font-medium text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-colors"
+          className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-md text-[11px] font-medium text-sidebar-foreground/70 hover:text-sidebar-foreground hover:bg-sidebar-accent/60 transition-colors"
         >
           {theme === "dark" ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
           {theme === "dark" ? "Modo Claro" : "Modo Escuro"}

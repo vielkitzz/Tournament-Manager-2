@@ -12,6 +12,7 @@ export default function AppLayout() {
       {/* Mobile header */}
       <div className="fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-4 h-14 bg-background/90 backdrop-blur-xl border-b border-border lg:hidden">
         <button
+          aria-label="Abrir menu"
           onClick={() => setSidebarOpen(true)}
           className="p-2 -ml-1 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors"
         >
@@ -35,6 +36,7 @@ export default function AppLayout() {
         <div className="relative">
           <AppSidebar onNavigate={() => setSidebarOpen(false)} />
           <button
+            aria-label="Fechar menu"
             onClick={() => setSidebarOpen(false)}
             className="absolute top-4 right-4 p-1.5 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors lg:hidden"
           >

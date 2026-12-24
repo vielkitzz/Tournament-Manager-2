@@ -1,4 +1,6 @@
-import { createContext, useContext, useEffect, useState, ReactNode } from "react";
+import { createContext, useContext, ReactNode } from "react";
+
+import { useSkin } from "@/hooks/useSkin";
 
 type Theme = "dark" | "light";
 
@@ -10,19 +12,9 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType>({ theme: "dark", toggleTheme: () => {} });
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>(() => {
-    const stored = localStorage.getItem("tm2-theme");
-    return (stored === "light" || stored === "dark") ? stored : "dark";
-  });
-
-  useEffect(() => {
-    const root = document.documentElement;
-    root.classList.toggle("dark", theme === "dark");
-    root.classList.toggle("light", theme === "light");
-    localStorage.setItem("tm2-theme", theme);
-  }, [theme]);
-
-  const toggleTheme = () => setTheme((t) => (t === "dark" ? "light" : "dark"));
+  // The skin is the only owner of the mode and document tokens.
+  const { activeSkin, toggleTheme } = useSkin();
+  const theme = activeSkin.base;
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>

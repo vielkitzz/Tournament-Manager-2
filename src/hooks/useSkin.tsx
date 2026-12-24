@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, ReactNode } from "react";
+import { SKIN_DEFAULTS, type DefaultSkinToken } from "@/lib/skinDefaults";
 import { googleFontsUrl, skinSurfaceCss } from "@/lib/skinStyles";
 import { saveImage, loadImage, deleteImages } from "./useSkinImageStore";
 
@@ -237,6 +238,7 @@ interface SkinContextValue {
   skins: Skin[];
   activeSkin: Skin;
   setActiveSkin: (id: string) => void;
+  toggleTheme: () => void;
   createCustomSkin: (input: { label: string; base?: "light" | "dark"; from?: Skin }) => Skin;
   updateCustomSkin: (
     id: string,
@@ -315,13 +317,11 @@ function applySkinToDocument(skin: Skin) {
   root.classList.toggle("dark", skin.base === "dark");
   root.setAttribute("data-skin", skin.id);
 
-  ALL_TOKEN_KEYS.forEach((key) => {
-    root.style.removeProperty(`--${key}`);
+  // Replace every default, including fonts and gradients, on each selection.
+  Object.entries(SKIN_DEFAULTS[skin.base]).forEach(([key, value]) => {
+    root.style.setProperty(`--${key}`, value);
   });
-
-  ["radius", "font-sans", "font-heading", "font-scale", "letter-spacing", "shadow-strength"].forEach((k) =>
-    root.style.removeProperty(`--${k}`),
-  );
+  ["font-scale", "letter-spacing", "shadow-strength"].forEach((key) => root.style.removeProperty(`--${key}`));
 
   Object.entries(skin.tokens).forEach(([key, value]) => {
     if (typeof value === "string" && value.trim()) {
@@ -397,18 +397,8 @@ function applySkinExtrasToDocument(skin: Skin) {
 
   const rules: string[] = [skinSurfaceCss(extras)];
 
-  // Headings font
-  if (extras.fontHeading && extras.fontHeading.trim()) {
-    rules.push(
-      `h1,h2,h3,h4,h5,h6,.font-display{font-family:${toFontFamily(extras.fontHeading)},'Space Grotesk',sans-serif !important;}`,
-    );
-  }
-
-  // Font sans no body
-  if (extras.fontSans && extras.fontSans.trim()) {
-    rules.push(
-      `body, button, input, textarea, select { font-family: ${toFontFamily(extras.fontSans)}, ui-sans-serif, system-ui, sans-serif !important; }`,
-    );
+  if (extras.fontHeading?.trim()) {
+    root.style.setProperty("--font-heading", `${toFontFamily(extras.fontHeading)}, sans-serif`);
   }
 
   // Letter spacing
@@ -502,7 +492,7 @@ export function SkinProvider({ children }: { children: ReactNode }) {
   const [customSkins, setCustomSkins] = useState<Skin[]>(() => loadCustomSkins());
   const [activeId, setActiveId] = useState<string>(() => {
     if (typeof window === "undefined") return "default-dark";
-    return localStorage.getItem(STORAGE_KEY_ACTIVE) || "default-dark";
+    return localStorage.getItem(STORAGE_KEY_ACTIVE) || (localStorage.getItem("tm2-theme") === "light" ? "default-light" : "default-dark");
   });
   // Guards contra perda silenciosa de skins:
   // - Se o localStorage estava corrompido (parse falhou) NÃO sobrescrevemos
@@ -605,6 +595,7 @@ export function SkinProvider({ children }: { children: ReactNode }) {
     apply();
     try {
       localStorage.setItem(STORAGE_KEY_ACTIVE, activeSkin.id);
+      localStorage.setItem("tm2-theme", activeSkin.base);
     } catch {
       /* ignore */
     }
@@ -612,6 +603,9 @@ export function SkinProvider({ children }: { children: ReactNode }) {
   }, [activeSkin]);
 
   const setActiveSkin = useCallback((id: string) => setActiveId(id), []);
+  const toggleTheme = useCallback(() => {
+    setActiveId(activeSkin.base === "dark" ? "default-light" : "default-dark");
+  }, [activeSkin.base]);
 
   const createCustomSkin = useCallback(
     ({ label, base, from }: { label: string; base?: "light" | "dark"; from?: Skin }): Skin => {
@@ -706,6 +700,7 @@ export function SkinProvider({ children }: { children: ReactNode }) {
     skins,
     activeSkin,
     setActiveSkin,
+    toggleTheme,
     createCustomSkin,
     updateCustomSkin,
     setCustomToken,
@@ -753,16 +748,7 @@ export function hexToHslToken(hex: string): string | null {
 /** Resolve the effective HSL token value for a key on a given skin, falling back to defaults. */
 export function resolveTokenValue(skin: Skin, key: string): string | undefined {
   if (skin.tokens[key]) return skin.tokens[key]!;
-  // Read from a temporary element configured with the skin's base mode
-  if (typeof window === "undefined") return undefined;
-  const probe = document.createElement("div");
-  probe.className = skin.base === "light" ? "light" : "dark";
-  probe.style.position = "absolute";
-  probe.style.visibility = "hidden";
-  document.body.appendChild(probe);
-  const computed = getComputedStyle(probe).getPropertyValue(`--${key}`).trim();
-  document.body.removeChild(probe);
-  return computed || undefined;
+  return SKIN_DEFAULTS[skin.base][key as DefaultSkinToken];
 }
 
 function hslToHex(h: number, s: number, l: number): string {

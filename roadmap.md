@@ -16,3 +16,7 @@
 
 - [x] Editor de skins: estilos, controles em português e prévia ao vivo
 - [x] Editor de skins: fontes, compatibilidade e testes (42 testes; prévia isolada desktop/mobile)
+
+- [x] Skins — Fase 1: menu, tema unificado, padrões isolados, fontes e testes (46 testes; menu real em prévia isolada desktop/mobile)
+- [ ] Skins — Fase 2: sistema visual único (aguarda aprovação da Fase 1)
+- [ ] Skins — Fase 3: editor dedicado (aguarda aprovação da Fase 2)
