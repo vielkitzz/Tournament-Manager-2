@@ -5,7 +5,7 @@ import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Switch } from '@/components/ui/switch';
 import { type Skin } from '@/hooks/useSkin';
-import { surfaceProperties } from '@/lib/skinStyles';
+import { surfaceProperties, buildGradientCss } from '@/lib/skinStyles';
 
 export default function SkinLivePreview({ skin, section, onSelect, background }: { skin: Skin; section: string; onSelect: (section: string) => void; background: string | null }) {
   const extras = skin.extras || {};
@@ -15,7 +15,7 @@ export default function SkinLivePreview({ skin, section, onSelect, background }:
     <div className="flex items-center justify-between"><h3 className="text-sm font-semibold">Prévia ao vivo</h3><Badge variant="secondary">Exemplo ilustrativo</Badge></div>
     <p className="text-xs text-muted-foreground">Clique em uma área para abrir seus controles. As alterações também aparecem no aplicativo.</p>
     <div className="rounded-xl border border-border overflow-hidden p-4 space-y-4 min-h-[360px]" style={{ backgroundImage: background ? `linear-gradient(hsl(var(--background) / ${extras.backgroundOpacity ?? 0}),hsl(var(--background) / ${extras.backgroundOpacity ?? 0})),url("${background}")` : gradient?.enabled ? `linear-gradient(${gradient.angle}deg,${gradient.from},${gradient.to})` : undefined, backgroundSize: extras.backgroundSize || 'cover', backgroundPosition: extras.backgroundPosition || 'center' }}>
-      <button className={`w-full text-left rounded-lg border border-sidebar-border p-3 text-sidebar-foreground ${selected('colors')}`} style={surfaceProperties(extras, 'sidebar-background') as CSSProperties} onClick={() => onSelect('colors')} aria-label="Editar cores do menu lateral">TM2 · Competições · Times</button>
+      <button className={`w-full text-left rounded-lg border border-sidebar-border p-3 text-sidebar-foreground ${selected('colors')}`} style={{ ...surfaceProperties(extras, 'sidebar-background'), backgroundImage: extras.gradients?.sidebar?.enabled ? buildGradientCss(extras.gradients.sidebar) : 'none' } as CSSProperties} onClick={() => onSelect('colors')} aria-label="Editar cores do menu lateral">TM2 · Competições · Times</button>
       <button className={`text-left w-full ${selected('type')}`} onClick={() => onSelect('type')} aria-label="Editar tipografia"><h2 className="text-2xl font-semibold tracking-tight">Seu futebol, seu estilo.</h2><p className="text-sm text-muted-foreground mt-1">Uma identidade para cada competição.</p></button>
       <Card className={`p-4 space-y-4 ${selected('effects')}`} style={surfaceProperties(extras) as CSSProperties}>
         <button className="text-left w-full" onClick={() => onSelect('effects')} aria-label="Editar aparência dos cartões"><span className="text-xs text-muted-foreground">Campeonato de exemplo</span><span className="block text-lg font-semibold mt-1">Aurora 2 × 1 Horizonte</span></button>

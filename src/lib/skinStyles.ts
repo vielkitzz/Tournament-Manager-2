@@ -1,4 +1,4 @@
-import type { SkinExtras } from '@/hooks/useSkin';
+import type { SkinExtras, SkinGradient } from '@/hooks/useSkin';
 
 export const SKIN_STYLES = [
   { id: 'flat', label: 'Flat', description: 'Simples, sem relevo', extras: { radius: 0.6, shadowIntensity: 0, surfaceOpacity: 1, glassBlur: 0, borderWidth: 1, relief: 0 } },
@@ -12,13 +12,29 @@ export function googleFontsUrl(names: string[]): string {
   const families = [...new Set(names.filter(n => GOOGLE_FONTS.includes(n)))].sort();
   return families.length ? `https://fonts.googleapis.com/css2?${families.map(n => `family=${encodeURIComponent(n).replace(/%20/g, '+')}:wght@400;500;600;700`).join('&')}&display=swap` : '';
 }
+export const CARD_SELECTOR = '.bg-card,[class~="bg-card/50"],[class~="bg-card/70"],[class~="bg-card/90"],.card-gradient';
+export const SIDEBAR_SELECTOR = '[data-sidebar="sidebar"],aside.app-sidebar,aside.bg-sidebar';
+
+export function buildGradientCss(g: SkinGradient, opacity = 1): string {
+  const alpha = Math.min(1, Math.max(0, opacity));
+  const color = (hex: string) => {
+    if (alpha === 1) return hex;
+    const value = hex.replace(/^#/, '');
+    const full = value.length === 3 ? value.split('').map(c => c + c).join('') : value;
+    if (!/^[\da-f]{6}$/i.test(full)) return hex;
+    return `rgba(${parseInt(full.slice(0, 2), 16)}, ${parseInt(full.slice(2, 4), 16)}, ${parseInt(full.slice(4, 6), 16)}, ${alpha})`;
+  };
+  return `linear-gradient(${g.angle}deg, ${color(g.from)}, ${color(g.to)})`;
+}
+
 export function surfaceProperties(extras: SkinExtras, token = 'card'): Record<string, string | number> {
   const opacity = Math.min(1, Math.max(0, extras.surfaceOpacity ?? 1));
   const blur = Math.max(0, extras.glassBlur ?? 0);
   const relief = Math.max(0, extras.relief ?? 0);
   const shadow = Math.max(0, extras.shadowIntensity ?? 1);
   return {
-    backgroundColor: `hsl(var(--${token}) / ${opacity})`,
+    backgroundColor: token === 'card' && extras.gradients?.card?.enabled ? 'transparent' : `hsl(var(--${token}) / ${opacity})`,
+    ...(token === 'card' ? { backgroundImage: extras.gradients?.card?.enabled ? buildGradientCss(extras.gradients.card, opacity) : 'none' } : {}),
     backdropFilter: blur ? `blur(${blur}px)` : 'none',
     borderWidth: `${extras.borderWidth ?? 1}px`,
     borderRadius: `${extras.radius ?? 0.75}rem`,
@@ -28,5 +44,5 @@ export function surfaceProperties(extras: SkinExtras, token = 'card'): Record<st
 export function skinSurfaceCss(extras: SkinExtras): string {
   if (!['surfaceOpacity', 'glassBlur', 'borderWidth', 'relief'].some(k => k in extras)) return '';
   const rule = (token: string) => Object.entries(surfaceProperties(extras, token)).map(([k, v]) => `${k.replace(/[A-Z]/g, c => `-${c.toLowerCase()}`)}:${v} !important`).join(';');
-  return `.bg-card{${rule('card')}}\n.bg-popover{${rule('popover')}}\n[data-sidebar="sidebar"],aside.app-sidebar{${rule('sidebar-background')}}\nbutton.bg-primary{${rule('primary')}}`;
+  return `${CARD_SELECTOR}{${rule('card')}}\n.bg-popover{${rule('popover')}}\n${SIDEBAR_SELECTOR}{${rule('sidebar-background')}}\nbutton.bg-primary{${rule('primary')}}`;
 }

@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, ReactNode } from "react";
-import { googleFontsUrl, skinSurfaceCss } from "@/lib/skinStyles";
+import { googleFontsUrl, skinSurfaceCss, buildGradientCss, CARD_SELECTOR, SIDEBAR_SELECTOR } from "@/lib/skinStyles";
 import { saveImage, loadImage, deleteImages } from "./useSkinImageStore";
 
 /**
@@ -342,10 +342,6 @@ function toFontFamily(value: string): string {
   return `"${v}"`;
 }
 
-function buildGradientCss(g: SkinGradient): string {
-  return `linear-gradient(${g.angle}deg, ${g.from}, ${g.to})`;
-}
-
 function applySkinExtrasToDocument(skin: Skin) {
   const root = document.documentElement;
   const extras = skin.extras || {};
@@ -456,9 +452,9 @@ function applySkinExtrasToDocument(skin: Skin) {
 
   // Card gradient
   if (gradients.card?.enabled) {
-    const css = buildGradientCss(gradients.card);
+    const css = buildGradientCss(gradients.card, extras.surfaceOpacity ?? 1);
     rules.push(`:root{--gradient-card:${css};}`);
-    rules.push(`.bg-card{background-image:${css} !important;}`);
+    rules.push(`${CARD_SELECTOR}{background-color:transparent !important;background-image:${css} !important;}`);
   }
 
   // Primary gradient
@@ -476,7 +472,7 @@ function applySkinExtrasToDocument(skin: Skin) {
   // Sidebar gradient
   if (gradients.sidebar?.enabled) {
     const css = buildGradientCss(gradients.sidebar);
-    rules.push(`[data-sidebar="sidebar"],aside.app-sidebar{background-image:${css} !important;}`);
+    rules.push(`${SIDEBAR_SELECTOR}{background-image:${css} !important;}`);
   }
 
   // Button gradient
