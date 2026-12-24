@@ -37,16 +37,13 @@ export function surfaceProperties(extras: SkinExtras, token = 'card'): Record<st
     ...(token === 'card' ? { backgroundImage: extras.gradients?.card?.enabled ? buildGradientCss(extras.gradients.card, opacity) : 'none' } : {}),
     backdropFilter: blur ? `blur(${blur}px)` : 'none',
     borderWidth: `${extras.borderWidth ?? 1}px`,
-    borderRadius: `${extras.radius ?? 0.75}rem`,
+    borderRadius: token === 'sidebar-background' ? '0' : `${extras.radius ?? 0.75}rem`,
     boxShadow: relief ? `0 ${relief}px 0 hsl(var(--border)), 0 ${relief + 4}px ${24 * shadow}px hsl(var(--foreground) / 0.12)` : `0 ${4 * shadow}px ${24 * shadow}px hsl(var(--foreground) / ${0.08 * shadow})`,
   };
 }
 export function skinSurfaceCss(extras: SkinExtras): string {
-  // Radius-only skins must also reach the sidebar, whose rounded-lg/md
-  // utilities otherwise keep their fixed radius independently of --radius.
-  const sidebarRadius = typeof extras.radius === 'number'
-    ? `${SIDEBAR_SELECTOR}{border-radius:${extras.radius}rem !important;}\n${SIDEBAR_SELECTOR.split(',').flatMap(selector => [ `${selector} nav a`, `${selector} button`, `${selector} > .rounded-lg`, `${selector} [data-sidebar="menu-button"]`, `${selector} [data-sidebar="menu-sub-button"]` ]).join(',')}{border-radius:${extras.radius}rem !important;}`
-    : '';
+  // The sidebar panel stays square; its controls keep their original styling.
+  const sidebarRadius = `${SIDEBAR_SELECTOR}{border-radius:0 !important;}`;
   if (!['surfaceOpacity', 'glassBlur', 'borderWidth', 'relief'].some(k => k in extras)) return sidebarRadius;
   const rule = (token: string) => Object.entries(surfaceProperties(extras, token)).map(([k, v]) => `${k.replace(/[A-Z]/g, c => `-${c.toLowerCase()}`)}:${v} !important`).join(';');
   return `${CARD_SELECTOR}{${rule('card')}}\n.bg-popover{${rule('popover')}}\n${SIDEBAR_SELECTOR}{${rule('sidebar-background')}}\nbutton.bg-primary{${rule('primary')}}\n${sidebarRadius}`;
