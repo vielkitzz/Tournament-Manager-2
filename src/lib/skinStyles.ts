@@ -42,7 +42,12 @@ export function surfaceProperties(extras: SkinExtras, token = 'card'): Record<st
   };
 }
 export function skinSurfaceCss(extras: SkinExtras): string {
-  if (!['surfaceOpacity', 'glassBlur', 'borderWidth', 'relief'].some(k => k in extras)) return '';
+  // Radius-only skins must also reach the sidebar, whose rounded-lg/md
+  // utilities otherwise keep their fixed radius independently of --radius.
+  const sidebarRadius = typeof extras.radius === 'number'
+    ? `${SIDEBAR_SELECTOR}{border-radius:${extras.radius}rem !important;}\n${SIDEBAR_SELECTOR.split(',').flatMap(selector => [ `${selector} nav a`, `${selector} button`, `${selector} > .rounded-lg`, `${selector} [data-sidebar="menu-button"]`, `${selector} [data-sidebar="menu-sub-button"]` ]).join(',')}{border-radius:${extras.radius}rem !important;}`
+    : '';
+  if (!['surfaceOpacity', 'glassBlur', 'borderWidth', 'relief'].some(k => k in extras)) return sidebarRadius;
   const rule = (token: string) => Object.entries(surfaceProperties(extras, token)).map(([k, v]) => `${k.replace(/[A-Z]/g, c => `-${c.toLowerCase()}`)}:${v} !important`).join(';');
-  return `${CARD_SELECTOR}{${rule('card')}}\n.bg-popover{${rule('popover')}}\n${SIDEBAR_SELECTOR}{${rule('sidebar-background')}}\nbutton.bg-primary{${rule('primary')}}`;
+  return `${CARD_SELECTOR}{${rule('card')}}\n.bg-popover{${rule('popover')}}\n${SIDEBAR_SELECTOR}{${rule('sidebar-background')}}\nbutton.bg-primary{${rule('primary')}}\n${sidebarRadius}`;
 }
