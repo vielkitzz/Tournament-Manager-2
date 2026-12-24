@@ -151,8 +151,8 @@ export default function GroupDrawDialog({
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {autoPots.map((pot, potIdx) => (
-                    <div key={potIdx} className="rounded-lg border border-border surface-item overflow-hidden">
-                      <div className="px-3 py-1.5 surface-item border-b border-border">
+                    <div key={potIdx} className="rounded-lg border border-border bg-secondary/30 overflow-hidden">
+                      <div className="px-3 py-1.5 bg-secondary/50 border-b border-border">
                         <span className="text-xs font-bold text-foreground">Pote {potIdx + 1}</span>
                       </div>
                       <div className="p-2 space-y-1">
@@ -201,14 +201,14 @@ export default function GroupDrawDialog({
                                 const potSize = Math.ceil(tournamentTeams.length / manualPots.length);
                                 const isFull = pot.length >= potSize;
                                 return (
-                                  <Button variant="plain" size="plain"
+                                  <button
                                     key={pIdx}
                                     onClick={() => handleAddToPot(id, pIdx)}
                                     disabled={isFull}
-                                    className="text-[9px] px-1.5 py-0.5 rounded surface-item hover:bg-primary/20 text-foreground disabled:opacity-30 disabled:cursor-not-allowed border border-border"
+                                    className="text-[9px] px-1.5 py-0.5 rounded bg-secondary hover:bg-primary/20 text-foreground disabled:opacity-30 disabled:cursor-not-allowed border border-border"
                                   >
                                     P{pIdx + 1}
-                                  </Button>
+                                  </button>
                                 );
                               })}
                             </div>
@@ -224,8 +224,8 @@ export default function GroupDrawDialog({
                   {manualPots.map((pot, potIdx) => {
                     const potSize = Math.ceil(tournamentTeams.length / manualPots.length);
                     return (
-                      <div key={potIdx} className="rounded-lg border border-border surface-item overflow-hidden">
-                        <div className="px-3 py-1.5 surface-item border-b border-border">
+                      <div key={potIdx} className="rounded-lg border border-border bg-secondary/30 overflow-hidden">
+                        <div className="px-3 py-1.5 bg-secondary/50 border-b border-border">
                           <span className="text-xs font-bold text-foreground">Pote {potIdx + 1} ({pot.length}/{potSize})</span>
                         </div>
                         <div className="p-2 space-y-1 min-h-[40px]">
@@ -239,12 +239,12 @@ export default function GroupDrawDialog({
                                 key={id}
                                 team={team}
                                 action={
-                                  <Button variant="plain" size="plain"
+                                  <button
                                     onClick={() => handleRemoveFromPot(id, potIdx)}
                                     className="text-[9px] px-1.5 py-0.5 rounded bg-destructive/10 hover:bg-destructive/20 text-destructive border border-destructive/20"
                                   >
                                     ✕
-                                  </Button>
+                                  </button>
                                 }
                               />
                             );

@@ -1,5 +1,3 @@
-import { PageHeader } from "@/components/PageHeader";
-import { PageContainer } from "@/components/PageContainer";
 import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -96,13 +94,13 @@ export default function PlayersPage() {
   }, [players]);
 
   return (
-    <PageContainer width="padrao" className="">
+    <div className="p-6 lg:p-10 max-w-7xl mx-auto">
       <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <PageHeader title={<>Elencos</>} description={<>
+          <h1 className="text-2xl font-display font-bold text-foreground tracking-tight">Elencos</h1>
+          <p className="text-sm text-muted-foreground mt-1">
             Selecione um clube para gerir o seu elenco ({activeTeams.length} clubes)
-          </>} />
-          
+          </p>
         </div>
         <div className="flex items-center gap-2">
           <Button
@@ -129,18 +127,18 @@ export default function PlayersPage() {
           )}
           {activeTeams.length > 0 && (
             <div className="flex items-center rounded-lg border border-border overflow-hidden shrink-0">
-              <Button variant="plain" size="plain"
+              <button
                 onClick={() => setSortMode("name")}
-                className={`px-3 py-2 text-xs font-medium transition-colors ${sortMode === "name" ? "skin-action surface-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground hover:bg-secondary"}`}
+                className={`px-3 py-2 text-xs font-medium transition-colors ${sortMode === "name" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground hover:bg-secondary"}`}
               >
                 A-Z
-              </Button>
-              <Button variant="plain" size="plain"
+              </button>
+              <button
                 onClick={() => setSortMode("rate")}
-                className={`px-3 py-2 text-xs font-medium transition-colors ${sortMode === "rate" ? "skin-action surface-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground hover:bg-secondary"}`}
+                className={`px-3 py-2 text-xs font-medium transition-colors ${sortMode === "rate" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground hover:bg-secondary"}`}
               >
                 Rate
-              </Button>
+              </button>
             </div>
           )}
         </div>
@@ -195,7 +193,7 @@ export default function PlayersPage() {
               >
                 <div
                   onClick={() => navigate(`/squads/team/${team.id}`)}
-                  className="p-3 rounded-xl surface-card text-card-foreground border border-border hover:border-primary/40 transition-all relative overflow-hidden group cursor-pointer active:scale-[0.98]"
+                  className="p-3 rounded-xl bg-card text-card-foreground border border-border hover:border-primary/40 transition-all relative overflow-hidden group cursor-pointer active:scale-[0.98]"
                 >
                   <div className="absolute left-0 top-0 bottom-0 w-1.5 rounded-l-xl overflow-hidden flex flex-col">
                     {(team.colors && team.colors.length > 0
@@ -234,7 +232,7 @@ export default function PlayersPage() {
                       <div className="mt-1.5 h-1 rounded-full bg-muted overflow-hidden">
                         <div
                           className={`h-full rounded-full transition-all ${
-                            count >= 11 && count <= 30 ? "surface-primary" : count > 30 ? "bg-destructive" : "bg-warning"
+                            count >= 11 && count <= 30 ? "bg-primary" : count > 30 ? "bg-destructive" : "bg-amber-500"
                           }`}
                           style={{ width: `${Math.min((count / 30) * 100, 100)}%` }}
                         />
@@ -254,6 +252,6 @@ export default function PlayersPage() {
           })}
         </div>
       )}
-    </PageContainer>
+    </div>
   );
 }

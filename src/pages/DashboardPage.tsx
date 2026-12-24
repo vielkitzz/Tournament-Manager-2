@@ -1,6 +1,3 @@
-import { Button } from "@/components/ui/button";
-import { PageHeader } from "@/components/PageHeader";
-import { PageContainer } from "@/components/PageContainer";
 import { useMemo } from "react";
 import { motion } from "framer-motion";
 import { Trophy, Shield, Swords, Calendar, TrendingUp, Star, ArrowRight, Plus } from "lucide-react";
@@ -60,11 +57,11 @@ export default function DashboardPage() {
   };
 
   return (
-    <PageContainer width="padrao" className="space-y-8">
+    <div className="p-6 lg:p-10 max-w-7xl mx-auto space-y-8">
       {/* Greeting */}
       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}>
-        <PageHeader title={<>{greeting()} 👋</>} description={<>Aqui está um resumo do seu universo esportivo</>} />
-        
+        <h1 className="text-2xl font-display font-bold text-foreground tracking-tight">{greeting()} 👋</h1>
+        <p className="text-sm text-muted-foreground mt-1">Aqui está um resumo do seu universo esportivo</p>
       </motion.div>
 
       {/* Stats Grid */}
@@ -75,10 +72,10 @@ export default function DashboardPage() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.06 }}
-            className="p-4 rounded-xl surface-card text-card-foreground border border-border"
+            className="p-4 rounded-xl bg-card text-card-foreground border border-border"
           >
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg surface-item flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-lg bg-secondary/60 flex items-center justify-center shrink-0">
                 <stat.icon className={`w-5 h-5 ${stat.color}`} />
               </div>
               <div>
@@ -98,38 +95,38 @@ export default function DashboardPage() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.25 }}
-          className="lg:col-span-2 rounded-xl surface-card text-card-foreground border border-border p-5"
+          className="lg:col-span-2 rounded-xl bg-card text-card-foreground border border-border p-5"
         >
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-sm font-display font-bold text-foreground">Competições Recentes</h2>
-            <Button variant="plain" size="plain"
+            <button
               onClick={() => navigate("/competitions")}
               className="text-xs text-primary hover:underline flex items-center gap-1"
             >
               Ver todas <ArrowRight className="w-3 h-3" />
-            </Button>
+            </button>
           </div>
 
           {recentTournaments.length === 0 ? (
             <div className="text-center py-10">
               <Trophy className="w-8 h-8 text-muted-foreground/30 mx-auto mb-2" />
               <p className="text-sm text-muted-foreground">Nenhuma competição criada</p>
-              <Button variant="plain" size="plain"
+              <button
                 onClick={() => navigate("/tournament/create")}
-                className="mt-3 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg skin-action surface-primary text-primary-foreground text-xs font-medium hover:bg-primary/90 transition-colors"
+                className="mt-3 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-primary-foreground text-xs font-medium hover:bg-primary/90 transition-colors"
               >
                 <Plus className="w-3.5 h-3.5" /> Criar Competição
-              </Button>
+              </button>
             </div>
           ) : (
             <div className="space-y-1.5">
               {recentTournaments.map((t) => (
-                <Button variant="plain" size="plain"
+                <button
                   key={t.id}
                   onClick={() => navigate(`/tournament/${t.id}`)}
                   className="w-full flex items-center gap-3 p-3 rounded-lg hover:bg-secondary/50 transition-colors text-left group"
                 >
-                  <div className="w-9 h-9 rounded-lg surface-item flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-lg bg-secondary/60 flex items-center justify-center shrink-0">
                     {t.logo ? (
                       <img src={t.logo} alt="" className="w-7 h-7 object-contain rounded" />
                     ) : (
@@ -143,7 +140,7 @@ export default function DashboardPage() {
                     </p>
                   </div>
                   {t.finalized ? (
-                    <span className="text-[10px] px-2 py-0.5 rounded-full surface-accent text-accent-foreground font-medium shrink-0">
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-accent text-accent-foreground font-medium shrink-0">
                       Finalizado
                     </span>
                   ) : (
@@ -151,7 +148,7 @@ export default function DashboardPage() {
                       Em andamento
                     </span>
                   )}
-                </Button>
+                </button>
               ))}
             </div>
           )}
@@ -164,14 +161,14 @@ export default function DashboardPage() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.35 }}
-            className="rounded-xl surface-card text-card-foreground border border-border p-5"
+            className="rounded-xl bg-card text-card-foreground border border-border p-5"
           >
             <h2 className="text-sm font-display font-bold text-foreground mb-3 flex items-center gap-2">
               <Star className="w-4 h-4 text-primary" /> Maior Campeão
             </h2>
             {topChamp ? (
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-lg surface-item flex items-center justify-center">
+                <div className="w-12 h-12 rounded-lg bg-secondary/60 flex items-center justify-center">
                   {topChamp.logo ? (
                     <img src={topChamp.logo} alt="" className="w-10 h-10 object-contain" />
                   ) : (
@@ -195,7 +192,7 @@ export default function DashboardPage() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.45 }}
-            className="rounded-xl surface-card text-card-foreground border border-border p-5"
+            className="rounded-xl bg-card text-card-foreground border border-border p-5"
           >
             <h2 className="text-sm font-display font-bold text-foreground mb-3 flex items-center gap-2">
               <TrendingUp className="w-4 h-4 text-primary" /> Ações Rápidas
@@ -206,19 +203,19 @@ export default function DashboardPage() {
                 { label: "Novo Time", to: "/teams/create", icon: Shield },
                 { label: "Amistoso", to: "/friendly", icon: Swords },
               ].map((action) => (
-                <Button variant="plain" size="plain"
+                <button
                   key={action.to}
                   onClick={() => navigate(action.to)}
                   className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-colors"
                 >
                   <action.icon className="w-3.5 h-3.5" />
                   {action.label}
-                </Button>
+                </button>
               ))}
             </div>
           </motion.div>
         </div>
       </div>
-    </PageContainer>
+    </div>
   );
 }

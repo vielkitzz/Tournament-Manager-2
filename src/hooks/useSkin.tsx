@@ -1,5 +1,4 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, ReactNode } from "react";
-import { SKIN_DEFAULTS, type DefaultSkinToken } from "@/lib/skinDefaults";
 import { googleFontsUrl, skinSurfaceCss } from "@/lib/skinStyles";
 import { saveImage, loadImage, deleteImages } from "./useSkinImageStore";
 
@@ -28,8 +27,6 @@ export interface SkinExtras {
   radius?: number;
   stylePreset?: string;
   surfaceOpacity?: number;
-  /** Card background opacity, independent of other surfaces (0..1). */
-  cardOpacity?: number;
   glassBlur?: number;
   borderWidth?: number;
   relief?: number;
@@ -238,7 +235,6 @@ interface SkinContextValue {
   skins: Skin[];
   activeSkin: Skin;
   setActiveSkin: (id: string) => void;
-  toggleTheme: () => void;
   createCustomSkin: (input: { label: string; base?: "light" | "dark"; from?: Skin }) => Skin;
   updateCustomSkin: (
     id: string,
@@ -252,7 +248,6 @@ interface SkinContextValue {
   duplicateSkin: (id: string, label?: string) => Skin | null;
   importSkins: (skins: Skin[]) => void;
   setCustomLogo: (id: string, logoUrl: string | null) => void;
-  saveCustomSkin: (skin: Skin) => Promise<void>;
 }
 
 const SkinContext = createContext<SkinContextValue | null>(null);
@@ -312,17 +307,19 @@ async function restoreSkinsFromIdb(): Promise<Skin[] | null> {
   }
 }
 
-export function applySkinToDocument(skin: Skin, targetDocument: Document = document) {
-  const root = targetDocument.documentElement;
+function applySkinToDocument(skin: Skin) {
+  const root = document.documentElement;
   root.classList.toggle("light", skin.base === "light");
   root.classList.toggle("dark", skin.base === "dark");
   root.setAttribute("data-skin", skin.id);
 
-  // Replace every default, including fonts and gradients, on each selection.
-  Object.entries(SKIN_DEFAULTS[skin.base]).forEach(([key, value]) => {
-    root.style.setProperty(`--${key}`, value);
+  ALL_TOKEN_KEYS.forEach((key) => {
+    root.style.removeProperty(`--${key}`);
   });
-  ["font-scale", "letter-spacing", "shadow-strength"].forEach((key) => root.style.removeProperty(`--${key}`));
+
+  ["radius", "font-sans", "font-heading", "font-scale", "letter-spacing", "shadow-strength"].forEach((k) =>
+    root.style.removeProperty(`--${k}`),
+  );
 
   Object.entries(skin.tokens).forEach(([key, value]) => {
     if (typeof value === "string" && value.trim()) {
@@ -330,7 +327,7 @@ export function applySkinToDocument(skin: Skin, targetDocument: Document = docum
     }
   });
 
-  applySkinExtrasToDocument(skin, targetDocument);
+  applySkinExtrasToDocument(skin);
 }
 
 /**
@@ -349,7 +346,7 @@ function buildGradientCss(g: SkinGradient): string {
   return `linear-gradient(${g.angle}deg, ${g.from}, ${g.to})`;
 }
 
-function applySkinExtrasToDocument(skin: Skin, document: Document) {
+function applySkinExtrasToDocument(skin: Skin) {
   const root = document.documentElement;
   const extras = skin.extras || {};
 
@@ -398,8 +395,18 @@ function applySkinExtrasToDocument(skin: Skin, document: Document) {
 
   const rules: string[] = [skinSurfaceCss(extras)];
 
-  if (extras.fontHeading?.trim()) {
-    root.style.setProperty("--font-heading", `${toFontFamily(extras.fontHeading)}, sans-serif`);
+  // Headings font
+  if (extras.fontHeading && extras.fontHeading.trim()) {
+    rules.push(
+      `h1,h2,h3,h4,h5,h6,.font-display{font-family:${toFontFamily(extras.fontHeading)},'Space Grotesk',sans-serif !important;}`,
+    );
+  }
+
+  // Font sans no body
+  if (extras.fontSans && extras.fontSans.trim()) {
+    rules.push(
+      `body, button, input, textarea, select { font-family: ${toFontFamily(extras.fontSans)}, ui-sans-serif, system-ui, sans-serif !important; }`,
+    );
   }
 
   // Letter spacing
@@ -435,16 +442,47 @@ function applySkinExtrasToDocument(skin: Skin, document: Document) {
     const pos = bgImage ? extras.backgroundPosition || "center" : "0 0";
     const blur = extras.backgroundBlur || 0;
     rules.push(
-      `body{background-image:${bgLayers.join(",")};` +
-        `background-color: transparent;` +
+      `body{background-image:${bgLayers.join(",")} !important;` +
+        `background-color: transparent !important;` +
         `background-size:${size};background-position:${pos};background-attachment:fixed;background-repeat:no-repeat;}` +
-        `body > #root > .app-shell{background-color: transparent;}`,
+        `body > #root > .bg-background{background-color: transparent !important;}`,
     );
     if (blur > 0) {
       rules.push(
         `body::before{content:'';position:fixed;inset:0;backdrop-filter:blur(${blur}px);pointer-events:none;z-index:-1;}`,
       );
     }
+  }
+
+  // Card gradient
+  if (gradients.card?.enabled) {
+    const css = buildGradientCss(gradients.card);
+    rules.push(`:root{--gradient-card:${css};}`);
+    rules.push(`.bg-card{background-image:${css} !important;}`);
+  }
+
+  // Primary gradient
+  if (gradients.primary?.enabled) {
+    const css = buildGradientCss(gradients.primary);
+    rules.push(`.bg-primary{background-image:${css} !important;}`);
+  }
+
+  // Accent gradient
+  if (gradients.accent?.enabled) {
+    const css = buildGradientCss(gradients.accent);
+    rules.push(`.bg-accent{background-image:${css} !important;}`);
+  }
+
+  // Sidebar gradient
+  if (gradients.sidebar?.enabled) {
+    const css = buildGradientCss(gradients.sidebar);
+    rules.push(`[data-sidebar="sidebar"],aside.app-sidebar{background-image:${css} !important;}`);
+  }
+
+  // Button gradient
+  if (gradients.button?.enabled) {
+    const css = buildGradientCss(gradients.button);
+    rules.push(`button.bg-primary,.btn-primary,[data-variant="default"]{background-image:${css} !important;}`);
   }
 
   // Uploaded fonts (@font-face)
@@ -462,7 +500,7 @@ export function SkinProvider({ children }: { children: ReactNode }) {
   const [customSkins, setCustomSkins] = useState<Skin[]>(() => loadCustomSkins());
   const [activeId, setActiveId] = useState<string>(() => {
     if (typeof window === "undefined") return "default-dark";
-    return localStorage.getItem(STORAGE_KEY_ACTIVE) || (localStorage.getItem("tm2-theme") === "light" ? "default-light" : "default-dark");
+    return localStorage.getItem(STORAGE_KEY_ACTIVE) || "default-dark";
   });
   // Guards contra perda silenciosa de skins:
   // - Se o localStorage estava corrompido (parse falhou) NÃO sobrescrevemos
@@ -533,8 +571,18 @@ export function SkinProvider({ children }: { children: ReactNode }) {
       localStorage.setItem(STORAGE_KEY_CUSTOM, JSON.stringify(customSkins));
     } catch (error) {
       console.error("Erro ao guardar skins", error);
-      // Never replace recoverable skins with copies missing their media.
-      // Keep the complete IndexedDB backup and the previous browser value.
+      // Tenta salvar sem as imagens de fundo para não travar o app
+      try {
+        const skinsWithoutImages = customSkins.map((s) => ({
+          ...s,
+          extras: s.extras ? { ...s.extras, backgroundImage: null, uploadedFonts: [] } : s.extras,
+          logoUrl: undefined,
+        }));
+        localStorage.setItem(STORAGE_KEY_CUSTOM, JSON.stringify(skinsWithoutImages));
+        console.warn("Skins salvas sem imagens (quota excedida)");
+      } catch {
+        console.error("Não foi possível salvar skins nem sem imagens");
+      }
     }
     // Backup redundante no IndexedDB (assíncrono, best-effort).
     backupSkinsToIdb(customSkins);
@@ -555,7 +603,6 @@ export function SkinProvider({ children }: { children: ReactNode }) {
     apply();
     try {
       localStorage.setItem(STORAGE_KEY_ACTIVE, activeSkin.id);
-      localStorage.setItem("tm2-theme", activeSkin.base);
     } catch {
       /* ignore */
     }
@@ -563,9 +610,6 @@ export function SkinProvider({ children }: { children: ReactNode }) {
   }, [activeSkin]);
 
   const setActiveSkin = useCallback((id: string) => setActiveId(id), []);
-  const toggleTheme = useCallback(() => {
-    setActiveId(activeSkin.base === "dark" ? "default-light" : "default-dark");
-  }, [activeSkin.base]);
 
   const createCustomSkin = useCallback(
     ({ label, base, from }: { label: string; base?: "light" | "dark"; from?: Skin }): Skin => {
@@ -656,29 +700,10 @@ export function SkinProvider({ children }: { children: ReactNode }) {
     );
   }, []);
 
-  // Commit the complete draft once; editing never touches the active theme.
-  const saveCustomSkin = useCallback(async (draft: Skin) => {
-    let saved = { ...draft, builtin: false };
-    if (saved.extras?.backgroundImage?.startsWith("data:")) {
-      const key = `background-${crypto.randomUUID()}`;
-      await saveImage(saved.id, key, saved.extras.backgroundImage);
-      saved = { ...saved, extras: { ...saved.extras, backgroundImage: `idb:${saved.id}:${key}` } };
-    }
-    const next = customSkins.some(s => s.id === saved.id)
-      ? customSkins.map(s => s.id === saved.id ? saved : s) : [...customSkins, saved];
-    // Fail before activating if browser storage is full; keep the draft intact.
-    localStorage.setItem(STORAGE_KEY_CUSTOM, JSON.stringify(next));
-    await backupSkinsToIdb(next);
-    hasMutatedRef.current = true;
-    setCustomSkins(next);
-    setActiveId(saved.id);
-  }, [customSkins]);
-
   const value: SkinContextValue = {
     skins,
     activeSkin,
     setActiveSkin,
-    toggleTheme,
     createCustomSkin,
     updateCustomSkin,
     setCustomToken,
@@ -689,7 +714,6 @@ export function SkinProvider({ children }: { children: ReactNode }) {
     duplicateSkin,
     importSkins,
     setCustomLogo,
-    saveCustomSkin,
   };
 
   return <SkinContext.Provider value={value}>{children}</SkinContext.Provider>;
@@ -727,7 +751,16 @@ export function hexToHslToken(hex: string): string | null {
 /** Resolve the effective HSL token value for a key on a given skin, falling back to defaults. */
 export function resolveTokenValue(skin: Skin, key: string): string | undefined {
   if (skin.tokens[key]) return skin.tokens[key]!;
-  return SKIN_DEFAULTS[skin.base][key as DefaultSkinToken];
+  // Read from a temporary element configured with the skin's base mode
+  if (typeof window === "undefined") return undefined;
+  const probe = document.createElement("div");
+  probe.className = skin.base === "light" ? "light" : "dark";
+  probe.style.position = "absolute";
+  probe.style.visibility = "hidden";
+  document.body.appendChild(probe);
+  const computed = getComputedStyle(probe).getPropertyValue(`--${key}`).trim();
+  document.body.removeChild(probe);
+  return computed || undefined;
 }
 
 function hslToHex(h: number, s: number, l: number): string {

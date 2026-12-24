@@ -1,5 +1,3 @@
-import { PageHeader } from "@/components/PageHeader";
-import { PageContainer } from "@/components/PageContainer";
 import { useMemo, useState } from "react";
 import { Check, ChevronsUpDown, Flame, Pencil, Plus, Shield, Trash2 } from "lucide-react";
 import { toast } from "sonner";
@@ -110,15 +108,15 @@ export default function RivalriesPage() {
   };
 
   return (
-    <PageContainer width="padrao" className="space-y-8">
+    <main className="mx-auto max-w-6xl space-y-8 p-6 lg:p-10">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <div className="mb-2 flex items-center gap-2 text-destructive">
             <Flame className="h-5 w-5" />
             <span className="text-xs font-bold uppercase tracking-widest">Rivalidades</span>
           </div>
-          <PageHeader title={<>Clássicos</>} description={<>Gerencie confrontos que aumentam a intensidade disciplinar das partidas.</>} />
-          
+          <h1 className="font-display text-3xl font-bold tracking-tight text-foreground">Clássicos</h1>
+          <p className="mt-1 text-sm text-muted-foreground">Gerencie confrontos que aumentam a intensidade disciplinar das partidas.</p>
         </div>
         <Button onClick={() => openRivalry()} className="gap-2 sm:self-auto">
           <Plus className="h-4 w-4" /> Criar clássico
@@ -145,7 +143,7 @@ export default function RivalriesPage() {
               <article
                 key={rivalry.id}
                 style={style?.container}
-                className="relative overflow-hidden rounded-lg border border-border surface-card "
+                className="relative overflow-hidden rounded-lg border border-border bg-card shadow-sm"
               >
                 <div className="flex items-start justify-between gap-3 border-b border-border/60 px-4 py-3">
                   <div className="min-w-0">
@@ -174,7 +172,7 @@ export default function RivalriesPage() {
                 </div>
                 <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-5">
                   <div className="min-w-0 text-center">
-                    <div style={accentA} className="mx-auto mb-2 flex h-14 w-14 items-center justify-center rounded-full surface-item">
+                    <div style={accentA} className="mx-auto mb-2 flex h-14 w-14 items-center justify-center rounded-full bg-secondary/70">
                       {teamA ? <TeamLogo src={teamA.logo} alt={teamA.name} className="h-10 w-10 flex shrink-0 items-center justify-center" iconClassName="h-6 w-6 text-muted-foreground" /> : <Shield className="h-6 w-6 text-muted-foreground" />}
                     </div>
                     <p className="truncate text-xs font-semibold text-foreground">{teamA?.shortName || teamA?.name || "Time excluído"}</p>
@@ -184,7 +182,7 @@ export default function RivalriesPage() {
                     <span className="text-xs font-black">{rivalry.level}/5</span>
                   </div>
                   <div className="min-w-0 text-center">
-                    <div style={accentB} className="mx-auto mb-2 flex h-14 w-14 items-center justify-center rounded-full surface-item">
+                    <div style={accentB} className="mx-auto mb-2 flex h-14 w-14 items-center justify-center rounded-full bg-secondary/70">
                       {teamB ? <TeamLogo src={teamB.logo} alt={teamB.name} className="h-10 w-10 flex shrink-0 items-center justify-center" iconClassName="h-6 w-6 text-muted-foreground" /> : <Shield className="h-6 w-6 text-muted-foreground" />}
                     </div>
                     <p className="truncate text-xs font-semibold text-foreground">{teamB?.shortName || teamB?.name || "Time excluído"}</p>
@@ -219,6 +217,6 @@ export default function RivalriesPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </PageContainer>
+    </main>
   );
 }

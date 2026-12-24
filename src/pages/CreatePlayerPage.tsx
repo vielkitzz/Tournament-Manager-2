@@ -1,5 +1,3 @@
-import { PageHeader } from "@/components/PageHeader";
-import { PageContainer } from "@/components/PageContainer";
 import { useState, useEffect, useMemo } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useTournamentStore } from "@/store/tournamentStore";
@@ -148,7 +146,7 @@ export default function CreatePlayerPage() {
 
   return (
     <PageTransition>
-      <PageContainer width="estreita" className="space-y-6">
+      <div className="p-6 lg:p-8 max-w-2xl mx-auto space-y-6">
         <Button variant="ghost" onClick={() => navigate(backPath)} className="gap-2">
           <ArrowLeft className="w-4 h-4" />
           Voltar
@@ -158,7 +156,7 @@ export default function CreatePlayerPage() {
           <CardHeader>
             <div className="flex items-center gap-3">
               {team && <TeamLogoSmall src={team.logo} name={team.name} />}
-              <PageHeader title={isEdit ? "Editar Jogador" : "Novo Jogador"} />
+              <CardTitle>{isEdit ? "Editar Jogador" : "Novo Jogador"}</CardTitle>
             </div>
           </CardHeader>
           <CardContent>
@@ -345,7 +343,7 @@ export default function CreatePlayerPage() {
             </form>
           </CardContent>
         </Card>
-      </PageContainer>
+      </div>
     </PageTransition>
   );
 }

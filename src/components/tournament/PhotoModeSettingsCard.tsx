@@ -97,7 +97,7 @@ export default function PhotoModeSettingsCard({
 
 
   return (
-    <div className="rounded-xl border border-border surface-card p-4 sm:p-5 space-y-5 lg:col-span-2">
+    <div className="rounded-xl border border-border bg-card p-4 sm:p-5 space-y-5 lg:col-span-2">
       <div className="flex items-center gap-2.5">
         <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
           <Camera className="w-4 h-4 text-primary" />
@@ -121,7 +121,7 @@ export default function PhotoModeSettingsCard({
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Controls */}
         <div className="space-y-5">
-          <div className="flex items-center justify-between p-3 rounded-lg surface-item">
+          <div className="flex items-center justify-between p-3 rounded-lg bg-secondary/40">
             <div className="space-y-0.5">
               <Label className="text-sm text-foreground">Ajuste automático por conteúdo</Label>
               <p className="text-[11px] text-muted-foreground">
@@ -140,19 +140,19 @@ export default function PhotoModeSettingsCard({
             <Label className="text-xs text-muted-foreground">Formato da imagem</Label>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               {WIDTH_PRESETS.map((p) => (
-                <Button variant="plain" size="plain"
+                <button
                   key={p.value}
                   onClick={() => update({ width: p.value, autoPreset: false })}
                   className={cn(
                     "rounded-lg border px-2 py-2 text-left transition-colors",
                     settings.width === p.value
                       ? "border-primary bg-primary/10"
-                      : "border-border surface-item hover:bg-secondary/60"
+                      : "border-border bg-secondary/40 hover:bg-secondary/60"
                   )}
                 >
                   <span className="block text-xs font-medium text-foreground">{p.label}</span>
                   <span className="block text-[10px] text-muted-foreground">{p.hint}</span>
-                </Button>
+                </button>
               ))}
             </div>
           </div>
@@ -181,18 +181,18 @@ export default function PhotoModeSettingsCard({
             <Label className="text-xs text-muted-foreground">Paleta</Label>
             <div className="grid grid-cols-2 gap-2">
               {(["app", "custom"] as const).map((p) => (
-                <Button variant="plain" size="plain"
+                <button
                   key={p}
                   onClick={() => update({ palette: p })}
                   className={cn(
                     "rounded-lg border px-3 py-2 text-xs transition-colors",
                     settings.palette === p
                       ? "border-primary bg-primary/10 text-foreground"
-                      : "border-border surface-item text-muted-foreground hover:bg-secondary/60"
+                      : "border-border bg-secondary/40 text-muted-foreground hover:bg-secondary/60"
                   )}
                 >
                   {p === "app" ? "Tema do app" : "Cores do campeonato"}
-                </Button>
+                </button>
               ))}
             </div>
           </div>
@@ -201,24 +201,24 @@ export default function PhotoModeSettingsCard({
             <Label className="text-xs text-muted-foreground">Qualidade / peso do PNG</Label>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               {QUALITY_PRESETS.map((q) => (
-                <Button variant="plain" size="plain"
+                <button
                   key={q.value}
                   onClick={() => update({ maxPixels: q.value })}
                   className={cn(
                     "rounded-lg border px-2 py-2 text-left transition-colors",
                     (settings.maxPixels ?? DEFAULT_PHOTO_MODE.maxPixels) === q.value
                       ? "border-primary bg-primary/10"
-                      : "border-border surface-item hover:bg-secondary/60"
+                      : "border-border bg-secondary/40 hover:bg-secondary/60"
                   )}
                 >
                   <span className="block text-xs font-medium text-foreground">{q.label}</span>
                   <span className="block text-[10px] text-muted-foreground">{q.hint}</span>
-                </Button>
+                </button>
               ))}
             </div>
           </div>
 
-          <div className="flex items-center justify-between p-3 rounded-lg surface-item">
+          <div className="flex items-center justify-between p-3 rounded-lg bg-secondary/40">
             <div className="space-y-0.5">
               <Label className="text-sm text-foreground">Alto contraste</Label>
               <p className="text-[11px] text-muted-foreground">
@@ -250,7 +250,7 @@ export default function PhotoModeSettingsCard({
             </div>
           )}
 
-          <div className="flex items-center justify-between p-3 rounded-lg surface-item">
+          <div className="flex items-center justify-between p-3 rounded-lg bg-secondary/40">
             <div className="space-y-0.5">
               <Label className="text-sm text-foreground">Cabeçalho na imagem</Label>
               <p className="text-[11px] text-muted-foreground">Nome da competição e etapa no topo</p>
@@ -270,18 +270,18 @@ export default function PhotoModeSettingsCard({
                       { key: "none", label: "Sem ícone" },
                     ] as const
                   ).map((opt) => (
-                    <Button variant="plain" size="plain"
+                    <button
                       key={opt.key}
                       onClick={() => update({ logoMode: opt.key })}
                       className={cn(
                         "rounded-lg border px-2 py-2 text-[11px] leading-tight transition-colors",
                         (settings.logoMode ?? "tournament") === opt.key
                           ? "border-primary bg-primary/10 text-foreground"
-                          : "border-border surface-item text-muted-foreground hover:bg-secondary/60"
+                          : "border-border bg-secondary/40 text-muted-foreground hover:bg-secondary/60"
                       )}
                     >
                       {opt.label}
-                    </Button>
+                    </button>
                   ))}
                 </div>
                 {settings.logoMode === "tournament" && !tournamentLogo && (
@@ -317,7 +317,7 @@ export default function PhotoModeSettingsCard({
                     value={settings.title}
                     placeholder={tournamentName}
                     onChange={(e) => update({ title: e.target.value })}
-                    className="surface-item border-border"
+                    className="bg-secondary border-border"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -326,7 +326,7 @@ export default function PhotoModeSettingsCard({
                     value={settings.subtitle}
                     placeholder="ex: Quartas de final"
                     onChange={(e) => update({ subtitle: e.target.value })}
-                    className="surface-item border-border"
+                    className="bg-secondary border-border"
                   />
                 </div>
               </div>
@@ -339,53 +339,53 @@ export default function PhotoModeSettingsCard({
         <div className="space-y-2">
           <div className="flex items-center gap-1.5 flex-wrap">
             {(["tabela", "rodadas", "chaveamento", "partida"] as PreviewMode[]).map((m) => (
-              <Button variant="plain" size="plain"
+              <button
                 key={m}
                 onClick={() => setMode(m)}
                 className={cn(
                   "px-2.5 py-1 rounded-md text-[11px] capitalize transition-colors",
                   mode === m
-                    ? "skin-action surface-primary text-primary-foreground"
-                    : "surface-item text-muted-foreground hover:text-foreground"
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-secondary/50 text-muted-foreground hover:text-foreground"
                 )}
               >
                 {m}
-              </Button>
+              </button>
             ))}
             <div className="ml-auto flex items-center gap-1">
-              <Button variant="plain" size="plain"
+              <button
                 onClick={() => setDevice("mobile")}
                 title="Simular celular"
                 className={cn(
                   "p-1.5 rounded-md transition-colors",
-                  device === "mobile" ? "skin-action surface-primary text-primary-foreground" : "surface-item text-muted-foreground"
+                  device === "mobile" ? "bg-primary text-primary-foreground" : "bg-secondary/50 text-muted-foreground"
                 )}
               >
                 <Smartphone className="w-3.5 h-3.5" />
-              </Button>
-              <Button variant="plain" size="plain"
+              </button>
+              <button
                 onClick={() => setDevice("desktop")}
                 title="Simular desktop"
                 className={cn(
                   "p-1.5 rounded-md transition-colors",
-                  device === "desktop" ? "skin-action surface-primary text-primary-foreground" : "surface-item text-muted-foreground"
+                  device === "desktop" ? "bg-primary text-primary-foreground" : "bg-secondary/50 text-muted-foreground"
                 )}
               >
                 <Monitor className="w-3.5 h-3.5" />
-              </Button>
+              </button>
             </div>
           </div>
 
           <div
             className={cn(
               "border border-border overflow-hidden mx-auto",
-              device === "mobile" ? "rounded-lg p-2 surface-item" : "rounded-lg"
+              device === "mobile" ? "rounded-[1.6rem] p-2 bg-secondary/40" : "rounded-lg"
             )}
             style={{ width: PREVIEW_WIDTH[device] + (device === "mobile" ? 16 : 0), maxWidth: "100%" }}
           >
             <div
               style={{ ...vars, fontSize: `${previewFont}px` } as React.CSSProperties}
-              className={cn("bg-background text-foreground p-3", device === "mobile" && "rounded-lg")}
+              className={cn("bg-background text-foreground p-3", device === "mobile" && "rounded-[1.1rem]")}
             >
 
               {settings.showHeader && (
@@ -401,7 +401,7 @@ export default function PhotoModeSettingsCard({
                       style={{ width: "2.2em", height: "2.2em" }}
                     />
                   )}
-                  <span className="w-1 self-stretch min-h-[1.6em] rounded-full surface-primary" />
+                  <span className="w-1 self-stretch min-h-[1.6em] rounded-full bg-primary" />
 
                   <div className="min-w-0">
                     <div className="font-bold leading-tight truncate" style={{ fontSize: "1.3em" }}>
@@ -426,7 +426,7 @@ export default function PhotoModeSettingsCard({
                     <div
                       key={pos}
                       style={podiumRowStyle(SAMPLE_COLORS[i], i + 1)}
-                      className="flex items-center gap-2 rounded-md surface-card px-2 py-1.5 overflow-hidden"
+                      className="flex items-center gap-2 rounded-md bg-card px-2 py-1.5 overflow-hidden"
                     >
                       <span className="text-muted-foreground w-4">{pos}</span>
                       <span className="w-[1.6em] h-[1.6em] rounded-full bg-primary/25 border border-border" />
@@ -434,7 +434,7 @@ export default function PhotoModeSettingsCard({
                       <span
                         className={cn(
                           "px-2 py-0.5 rounded font-bold",
-                          i === 0 ? "surface-primary text-primary-foreground" : "surface-item text-foreground"
+                          i === 0 ? "bg-primary text-primary-foreground" : "bg-secondary text-foreground"
                         )}
                       >
                         {pts}
@@ -450,10 +450,10 @@ export default function PhotoModeSettingsCard({
                     ["Harley", "2 - 1", "Molde"],
                     ["Portuguesa", "0 - 0", "AIK"],
                   ].map(([h, s, a]) => (
-                    <div key={h} className="flex items-center gap-2 rounded-md surface-card px-2 py-2">
+                    <div key={h} className="flex items-center gap-2 rounded-md bg-card px-2 py-2">
                       <span className="flex-1 text-right truncate font-medium">{h}</span>
                       <span className="w-[1.4em] h-[1.4em] rounded-full bg-primary/25 border border-border" />
-                      <span className="px-2 py-0.5 rounded surface-primary text-primary-foreground font-bold">{s}</span>
+                      <span className="px-2 py-0.5 rounded bg-primary text-primary-foreground font-bold">{s}</span>
                       <span className="w-[1.4em] h-[1.4em] rounded-full bg-primary/25 border border-border" />
                       <span className="flex-1 truncate font-medium">{a}</span>
                     </div>
@@ -465,7 +465,7 @@ export default function PhotoModeSettingsCard({
                 <div className="flex items-center gap-3">
                   <div className="space-y-2 flex-1">
                     {["PSG / CHE", "GAL / LIV"].map((p) => (
-                      <div key={p} className="rounded-md surface-card border border-border px-2 py-1.5 truncate">
+                      <div key={p} className="rounded-md bg-card border border-border px-2 py-1.5 truncate">
                         {p}
                       </div>
                     ))}
@@ -473,7 +473,7 @@ export default function PhotoModeSettingsCard({
                   <div className="w-6 border-t-2 border-primary" />
                   <div
                     style={championBoxStyle(SAMPLE_COLORS[0])?.container}
-                    className="flex-1 rounded-md surface-card border px-2 py-3 text-center font-semibold overflow-hidden"
+                    className="flex-1 rounded-md bg-card border px-2 py-3 text-center font-semibold overflow-hidden"
                   >
                     Campeão
                   </div>
@@ -481,8 +481,8 @@ export default function PhotoModeSettingsCard({
               )}
 
               {mode === "partida" && (
-                <div className="overflow-hidden rounded-md border border-border surface-card">
-                  <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 surface-item px-3 py-3 text-center">
+                <div className="overflow-hidden rounded-md border border-border bg-card">
+                  <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 bg-secondary/50 px-3 py-3 text-center">
                     <div className="min-w-0">
                       <span className="mx-auto mb-1 block h-[2.2em] w-[2.2em] rounded-full border border-border bg-primary/25" />
                       <p className="truncate font-bold">Harley</p>
@@ -497,8 +497,8 @@ export default function PhotoModeSettingsCard({
                   </div>
                   <div className="space-y-1 px-3 py-2">
                     <p className="font-semibold text-muted-foreground">Gols</p>
-                    <div className="rounded surface-item px-2 py-1">18' · Rivaldo</div>
-                    <div className="rounded surface-item px-2 py-1">63' · Almeida</div>
+                    <div className="rounded bg-secondary/40 px-2 py-1">18' · Rivaldo</div>
+                    <div className="rounded bg-secondary/40 px-2 py-1">63' · Almeida</div>
                   </div>
                 </div>
               )}

@@ -1,7 +1,3 @@
-import { MotionButton } from "@/components/MotionButton";
-import { PageHeader } from "@/components/PageHeader";
-import { PageContainer } from "@/components/PageContainer";
-import { Button } from "@/components/ui/button";
 import { useState, useCallback, DragEvent, useMemo, memo, useEffect, useDeferredValue } from "react";
 import { motion } from "framer-motion";
 import FolderBreadcrumb from "@/components/FolderBreadcrumb";
@@ -98,7 +94,7 @@ const TeamCard = memo(function TeamCard({
           draggable={!selectionMode}
           onDragStart={handleDragStart}
           onClick={handleCardClick}
-          className={`p-3 rounded-xl surface-card text-card-foreground border transition-all relative overflow-hidden group cursor-pointer active:scale-[0.98] ${
+          className={`p-3 rounded-xl bg-card text-card-foreground border transition-all relative overflow-hidden group cursor-pointer active:scale-[0.98] ${
             selected ? "border-primary ring-2 ring-primary/40" : "border-border hover:border-primary/40"
           }`}
         >
@@ -138,7 +134,7 @@ const TeamCard = memo(function TeamCard({
             </div>
             {!selectionMode && (
             <div className="flex flex-col gap-1 opacity-0 group-hover:opacity-100 transition-opacity" onClick={stop}>
-              <Button variant="plain" size="plain"
+              <button
                 onClick={(e) => {
                   e.stopPropagation();
                   onEdit();
@@ -146,8 +142,8 @@ const TeamCard = memo(function TeamCard({
                 className="p-1.5 rounded-md hover:bg-secondary text-muted-foreground hover:text-foreground"
               >
                 <Pencil className="w-3.5 h-3.5" />
-              </Button>
-              <Button variant="plain" size="plain"
+              </button>
+              <button
                 onClick={(e) => {
                   e.stopPropagation();
                   onDuplicate(e);
@@ -155,15 +151,15 @@ const TeamCard = memo(function TeamCard({
                 className="p-1.5 rounded-md hover:bg-secondary text-muted-foreground hover:text-foreground"
               >
                 <Copy className="w-3.5 h-3.5" />
-              </Button>
+              </button>
               <AlertDialog>
                 <AlertDialogTrigger asChild>
-                  <Button variant="plain" size="plain"
+                  <button
                     onClick={stop}
                     className="p-1.5 rounded-md hover:bg-destructive/20 text-muted-foreground hover:text-destructive"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
-                  </Button>
+                  </button>
                 </AlertDialogTrigger>
                 <AlertDialogContent onClick={stop}>
                   <AlertDialogHeader>
@@ -302,10 +298,10 @@ const FolderNode = memo(function FolderNode({
       onDragLeave={onDragLeave}
       onDrop={(e) => onDrop(e, folder.id)}
     >
-      {dropPosition === "before" && <div className="absolute inset-x-1 top-0 z-20 h-0.5 surface-primary" />}
-      {dropPosition === "after" && <div className="absolute inset-x-1 bottom-0 z-20 h-0.5 surface-primary" />}
+      {dropPosition === "before" && <div className="absolute inset-x-1 top-0 z-20 h-0.5 bg-primary" />}
+      {dropPosition === "after" && <div className="absolute inset-x-1 bottom-0 z-20 h-0.5 bg-primary" />}
       <div
-        className="flex items-center gap-2 px-3 py-2.5 surface-item cursor-pointer hover:bg-secondary/50 transition-colors"
+        className="flex items-center gap-2 px-3 py-2.5 bg-secondary/30 cursor-pointer hover:bg-secondary/50 transition-colors"
         onClick={() => onToggle(folder.id)}
         draggable
         onDragStart={(e) => onFolderDragStart(e, folder.id)}
@@ -345,34 +341,34 @@ const FolderNode = memo(function FolderNode({
 
         <div className="flex items-center gap-0.5" onClick={(e) => e.stopPropagation()}>
           {siblingIndex > 0 && (
-            <Button variant="plain" size="plain"
+            <button
               onClick={() => onMoveFolder(folder.id, "up")}
               className="p-1 rounded hover:bg-secondary text-muted-foreground hover:text-foreground"
               title="Mover para cima"
             >
               <ArrowUp className="w-3 h-3" />
-            </Button>
+            </button>
           )}
           {siblingIndex < siblingCount - 1 && (
-            <Button variant="plain" size="plain"
+            <button
               onClick={() => onMoveFolder(folder.id, "down")}
               className="p-1 rounded hover:bg-secondary text-muted-foreground hover:text-foreground"
               title="Mover para baixo"
             >
               <ArrowDown className="w-3 h-3" />
-            </Button>
+            </button>
           )}
-          <Button variant="plain" size="plain"
+          <button
             onClick={() => onEdit(folder.id, folder.name)}
             className="p-1 rounded hover:bg-secondary text-muted-foreground hover:text-foreground"
           >
             <Pencil className="w-3 h-3" />
-          </Button>
+          </button>
           <AlertDialog>
             <AlertDialogTrigger asChild>
-              <Button variant="plain" size="plain" className="p-1 rounded hover:bg-destructive/20 text-muted-foreground hover:text-destructive">
+              <button className="p-1 rounded hover:bg-destructive/20 text-muted-foreground hover:text-destructive">
                 <Trash2 className="w-3 h-3" />
-              </Button>
+              </button>
             </AlertDialogTrigger>
             <AlertDialogContent>
               <AlertDialogHeader>
@@ -799,11 +795,11 @@ export default function TeamsPage() {
   );
 
   return (
-    <PageContainer width="padrao" className="">
+    <div className="p-6 lg:p-10 max-w-7xl mx-auto">
       <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <PageHeader title={<>Meus Times</>} description={<>Gerencie e organize seus times</>} />
-          
+          <h1 className="text-2xl font-display font-bold text-foreground tracking-tight">Meus Times</h1>
+          <p className="text-sm text-muted-foreground mt-1">Gerencie e organize seus times</p>
         </div>
         <div className="flex items-center gap-2">
           {teams.length > 0 && (
@@ -819,22 +815,22 @@ export default function TeamsPage() {
           )}
           {teams.length > 0 && (
             <div className="flex items-center rounded-lg border border-border overflow-hidden shrink-0">
-              <Button variant="plain" size="plain"
+              <button
                 onClick={() => setSortBy("name")}
-                className={`px-3 py-2 text-xs font-medium transition-colors ${sortBy === "name" ? "skin-action surface-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground hover:bg-secondary"}`}
+                className={`px-3 py-2 text-xs font-medium transition-colors ${sortBy === "name" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground hover:bg-secondary"}`}
               >
                 A-Z
-              </Button>
-              <Button variant="plain" size="plain"
+              </button>
+              <button
                 onClick={() => setSortBy("rate")}
-                className={`px-3 py-2 text-xs font-medium transition-colors ${sortBy === "rate" ? "skin-action surface-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground hover:bg-secondary"}`}
+                className={`px-3 py-2 text-xs font-medium transition-colors ${sortBy === "rate" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground hover:bg-secondary"}`}
               >
                 Rate
-              </Button>
+              </button>
             </div>
           )}
           {folders.length > 0 && (
-            <Button variant="plain" size="plain"
+            <button
               onClick={() => {
                 const allOpen = folders.every((f) => openFolders.has(f.id));
                 setOpenFolders(allOpen ? new Set() : new Set(folders.map((f) => f.id)));
@@ -843,17 +839,17 @@ export default function TeamsPage() {
               className="p-2 rounded-lg border border-border hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors shrink-0"
             >
               <ChevronsDownUp className="w-4 h-4" />
-            </Button>
+            </button>
           )}
-          <Button variant="plain" size="plain"
+          <button
             onClick={handleAddFolder}
             title="Nova pasta"
             className="p-2 rounded-lg border border-border hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors shrink-0"
           >
             <FolderPlus className="w-4 h-4" />
-          </Button>
+          </button>
           {teams.length > 0 && (
-            <Button variant="plain" size="plain"
+            <button
               onClick={() => (selectionMode ? exitSelectionMode() : setSelectionMode(true))}
               title={selectionMode ? "Sair do modo seleção" : "Selecionar times"}
               className={`p-2 rounded-lg border transition-colors shrink-0 ${
@@ -863,7 +859,7 @@ export default function TeamsPage() {
               }`}
             >
               {selectionMode ? <X className="w-4 h-4" /> : <CheckSquare className="w-4 h-4" />}
-            </Button>
+            </button>
           )}
         </div>
       </div>
@@ -873,27 +869,27 @@ export default function TeamsPage() {
           <span className="text-sm font-medium text-foreground">
             {selectedIds.size} time{selectedIds.size === 1 ? "" : "s"} selecionado{selectedIds.size === 1 ? "" : "s"}
           </span>
-          <Button variant="plain" size="plain"
+          <button
             onClick={handleSelectAllVisible}
             className="text-xs text-primary hover:underline"
           >
             Selecionar todos visíveis ({filteredTeams.length})
-          </Button>
-          <Button variant="plain" size="plain"
+          </button>
+          <button
             onClick={() => setSelectedIds(new Set())}
             className="text-xs text-muted-foreground hover:text-foreground"
           >
             Limpar seleção
-          </Button>
+          </button>
           <div className="flex-1" />
           <AlertDialog open={showBulkConfirm} onOpenChange={setShowBulkConfirm}>
             <AlertDialogTrigger asChild>
-              <Button variant="plain" size="plain"
+              <button
                 disabled={selectedIds.size === 0}
                 className="px-3 py-1.5 text-xs font-medium rounded-lg bg-destructive text-destructive-foreground hover:bg-destructive/90 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5"
               >
                 <Trash2 className="w-3.5 h-3.5" /> Excluir selecionados
-              </Button>
+              </button>
             </AlertDialogTrigger>
             <AlertDialogContent>
               <AlertDialogHeader>
@@ -1026,14 +1022,14 @@ export default function TeamsPage() {
                   </motion.div>
                 ))}
 
-                <MotionButton variant="plain" size="plain"
+                <motion.button
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   onClick={() => navigate("/teams/create")}
                   className="h-[76px] rounded-xl border-2 border-dashed border-border hover:border-primary/50 flex items-center justify-center transition-all hover:bg-primary/5"
                 >
                   <Plus className="w-8 h-8 text-muted-foreground" />
-                </MotionButton>
+                </motion.button>
               </div>
 
               {teams.length === 0 && (
@@ -1058,6 +1054,6 @@ export default function TeamsPage() {
           )}
         </div>
       )}
-    </PageContainer>
+    </div>
   );
 }

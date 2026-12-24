@@ -1,5 +1,3 @@
-import { PageHeader } from "@/components/PageHeader";
-import { PageContainer } from "@/components/PageContainer";
 import { useMemo, useRef, useState, useEffect } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { useTournamentStore } from "@/store/tournamentStore";
@@ -226,24 +224,24 @@ function SolaraSyncButton({ tm2TeamId }: SolaraSyncButtonProps) {
   if (currentLink) {
     return (
       <>
-        <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-success/10 border border-success/30 text-sm">
-          <Link2 className="w-3.5 h-3.5 text-success" />
-          <span className="text-success dark:text-success font-medium">{currentLink.solarahub_club_name}</span>
-          <Button variant="plain" size="plain"
+        <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-green-500/10 border border-green-500/30 text-sm">
+          <Link2 className="w-3.5 h-3.5 text-green-500" />
+          <span className="text-green-600 dark:text-green-400 font-medium">{currentLink.solarahub_club_name}</span>
+          <button
             onClick={handleRefresh}
             disabled={refreshing}
             className="ml-1 text-muted-foreground hover:text-primary transition-colors disabled:opacity-50"
             title="Atualizar sincronização"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? "animate-spin" : ""}`} />
-          </Button>
-          <Button variant="plain" size="plain"
+          </button>
+          <button
             onClick={() => setShowUnlinkConfirm(true)}
             className="ml-1 text-muted-foreground hover:text-destructive transition-colors"
             title="Desvincular"
           >
             <Unlink className="w-3.5 h-3.5" />
-          </Button>
+          </button>
         </div>
 
         <Dialog open={showUnlinkConfirm} onOpenChange={setShowUnlinkConfirm}>
@@ -273,7 +271,7 @@ function SolaraSyncButton({ tm2TeamId }: SolaraSyncButtonProps) {
       <Button
         variant="outline"
         size="sm"
-        className="gap-2 h-9 border-dashed border-primary text-primary hover:bg-primary dark:hover:bg-primary"
+        className="gap-2 h-9 border-dashed border-blue-400 text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950"
         onClick={() => setOpen(true)}
       >
         <LinkIcon className="w-3.5 h-3.5" />
@@ -284,7 +282,7 @@ function SolaraSyncButton({ tm2TeamId }: SolaraSyncButtonProps) {
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <Link2 className="w-4 h-4 text-primary" />
+              <Link2 className="w-4 h-4 text-blue-500" />
               Vincular ao SolaraHub
             </DialogTitle>
           </DialogHeader>
@@ -465,7 +463,7 @@ export default function ClubSquadPage() {
 
   return (
     <PageTransition>
-      <PageContainer width="larga" className="space-y-6">
+      <div className="p-6 lg:p-8 space-y-6">
         <div className="flex items-center justify-between flex-wrap gap-4">
           <div className="flex items-center gap-4">
             <Button variant="ghost" size="icon" onClick={() => navigate("/squads")}>
@@ -473,8 +471,8 @@ export default function ClubSquadPage() {
             </Button>
             <TeamLogo src={team.logo} alt={team.name} size={40} />
             <div>
-              <PageHeader title={<>{team.name}</>} description={<>{squad.length} jogadores</>} />
-              
+              <h1 className="text-xl font-bold">{team.name}</h1>
+              <p className="text-sm text-muted-foreground">{squad.length} jogadores</p>
             </div>
           </div>
           <div className="flex items-center gap-2 flex-wrap">
@@ -616,7 +614,7 @@ export default function ClubSquadPage() {
             </Table>
           </div>
         )}
-      </PageContainer>
+      </div>
 
       <Dialog open={showCreateYearDialog} onOpenChange={setShowCreateYearDialog}>
         <DialogContent className="sm:max-w-sm">

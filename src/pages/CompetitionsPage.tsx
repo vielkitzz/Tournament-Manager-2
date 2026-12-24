@@ -1,7 +1,3 @@
-import { MotionButton } from "@/components/MotionButton";
-import { PageHeader } from "@/components/PageHeader";
-import { PageContainer } from "@/components/PageContainer";
-import { Button } from "@/components/ui/button";
 // Extracted from the old HomePage – lists all competitions
 import { useState, useCallback, DragEvent, useMemo, memo, useEffect } from "react";
 import { motion } from "framer-motion";
@@ -84,11 +80,11 @@ const CompetitionCard = memo(function CompetitionCard({
         <div draggable onDragStart={handleDragStart} onClick={onNavigate} className="group cursor-pointer">
           <motion.div
             whileHover={{ y: -2, boxShadow: "0 8px 30px hsl(var(--primary) / 0.12)" }}
-            className="h-[120px] p-5 rounded-xl surface-card text-card-foreground border border-border hover:border-primary/30 transition-all relative cursor-grab active:cursor-grabbing"
+            className="h-[120px] p-5 rounded-xl bg-card text-card-foreground border border-border hover:border-primary/30 transition-all relative cursor-grab active:cursor-grabbing"
           >
             <div className="flex items-start gap-4 h-full">
               <GripVertical className="w-3.5 h-3.5 text-muted-foreground/50 shrink-0 mt-3" />
-              <div className="w-11 h-11 rounded-lg surface-item flex items-center justify-center shrink-0">
+              <div className="w-11 h-11 rounded-lg bg-secondary/60 flex items-center justify-center shrink-0">
                 {tournament.logo ? (
                   <img src={tournament.logo} alt="" className="w-9 h-9 object-contain rounded" />
                 ) : (
@@ -107,7 +103,7 @@ const CompetitionCard = memo(function CompetitionCard({
                 </p>
               </div>
               <div className="flex flex-col gap-1 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
-                <Button variant="plain" size="plain"
+                <button
                   onClick={(e) => {
                     e.stopPropagation();
                     onNavigate();
@@ -116,8 +112,8 @@ const CompetitionCard = memo(function CompetitionCard({
                   title="Editar"
                 >
                   <Pencil className="w-3.5 h-3.5" />
-                </Button>
-                <Button variant="plain" size="plain"
+                </button>
+                <button
                   onClick={(e) => {
                     e.stopPropagation();
                     onDuplicate();
@@ -126,15 +122,15 @@ const CompetitionCard = memo(function CompetitionCard({
                   title="Duplicar"
                 >
                   <Copy className="w-3.5 h-3.5" />
-                </Button>
+                </button>
                 <AlertDialog>
                   <AlertDialogTrigger asChild>
-                    <Button variant="plain" size="plain"
+                    <button
                       onClick={(e) => e.stopPropagation()}
                       className="p-1.5 rounded-md hover:bg-destructive/20 text-muted-foreground hover:text-destructive transition-colors"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
-                    </Button>
+                    </button>
                   </AlertDialogTrigger>
                   <AlertDialogContent onClick={(e) => e.stopPropagation()}>
                     <AlertDialogHeader>
@@ -269,10 +265,10 @@ const CompetitionFolderNode = memo(function CompetitionFolderNode({
       onDragLeave={onDragLeave}
       onDrop={(e) => onDrop(e, folder.id)}
     >
-      {dropPosition === "before" && <div className="absolute inset-x-1 top-0 z-20 h-0.5 surface-primary" />}
-      {dropPosition === "after" && <div className="absolute inset-x-1 bottom-0 z-20 h-0.5 surface-primary" />}
+      {dropPosition === "before" && <div className="absolute inset-x-1 top-0 z-20 h-0.5 bg-primary" />}
+      {dropPosition === "after" && <div className="absolute inset-x-1 bottom-0 z-20 h-0.5 bg-primary" />}
       <div
-        className="flex items-center gap-2 px-3 py-2.5 surface-item cursor-pointer hover:bg-secondary/50 transition-colors"
+        className="flex items-center gap-2 px-3 py-2.5 bg-secondary/30 cursor-pointer hover:bg-secondary/50 transition-colors"
         onClick={() => onToggle(folder.id)}
         draggable
         onDragStart={(e) => onFolderDragStart(e, folder.id)}
@@ -312,34 +308,34 @@ const CompetitionFolderNode = memo(function CompetitionFolderNode({
 
         <div className="flex items-center gap-0.5" onClick={(e) => e.stopPropagation()}>
           {siblingIndex > 0 && (
-            <Button variant="plain" size="plain"
+            <button
               onClick={() => onMoveFolder(folder.id, "up")}
               className="p-1 rounded hover:bg-secondary text-muted-foreground hover:text-foreground"
               title="Mover para cima"
             >
               <ArrowUp className="w-3 h-3" />
-            </Button>
+            </button>
           )}
           {siblingIndex < siblingCount - 1 && (
-            <Button variant="plain" size="plain"
+            <button
               onClick={() => onMoveFolder(folder.id, "down")}
               className="p-1 rounded hover:bg-secondary text-muted-foreground hover:text-foreground"
               title="Mover para baixo"
             >
               <ArrowDown className="w-3 h-3" />
-            </Button>
+            </button>
           )}
-          <Button variant="plain" size="plain"
+          <button
             onClick={() => onEdit(folder.id, folder.name)}
             className="p-1 rounded hover:bg-secondary text-muted-foreground hover:text-foreground"
           >
             <Pencil className="w-3 h-3" />
-          </Button>
+          </button>
           <AlertDialog>
             <AlertDialogTrigger asChild>
-              <Button variant="plain" size="plain" className="p-1 rounded hover:bg-destructive/20 text-muted-foreground hover:text-destructive">
+              <button className="p-1 rounded hover:bg-destructive/20 text-muted-foreground hover:text-destructive">
                 <Trash2 className="w-3 h-3" />
-              </Button>
+              </button>
             </AlertDialogTrigger>
             <AlertDialogContent>
               <AlertDialogHeader>
@@ -672,15 +668,15 @@ export default function CompetitionsPage() {
   );
 
   return (
-    <PageContainer width="padrao" className="" onDragOver={(e) => e.preventDefault()} onDrop={handleRootDrop}>
+    <div className="p-6 lg:p-10 max-w-7xl mx-auto" onDragOver={(e) => e.preventDefault()} onDrop={handleRootDrop}>
       <div className="mb-6 flex items-end justify-between">
         <div>
-          <PageHeader title={<>Minhas Competições</>} description={<>Gerencie suas competições</>} />
-          
+          <h1 className="text-2xl font-display font-bold text-foreground tracking-tight">Minhas Competições</h1>
+          <p className="text-sm text-muted-foreground mt-1">Gerencie suas competições</p>
         </div>
         <div className="flex items-center gap-2">
           {tournamentFolders.length > 0 && (
-            <Button variant="plain" size="plain"
+            <button
               onClick={() => {
                 const allOpen = tournamentFolders.every((f) => openFolders.has(f.id));
                 setOpenFolders(allOpen ? new Set() : new Set(tournamentFolders.map((f) => f.id)));
@@ -693,9 +689,9 @@ export default function CompetitionsPage() {
               className="p-2 rounded-lg border border-border hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors shrink-0"
             >
               <ChevronsDownUp className="w-4 h-4" />
-            </Button>
+            </button>
           )}
-          <MotionButton variant="plain" size="plain"
+          <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={handleAddFolder}
@@ -703,17 +699,17 @@ export default function CompetitionsPage() {
           >
             <FolderPlus className="w-4 h-4" />
             Pasta
-          </MotionButton>
+          </motion.button>
           {tournaments.length > 0 && (
-            <MotionButton variant="plain" size="plain"
+            <motion.button
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               onClick={() => navigate("/tournament/create")}
-              className="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-lg skin-action surface-primary text-primary-foreground font-medium text-sm hover:bg-primary/90 transition-colors shadow-glow"
+              className="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary text-primary-foreground font-medium text-sm hover:bg-primary/90 transition-colors shadow-glow"
             >
               <Plus className="w-4 h-4" />
               Nova Competição
-            </MotionButton>
+            </motion.button>
           )}
         </div>
       </div>
@@ -742,7 +738,7 @@ export default function CompetitionsPage() {
       {loading ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {Array.from({ length: 3 }).map((_, i) => (
-            <div key={i} className="h-[120px] p-5 rounded-xl border border-border surface-card text-card-foreground">
+            <div key={i} className="h-[120px] p-5 rounded-xl border border-border bg-card text-card-foreground">
               <div className="flex items-start gap-4">
                 <Skeleton className="w-11 h-11 rounded-lg shrink-0" />
                 <div className="flex-1 space-y-2.5 pt-0.5">
@@ -816,7 +812,7 @@ export default function CompetitionsPage() {
               </motion.div>
             ))}
 
-            <MotionButton variant="plain" size="plain"
+            <motion.button
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               onClick={() => navigate("/tournament/create")}
@@ -824,7 +820,7 @@ export default function CompetitionsPage() {
             >
               <Plus className="w-5 h-5" />
               <span className="text-sm font-medium">Adicionar</span>
-            </MotionButton>
+            </motion.button>
           </div>
 
           {tournaments.length === 0 && (
@@ -846,15 +842,15 @@ export default function CompetitionsPage() {
               <p className="text-sm text-muted-foreground max-w-xs mx-auto mb-6">
                 Crie sua primeira competição para começar a organizar torneios, ligas e campeonatos.
               </p>
-              <MotionButton variant="plain" size="plain"
+              <motion.button
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.96 }}
                 onClick={() => navigate("/tournament/create")}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg skin-action surface-primary text-primary-foreground font-display font-semibold text-sm shadow-glow hover:bg-primary/90 transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-primary-foreground font-display font-semibold text-sm shadow-glow hover:bg-primary/90 transition-colors"
               >
                 <Plus className="w-4 h-4" />
                 Criar Competição
-              </MotionButton>
+              </motion.button>
             </motion.div>
           )}
 
@@ -866,6 +862,6 @@ export default function CompetitionsPage() {
           )}
         </>
       )}
-    </PageContainer>
+    </div>
   );
 }

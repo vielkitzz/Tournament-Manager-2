@@ -41,9 +41,7 @@ const TOKENS = [
   "radius", "warning", "warning-foreground", "success", "info", "highlight",
   "sidebar-background", "sidebar-foreground", "sidebar-primary", "sidebar-primary-foreground",
   "sidebar-accent", "sidebar-accent-foreground", "sidebar-border", "sidebar-ring",
-  "gradient-card", "shadow-glow", "shadow-card", "font-sans", "font-heading",
-  "rating-excellent", "rating-great", "rating-good", "rating-average", "rating-low", "rating-poor", "rating-none",
-  "result-win", "result-draw", "result-loss", "card-yellow", "card-red", "status-foreground",
+  "gradient-card", "shadow-glow", "shadow-card", "font-sans",
 ];
 
 function inlineVars(source: HTMLElement): string {
@@ -372,14 +370,14 @@ ${contrastCss(photo)}
 
  #capture-root *{max-height:none !important;}
  #capture-root{background-color:hsl(var(--background)) !important;color:hsl(var(--foreground)) !important;}
- #capture-root .surface-card:not([data-team-tint]),#capture-root .bg-card:not([data-team-tint]),#capture-root [class*="bg-card/"]:not([data-team-tint]){background-image:none !important;background-color:hsl(var(--card)) !important;color:hsl(var(--card-foreground)) !important;}
+ #capture-root .bg-card:not([data-team-tint]),#capture-root [class*="bg-card/"]:not([data-team-tint]){background-image:none !important;background-color:hsl(var(--card)) !important;color:hsl(var(--card-foreground)) !important;}
  #capture-root [data-team-tint="true"]{background-color:hsl(var(--card)) !important;color:hsl(var(--foreground)) !important;}
  #capture-root [data-team-tint="true"] .text-foreground{color:hsl(var(--foreground)) !important;}
  #capture-root [data-team-tint="true"] .text-muted-foreground,#capture-root [data-team-tint="true"] [class*="text-muted-foreground/"]{color:hsl(var(--photo-card-muted)) !important;}
- #capture-root .surface-card .text-foreground,#capture-root .bg-card .text-foreground,#capture-root [class*="bg-card/"] .text-foreground{color:hsl(var(--card-foreground)) !important;}
- #capture-root .surface-card .text-muted-foreground,#capture-root .bg-card .text-muted-foreground,#capture-root .bg-card [class*="text-muted-foreground/"],#capture-root [class*="bg-card/"] .text-muted-foreground,#capture-root [class*="bg-card/"] [class*="text-muted-foreground/"]{color:hsl(var(--photo-card-muted)) !important;}
- #capture-root .surface-item:not([data-team-tint]),#capture-root .bg-secondary:not([data-team-tint]),#capture-root [class*="bg-secondary/"]:not([data-team-tint]){background-image:none !important;background-color:hsl(var(--secondary)) !important;color:hsl(var(--secondary-foreground)) !important;}
- #capture-root .surface-item .text-muted-foreground,#capture-root .bg-secondary .text-muted-foreground,#capture-root [class*="bg-secondary/"] .text-muted-foreground{color:hsl(var(--photo-secondary-muted)) !important;}
+ #capture-root .bg-card .text-foreground,#capture-root [class*="bg-card/"] .text-foreground{color:hsl(var(--card-foreground)) !important;}
+ #capture-root .bg-card .text-muted-foreground,#capture-root .bg-card [class*="text-muted-foreground/"],#capture-root [class*="bg-card/"] .text-muted-foreground,#capture-root [class*="bg-card/"] [class*="text-muted-foreground/"]{color:hsl(var(--photo-card-muted)) !important;}
+ #capture-root .bg-secondary:not([data-team-tint]),#capture-root [class*="bg-secondary/"]:not([data-team-tint]){background-image:none !important;background-color:hsl(var(--secondary)) !important;color:hsl(var(--secondary-foreground)) !important;}
+ #capture-root .bg-secondary .text-muted-foreground,#capture-root [class*="bg-secondary/"] .text-muted-foreground{color:hsl(var(--photo-secondary-muted)) !important;}
  #capture-root button{background-color:transparent;color:inherit;}
  #capture-root [data-photo-match="true"]{background-image:none !important;background-color:hsl(var(--card)) !important;color:hsl(var(--card-foreground)) !important;}
  #capture-root [data-photo-match="true"] button{background-color:transparent !important;color:inherit !important;}

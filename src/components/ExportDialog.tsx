@@ -190,7 +190,7 @@ export default function ExportDialog({ trigger }: Props) {
         <div className="space-y-4 pt-2">
           {/* Teams Section */}
           <div className="space-y-2">
-            <Button variant="plain" size="plain"
+            <button
               onClick={() => setTeamsExpanded(!teamsExpanded)}
               className="flex items-center gap-2 w-full text-left"
             >
@@ -200,13 +200,13 @@ export default function ExportDialog({ trigger }: Props) {
               {teamHistories.length > 0 && (
                 <span className="text-[10px] text-muted-foreground">+{teamHistories.length} versões históricas</span>
               )}
-              <Button variant="plain" size="plain"
+              <button
                 onClick={(e) => { e.stopPropagation(); selectAllTeams(); }}
                 className="ml-auto text-[11px] text-primary hover:underline"
               >
                 {selectedTeamIds.size === teams.length ? "Desmarcar todos" : "Selecionar todos"}
-              </Button>
-            </Button>
+              </button>
+            </button>
 
             {teamsExpanded && (
               <div className="ml-6 space-y-1 max-h-48 overflow-y-auto pr-1">
@@ -251,20 +251,20 @@ export default function ExportDialog({ trigger }: Props) {
 
           {/* Tournaments Section */}
           <div className="space-y-2">
-            <Button variant="plain" size="plain"
+            <button
               onClick={() => setTournamentsExpanded(!tournamentsExpanded)}
               className="flex items-center gap-2 w-full text-left"
             >
               {tournamentsExpanded ? <ChevronDown className="w-4 h-4 text-muted-foreground" /> : <ChevronRight className="w-4 h-4 text-muted-foreground" />}
               <Trophy className="w-4 h-4 text-primary" />
               <span className="text-sm font-semibold">Competições ({tournaments.length})</span>
-              <Button variant="plain" size="plain"
+              <button
                 onClick={(e) => { e.stopPropagation(); selectAllTournaments(); }}
                 className="ml-auto text-[11px] text-primary hover:underline"
               >
                 {selectedTournamentIds.size === tournaments.length ? "Desmarcar todas" : "Selecionar todas"}
-              </Button>
-            </Button>
+              </button>
+            </button>
 
             {tournamentsExpanded && (
               <div className="ml-6 space-y-0.5 max-h-48 overflow-y-auto pr-1">

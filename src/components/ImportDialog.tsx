@@ -392,7 +392,7 @@ export default function ImportDialog({ trigger }: Props) {
             </div>
 
             {totalConflicts > 0 && (
-              <div className="rounded-lg border border-border surface-item p-3 space-y-2">
+              <div className="rounded-lg border border-border bg-muted/40 p-3 space-y-2">
                 <p className="text-xs text-foreground">
                   {totalConflicts} item(ns) do arquivo já existem com o mesmo nome. O que fazer?
                 </p>

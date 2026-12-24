@@ -1,5 +1,3 @@
-import { PageContainer } from "@/components/PageContainer";
-import { PageHeader } from "@/components/PageHeader";
 import React, { useState, useRef, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import {
@@ -67,15 +65,15 @@ export default function SharedTournamentPage() {
 
   // Wrapper that adds sidebar layout to any content
   const withSidebar = (content: React.ReactNode) => (
-    <div className="flex min-h-screen w-full app-shell">
+    <div className="flex min-h-screen w-full bg-background">
       {/* Mobile header */}
       <div className="fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-4 h-14 bg-background/90 backdrop-blur-xl border-b border-border lg:hidden">
-        <Button variant="plain" size="plain"
+        <button
           onClick={() => setSidebarOpen(true)}
           className="p-2 -ml-1 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors"
         >
           <Menu className="w-5 h-5" />
-        </Button>
+        </button>
         <span className="text-sm font-display font-bold text-foreground tracking-wide">TM2</span>
         <div className="w-9" />
       </div>
@@ -83,7 +81,7 @@ export default function SharedTournamentPage() {
       {/* Mobile overlay */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-50 bg-overlay/60 lg:hidden"
+          className="fixed inset-0 z-50 bg-black/60 lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
@@ -96,12 +94,12 @@ export default function SharedTournamentPage() {
       >
         <div className="relative">
           <AppSidebar onNavigate={() => setSidebarOpen(false)} />
-          <Button variant="plain" size="plain"
+          <button
             onClick={() => setSidebarOpen(false)}
             className="absolute top-4 right-4 p-1.5 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors lg:hidden"
           >
             <X className="w-4 h-4" />
-          </Button>
+          </button>
         </div>
       </div>
 
@@ -134,10 +132,10 @@ export default function SharedTournamentPage() {
     return withSidebar(
       <div className="flex flex-col items-center justify-center min-h-[80vh] gap-4">
         <Lock className="w-12 h-12 text-muted-foreground" />
-        <PageHeader title={<>Acesso Restrito</>} description={<>
+        <h1 className="text-xl font-bold text-foreground">Acesso Restrito</h1>
+        <p className="text-sm text-muted-foreground text-center max-w-sm">
           Esta competição é privada. Faça login para verificar se você tem acesso.
-        </>} />
-        
+        </p>
         <Button onClick={() => navigate("/auth")} className="gap-2">
           <LogIn className="w-4 h-4" />
           Fazer Login
@@ -150,10 +148,10 @@ export default function SharedTournamentPage() {
     return withSidebar(
       <div className="flex flex-col items-center justify-center min-h-[80vh] gap-4">
         <Trophy className="w-12 h-12 text-muted-foreground" />
-        <PageHeader title={<>Link inválido</>} description={<>
+        <h1 className="text-xl font-bold text-foreground">Link inválido</h1>
+        <p className="text-sm text-muted-foreground">
           Esta competição não foi encontrada ou não está mais disponível.
-        </>} />
-        
+        </p>
       </div>
     );
   }
@@ -586,7 +584,7 @@ export default function SharedTournamentPage() {
 
 
   return withSidebar(
-    <PageContainer width="larga" className="">
+    <div className="p-4 lg:p-8 max-w-7xl mx-auto">
         {/* Header */}
         <div className="flex items-start justify-between mb-6 gap-2 flex-wrap">
           <div className="flex items-center gap-3">
@@ -599,9 +597,9 @@ export default function SharedTournamentPage() {
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <PageHeader title={<>
+                <h1 className="text-base lg:text-xl font-display font-bold text-foreground truncate max-w-[200px] sm:max-w-none">
                   {tournament.name}
-                </>} titleClassName="truncate" />
+                </h1>
                 <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${roleBadgeColor}`}>
                   {roleBadge}
                 </span>
@@ -613,21 +611,21 @@ export default function SharedTournamentPage() {
           </div>
           <div className="flex items-center gap-2 shrink-0">
             <div className="relative">
-              <Button variant="plain" size="plain"
+              <button
                 onClick={() => setShowYearPicker(!showYearPicker)}
-                className="flex items-center gap-1 px-3 py-1.5 rounded-lg surface-item border border-border text-sm font-display font-bold text-foreground hover:border-primary/40 transition-colors"
+                className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-secondary border border-border text-sm font-display font-bold text-foreground hover:border-primary/40 transition-colors"
               >
                 <Calendar className="w-3.5 h-3.5 text-primary" />
                 {activeYear}
                 <ChevronDown className="w-3.5 h-3.5 text-muted-foreground" />
-              </Button>
+              </button>
               {showYearPicker && (
-                <div className="absolute right-0 top-full mt-1 surface-card border border-border rounded-lg  z-20 p-2 min-w-[180px]">
+                <div className="absolute right-0 top-full mt-1 bg-card border border-border rounded-lg shadow-xl z-20 p-2 min-w-[180px]">
                   {(() => {
                     const seasonYears = (tournament.seasons || []).map((s) => s.year);
                     const allYears = Array.from(new Set([...seasonYears, tournament.year])).sort((a, b) => b - a);
                     return allYears.map((year) => (
-                      <Button variant="plain" size="plain"
+                      <button
                         key={year}
                         onClick={() => {
                           setViewingYear(year === tournament.year ? null : year);
@@ -641,7 +639,7 @@ export default function SharedTournamentPage() {
                         {seasonYears.includes(year) && year !== tournament.year && (
                           <span className="text-xs text-muted-foreground ml-1">✓</span>
                         )}
-                      </Button>
+                      </button>
                     ));
                   })()}
                 </div>
@@ -675,7 +673,7 @@ export default function SharedTournamentPage() {
         {/* Tabs */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
           <div className="flex items-center justify-between gap-4 flex-wrap">
-            <TabsList className="surface-item border border-border p-1">
+            <TabsList className="bg-secondary/50 border border-border p-1">
               {!isMataMata && (
                 <TabsTrigger value="standings" className="data-[state=active]:bg-card data-[state=active]:shadow-sm text-xs lg:text-sm">Classificação</TabsTrigger>
               )}
@@ -689,7 +687,7 @@ export default function SharedTournamentPage() {
             </TabsList>
             <div className="flex items-center gap-2">
               {canEdit && !isViewingPastSeason && !tournament.finalized && isLiga && standings.length > 0 && standings.every((s) => s.played > 0) && (
-                <Button onClick={handleFinalizeSeason} size="sm" className="gap-1.5 skin-action surface-primary text-primary-foreground">
+                <Button onClick={handleFinalizeSeason} size="sm" className="gap-1.5 bg-primary text-primary-foreground">
                   <Trophy className="w-4 h-4" />
                   Finalizar Temporada
                 </Button>
@@ -729,7 +727,7 @@ export default function SharedTournamentPage() {
                                 Grupo {String.fromCharCode(64 + groupNum)}
                               </h3>
                             </div>
-                            <div className="rounded-xl border border-border surface-card  overflow-hidden">
+                            <div className="rounded-xl border border-border bg-card shadow-sm overflow-hidden">
                               <StandingsTable
                                 standings={isViewingPastSeason ? (seasonStandingsByGroup[groupNum] || seasonStandings) : (standingsByGroup[groupNum] || [])}
                                 promotions={settings.promotions}
@@ -749,7 +747,7 @@ export default function SharedTournamentPage() {
               </div>
             ) : (
               <div className="space-y-4">
-                <div className="rounded-xl border border-border surface-card  overflow-hidden">
+                <div className="rounded-xl border border-border bg-card shadow-sm overflow-hidden">
                   <StandingsTable
                     standings={isViewingPastSeason ? seasonStandings : standings}
                     promotions={settings.promotions}
@@ -777,7 +775,7 @@ export default function SharedTournamentPage() {
             <TabsContent value="bracket" className="mt-0 outline-none">
               <div className="space-y-6">
                 {canEdit && isGrupos && !tournament.groupsFinalized && allGroupMatchesPlayed && (
-                  <div className="flex items-center justify-between p-3 rounded-lg border border-border surface-card">
+                  <div className="flex items-center justify-between p-3 rounded-lg border border-border bg-card">
                     <span className="text-sm text-muted-foreground">Fase de grupos concluída. Confirme os classificados.</span>
                     <Button onClick={() => handleConfirmQualifiers([])} size="sm" className="gap-1.5">
                       <Trophy className="w-3.5 h-3.5" />
@@ -786,7 +784,7 @@ export default function SharedTournamentPage() {
                   </div>
                 )}
                 {canEdit && isSuico && !tournament.groupsFinalized && allSuicoLeagueMatchesPlayed && (
-                  <div className="flex items-center justify-between p-3 rounded-lg border border-border surface-card">
+                  <div className="flex items-center justify-between p-3 rounded-lg border border-border bg-card">
                     <span className="text-sm text-muted-foreground">Fase de liga concluída. Confirme os classificados.</span>
                     <Button onClick={() => handleConfirmSwissQualifiers()} size="sm" className="gap-1.5">
                       <Trophy className="w-3.5 h-3.5" />
@@ -795,7 +793,7 @@ export default function SharedTournamentPage() {
                   </div>
                 )}
                 {canEdit && (isGrupos || isSuico) && tournament.groupsFinalized && (
-                  <div className="flex items-center justify-between p-3 rounded-lg border border-border surface-card">
+                  <div className="flex items-center justify-between p-3 rounded-lg border border-border bg-card">
                     <span className="text-sm text-muted-foreground">Classificados confirmados</span>
                     <Button onClick={handleResetQualification} size="sm" variant="outline">Resetar</Button>
                   </div>
@@ -858,6 +856,6 @@ export default function SharedTournamentPage() {
             onConfirm={handleDrawConfirm}
           />
         )}
-    </PageContainer>
+    </div>
   );
 }

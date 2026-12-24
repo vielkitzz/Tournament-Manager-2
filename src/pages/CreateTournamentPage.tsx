@@ -1,6 +1,3 @@
-import { PageHeader } from "@/components/PageHeader";
-import { Button } from "@/components/ui/button";
-import { PageContainer } from "@/components/PageContainer";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowLeft, FileText, History } from "lucide-react";
@@ -28,8 +25,8 @@ export default function CreateTournamentPage() {
   };
 
   return (
-    <PageContainer width="estreita" className="">
-      <Button variant="plain" size="plain"
+    <div className="p-6 lg:p-10 max-w-lg">
+      <button
         onClick={() => {
           if (mode === "template-select") {
             setMode("choose");
@@ -44,20 +41,20 @@ export default function CreateTournamentPage() {
       >
         <ArrowLeft className="w-4 h-4" />
         <span className="text-sm">Voltar</span>
-      </Button>
+      </button>
 
       <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
         {/* Mode: Choose */}
         {mode === "choose" && (
           <>
-            <PageHeader className="mb-6" title={<>Criar Competição</>} description={<>
+            <h2 className="text-2xl font-display font-bold text-foreground">Criar Competição</h2>
+            <p className="text-sm text-muted-foreground mt-1 mb-6">
               Como deseja começar?
-            </>} />
-            
+            </p>
             <div className="grid gap-3">
-              <Button variant="plain" size="plain"
+              <button
                 onClick={() => setMode("scratch")}
-                className="flex items-center gap-4 p-5 rounded-xl surface-card border border-border hover:border-primary/50 hover:bg-secondary transition-all text-left group"
+                className="flex items-center gap-4 p-5 rounded-xl bg-secondary/50 border border-border hover:border-primary/50 hover:bg-secondary transition-all text-left group"
               >
                 <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary/20 transition-colors">
                   <FileText className="w-5 h-5" />
@@ -66,10 +63,10 @@ export default function CreateTournamentPage() {
                   <p className="font-medium text-foreground">Começar do Zero</p>
                   <p className="text-xs text-muted-foreground">Configure todos os detalhes manualmente</p>
                 </div>
-              </Button>
-              <Button variant="plain" size="plain"
+              </button>
+              <button
                 onClick={() => setMode("template-select")}
-                className="flex items-center gap-4 p-5 rounded-xl surface-card border border-border hover:border-primary/50 hover:bg-secondary transition-all text-left group"
+                className="flex items-center gap-4 p-5 rounded-xl bg-secondary/50 border border-border hover:border-primary/50 hover:bg-secondary transition-all text-left group"
               >
                 <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary/20 transition-colors">
                   <History className="w-5 h-5" />
@@ -78,7 +75,7 @@ export default function CreateTournamentPage() {
                   <p className="font-medium text-foreground">Usar Template Histórico</p>
                   <p className="text-xs text-muted-foreground">Baseado em competições reais do mundo</p>
                 </div>
-              </Button>
+              </button>
             </div>
           </>
         )}
@@ -86,10 +83,10 @@ export default function CreateTournamentPage() {
         {/* Mode: Template selector */}
         {mode === "template-select" && (
           <>
-            <PageHeader className="mb-6" title={<>Template Histórico</>} description={<>
+            <h2 className="text-2xl font-display font-bold text-foreground">Template Histórico</h2>
+            <p className="text-sm text-muted-foreground mt-1 mb-6">
               Selecione a competição e o formato
-            </>} />
-            
+            </p>
             <TemplateSelector
               onSelect={handleTemplateSelect}
               onCancel={() => setMode("choose")}
@@ -100,16 +97,16 @@ export default function CreateTournamentPage() {
         {/* Mode: Scratch or Template form */}
         {(mode === "scratch" || mode === "template-form") && (
           <>
-            <PageHeader className="mb-6" title={<>
+            <h2 className="text-2xl font-display font-bold text-foreground">
               {isEdit ? "Editar Competição" : mode === "template-form" ? selectedTemplate?.originalName || "Criar Competição" : "Criar Competição"}
-            </>} description={<>
+            </h2>
+            <p className="text-sm text-muted-foreground mt-1 mb-6">
               {isEdit
                 ? "Altere os detalhes da competição"
                 : mode === "template-form"
                   ? `${selectedTemplate?.era} · ${selectedTemplate?.numberOfTeams} times`
                   : "Configure os detalhes da competição"}
-            </>} />
-            
+            </p>
 
             <TournamentForm
               editTournament={editTournament}
@@ -119,6 +116,6 @@ export default function CreateTournamentPage() {
           </>
         )}
       </motion.div>
-    </PageContainer>
+    </div>
   );
 }

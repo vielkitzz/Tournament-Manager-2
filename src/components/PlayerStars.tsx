@@ -39,14 +39,14 @@ export default function PlayerStars({
           key={`f-${i}`}
           width={size}
           height={size}
-          className="fill-amber-400 text-warning"
+          className="fill-amber-400 text-amber-400"
         />
       ))}
       {hasHalf && (
         <StarHalf
           width={size}
           height={size}
-          className="fill-amber-400 text-warning"
+          className="fill-amber-400 text-amber-400"
         />
       )}
       {Array.from({ length: empty }).map((_, i) => (

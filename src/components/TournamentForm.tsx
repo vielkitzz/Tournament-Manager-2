@@ -256,7 +256,7 @@ export default function TournamentForm({ onSuccess, editTournament, initialTempl
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="Ex: Copa do Bairro 2026"
-          className="surface-item border-border"
+          className="bg-secondary border-border"
           required
         />
       </div>
@@ -265,7 +265,7 @@ export default function TournamentForm({ onSuccess, editTournament, initialTempl
         <div className="space-y-2">
           <Label className="text-sm font-medium text-foreground">Esporte</Label>
           <Select value={sport} onValueChange={setSport}>
-            <SelectTrigger className="surface-item border-border">
+            <SelectTrigger className="bg-secondary border-border">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -283,7 +283,7 @@ export default function TournamentForm({ onSuccess, editTournament, initialTempl
             type="number"
             value={year}
             onChange={(e) => setYear(e.target.value)}
-            className="surface-item border-border"
+            className="bg-secondary border-border"
             min={1871}
             max={2200}
           />
@@ -293,7 +293,7 @@ export default function TournamentForm({ onSuccess, editTournament, initialTempl
       <div className="space-y-2">
         <Label className="text-sm font-medium text-foreground">Formato</Label>
         <Select value={format} onValueChange={(v) => setFormat(v as TournamentFormat)}>
-          <SelectTrigger className="surface-item border-border">
+          <SelectTrigger className="bg-secondary border-border">
             <SelectValue placeholder="Selecione o formato" />
           </SelectTrigger>
           <SelectContent>
@@ -311,7 +311,7 @@ export default function TournamentForm({ onSuccess, editTournament, initialTempl
           type="number"
           value={numberOfTeams}
           onChange={(e) => setNumberOfTeams(e.target.value)}
-          className="surface-item border-border"
+          className="bg-secondary border-border"
           min={2}
           max={128}
         />
@@ -325,14 +325,14 @@ export default function TournamentForm({ onSuccess, editTournament, initialTempl
             initial="hidden"
             animate="visible"
             exit="hidden"
-            className="p-4 rounded-lg surface-card border border-border space-y-3"
+            className="p-4 rounded-lg bg-secondary/50 border border-border space-y-3"
           >
             <h3 className="text-sm font-display font-semibold text-primary flex items-center gap-2">
               <Trophy className="w-4 h-4" />
               Opções da Liga
             </h3>
             <Select value={ligaTurnos} onValueChange={(v) => setLigaTurnos(v as "1" | "2")}>
-              <SelectTrigger className="surface-item border-border">
+              <SelectTrigger className="bg-secondary border-border">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -349,7 +349,7 @@ export default function TournamentForm({ onSuccess, editTournament, initialTempl
             initial="hidden"
             animate="visible"
             exit="hidden"
-            className="p-4 rounded-lg surface-card border border-border space-y-3"
+            className="p-4 rounded-lg bg-secondary/50 border border-border space-y-3"
           >
             <h3 className="text-sm font-display font-semibold text-primary flex items-center gap-2">
               <Trophy className="w-4 h-4" />
@@ -362,7 +362,7 @@ export default function TournamentForm({ onSuccess, editTournament, initialTempl
                   type="number"
                   value={gruposQtd}
                   onChange={(e) => setGruposQtd(e.target.value)}
-                  className="surface-item border-border"
+                  className="bg-secondary border-border"
                   min={2}
                   max={16}
                 />
@@ -370,7 +370,7 @@ export default function TournamentForm({ onSuccess, editTournament, initialTempl
               <div className="space-y-2">
                 <Label className="text-sm text-muted-foreground">Turnos</Label>
                 <Select value={gruposTurnos} onValueChange={(v) => setGruposTurnos(v as "1" | "2" | "3" | "4")}>
-                  <SelectTrigger className="surface-item border-border">
+                  <SelectTrigger className="bg-secondary border-border">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -385,7 +385,7 @@ export default function TournamentForm({ onSuccess, editTournament, initialTempl
             <div className="space-y-2">
               <Label className="text-sm text-muted-foreground">Início do Mata-Mata</Label>
               <Select value={gruposMataMata} onValueChange={(v) => setGruposMataMata(v as KnockoutStage)}>
-                <SelectTrigger className="surface-item border-border">
+                <SelectTrigger className="bg-secondary border-border">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -400,7 +400,7 @@ export default function TournamentForm({ onSuccess, editTournament, initialTempl
             <div className="space-y-2">
               <Label className="text-sm text-muted-foreground">Jogos no Mata-Mata</Label>
               <Select value={knockoutLegMode} onValueChange={(v) => setKnockoutLegMode(v as KnockoutLegMode)}>
-                <SelectTrigger className="surface-item border-border">
+                <SelectTrigger className="bg-secondary border-border">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -418,7 +418,7 @@ export default function TournamentForm({ onSuccess, editTournament, initialTempl
             initial="hidden"
             animate="visible"
             exit="hidden"
-            className="p-4 rounded-lg surface-card border border-border space-y-3"
+            className="p-4 rounded-lg bg-secondary/50 border border-border space-y-3"
           >
             <h3 className="text-sm font-display font-semibold text-primary flex items-center gap-2">
               <Trophy className="w-4 h-4" />
@@ -427,7 +427,7 @@ export default function TournamentForm({ onSuccess, editTournament, initialTempl
             <div className="space-y-2">
               <Label className="text-sm text-muted-foreground">Fase Inicial</Label>
               <Select value={mataMataInicio} onValueChange={(v) => setMataMataInicio(v as KnockoutStage)}>
-                <SelectTrigger className="surface-item border-border">
+                <SelectTrigger className="bg-secondary border-border">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -442,7 +442,7 @@ export default function TournamentForm({ onSuccess, editTournament, initialTempl
             <div className="space-y-2">
               <Label className="text-sm text-muted-foreground">Jogos</Label>
               <Select value={knockoutLegMode} onValueChange={(v) => setKnockoutLegMode(v as KnockoutLegMode)}>
-                <SelectTrigger className="surface-item border-border">
+                <SelectTrigger className="bg-secondary border-border">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -460,7 +460,7 @@ export default function TournamentForm({ onSuccess, editTournament, initialTempl
             initial="hidden"
             animate="visible"
             exit="hidden"
-            className="p-4 rounded-lg surface-card border border-border space-y-3"
+            className="p-4 rounded-lg bg-secondary/50 border border-border space-y-3"
           >
             <h3 className="text-sm font-display font-semibold text-primary flex items-center gap-2">
               <Trophy className="w-4 h-4" />
@@ -473,7 +473,7 @@ export default function TournamentForm({ onSuccess, editTournament, initialTempl
                   type="number"
                   value={suicoJogosLiga}
                   onChange={(e) => setSuicoJogosLiga(e.target.value)}
-                  className="surface-item border-border"
+                  className="bg-secondary border-border"
                   min={2}
                   max={38}
                 />
@@ -484,7 +484,7 @@ export default function TournamentForm({ onSuccess, editTournament, initialTempl
                   type="number"
                   value={suicoPlayoffVagas}
                   onChange={(e) => setSuicoPlayoffVagas(e.target.value)}
-                  className="surface-item border-border"
+                  className="bg-secondary border-border"
                   min={0}
                   max={32}
                 />
@@ -493,7 +493,7 @@ export default function TournamentForm({ onSuccess, editTournament, initialTempl
             <div className="space-y-2">
               <Label className="text-sm text-muted-foreground">Início do Mata-Mata</Label>
               <Select value={suicoMataMataInicio} onValueChange={(v) => setSuicoMataMataInicio(v as KnockoutStage)}>
-                <SelectTrigger className="surface-item border-border">
+                <SelectTrigger className="bg-secondary border-border">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -508,7 +508,7 @@ export default function TournamentForm({ onSuccess, editTournament, initialTempl
             <div className="space-y-2">
               <Label className="text-sm text-muted-foreground">Jogos no Mata-Mata</Label>
               <Select value={knockoutLegMode} onValueChange={(v) => setKnockoutLegMode(v as KnockoutLegMode)}>
-                <SelectTrigger className="surface-item border-border">
+                <SelectTrigger className="bg-secondary border-border">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -524,7 +524,7 @@ export default function TournamentForm({ onSuccess, editTournament, initialTempl
       <Button
         type="submit"
         disabled={uploading}
-        className="w-full font-display font-semibold text-base h-12 skin-action surface-primary text-primary-foreground hover:bg-primary/90 shadow-glow transition-all"
+        className="w-full font-display font-semibold text-base h-12 bg-primary text-primary-foreground hover:bg-primary/90 shadow-glow transition-all"
       >
         {uploading ? (
           <span className="flex items-center gap-2">

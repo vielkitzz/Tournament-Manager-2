@@ -1,7 +1,3 @@
-import { Button } from "@/components/ui/button";
-import { MotionButton } from "@/components/MotionButton";
-import { PageHeader } from "@/components/PageHeader";
-import { PageContainer } from "@/components/PageContainer";
 import { motion } from "framer-motion";
 import { Trophy, Plus, Pencil, Trash2 } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -37,30 +33,30 @@ export default function HomePage() {
   };
 
   return (
-    <PageContainer width="padrao" className="">
+    <div className="p-6 lg:p-10 max-w-7xl mx-auto">
       {/* Header */}
       <div className="mb-8 flex items-end justify-between">
         <div>
-          <PageHeader title={<>Minhas Competições</>} description={<>Gerencie suas competições</>} />
-          
+          <h1 className="text-2xl font-display font-bold text-foreground tracking-tight">Minhas Competições</h1>
+          <p className="text-sm text-muted-foreground mt-1">Gerencie suas competições</p>
         </div>
         {tournaments.length > 0 && (
-          <MotionButton variant="plain" size="plain"
+          <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => navigate("/tournament/create")}
-            className="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-lg skin-action surface-primary text-primary-foreground font-medium text-sm hover:bg-primary/90 transition-colors shadow-glow"
+            className="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary text-primary-foreground font-medium text-sm hover:bg-primary/90 transition-colors shadow-glow"
           >
             <Plus className="w-4 h-4" />
             Nova Competição
-          </MotionButton>
+          </motion.button>
         )}
       </div>
 
       {loading ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {Array.from({ length: 3 }).map((_, i) => (
-            <div key={i} className="h-[120px] p-5 rounded-xl border border-border surface-card text-card-foreground">
+            <div key={i} className="h-[120px] p-5 rounded-xl border border-border bg-card text-card-foreground">
               <div className="flex items-start gap-4">
                 <Skeleton className="w-11 h-11 rounded-lg shrink-0" />
                 <div className="flex-1 space-y-2.5 pt-0.5">
@@ -86,10 +82,10 @@ export default function HomePage() {
               >
                 <motion.div
                   whileHover={{ y: -2, boxShadow: "0 8px 30px hsl(217 91% 60% / 0.12)" }}
-                  className="h-[120px] p-5 rounded-xl surface-card text-card-foreground border border-border hover:border-primary/30 transition-all relative"
+                  className="h-[120px] p-5 rounded-xl bg-card text-card-foreground border border-border hover:border-primary/30 transition-all relative"
                 >
                   <div className="flex items-start gap-4 h-full">
-                    <div className="w-11 h-11 rounded-lg surface-item flex items-center justify-center shrink-0">
+                    <div className="w-11 h-11 rounded-lg bg-secondary/60 flex items-center justify-center shrink-0">
                       {t.logo ? (
                         <img src={t.logo} alt="" className="w-9 h-9 object-contain rounded" />
                       ) : (
@@ -108,7 +104,7 @@ export default function HomePage() {
                       </p>
                     </div>
                     <div className="flex flex-col gap-1 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
-                      <Button variant="plain" size="plain"
+                      <button
                         onClick={(e) => {
                           e.stopPropagation();
                           navigate(`/tournament/${t.id}`);
@@ -116,15 +112,15 @@ export default function HomePage() {
                         className="p-1.5 rounded-md hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors"
                       >
                         <Pencil className="w-3.5 h-3.5" />
-                      </Button>
+                      </button>
                       <AlertDialog>
                         <AlertDialogTrigger asChild>
-                          <Button variant="plain" size="plain"
+                          <button
                             onClick={(e) => e.stopPropagation()}
                             className="p-1.5 rounded-md hover:bg-destructive/20 text-muted-foreground hover:text-destructive transition-colors"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
-                          </Button>
+                          </button>
                         </AlertDialogTrigger>
                         <AlertDialogContent onClick={(e) => e.stopPropagation()}>
                           <AlertDialogHeader>
@@ -151,7 +147,7 @@ export default function HomePage() {
             ))}
 
             {/* Add new card - same height */}
-            <MotionButton variant="plain" size="plain"
+            <motion.button
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               onClick={() => navigate("/tournament/create")}
@@ -159,7 +155,7 @@ export default function HomePage() {
             >
               <Plus className="w-5 h-5" />
               <span className="text-sm font-medium">Adicionar</span>
-            </MotionButton>
+            </motion.button>
           </div>
 
           {tournaments.length === 0 && (
@@ -181,19 +177,19 @@ export default function HomePage() {
               <p className="text-sm text-muted-foreground max-w-xs mx-auto mb-6">
                 Crie sua primeira competição para começar a organizar torneios, ligas e campeonatos.
               </p>
-              <MotionButton variant="plain" size="plain"
+              <motion.button
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.96 }}
                 onClick={() => navigate("/tournament/create")}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg skin-action surface-primary text-primary-foreground font-display font-semibold text-sm shadow-glow hover:bg-primary/90 transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-primary-foreground font-display font-semibold text-sm shadow-glow hover:bg-primary/90 transition-colors"
               >
                 <Plus className="w-4 h-4" />
                 Criar Competição
-              </MotionButton>
+              </motion.button>
             </motion.div>
           )}
         </>
       )}
-    </PageContainer>
+    </div>
   );
 }

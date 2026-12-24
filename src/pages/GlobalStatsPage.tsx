@@ -1,6 +1,3 @@
-import { PageHeader } from "@/components/PageHeader";
-import { PageContainer } from "@/components/PageContainer";
-import { Button } from "@/components/ui/button";
 import { useMemo, useRef, useState } from "react";
 import { BarChart3 } from "lucide-react";
 import { useTournamentStore } from "@/store/tournamentStore";
@@ -18,7 +15,7 @@ function Ranking({ title, rows, value, teamsById }: { title: string; rows: Playe
   const [more, setMore] = useState(false);
   const list = rows.slice(0, more ? 30 : 10);
   return (
-    <section className="rounded-xl border border-border surface-card p-4">
+    <section className="rounded-xl border border-border bg-card p-4">
       <h3 className="mb-3 text-sm font-semibold tracking-tight text-foreground">{title}</h3>
       {list.length === 0 ? <p className="text-xs text-muted-foreground">Sem dados ainda.</p> : (
         <ol className="space-y-1.5">
@@ -33,7 +30,7 @@ function Ranking({ title, rows, value, teamsById }: { title: string; rows: Playe
         </ol>
       )}
       {rows.length > 10 && (
-        <Button variant="plain" size="plain" onClick={() => setMore(!more)} className="mt-3 text-xs text-primary hover:underline">{more ? "ver menos" : "ver mais"}</Button>
+        <button onClick={() => setMore(!more)} className="mt-3 text-xs text-primary hover:underline">{more ? "ver menos" : "ver mais"}</button>
       )}
     </section>
   );
@@ -111,12 +108,12 @@ export default function GlobalStatsPage() {
   const sortedTeams = [...teams].filter((t) => !t.isArchived).sort((a, b) => a.name.localeCompare(b.name));
 
   return (
-    <PageContainer width="larga" className="space-y-6">
+    <main className="mx-auto max-w-6xl space-y-6 p-6 lg:p-10">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <div className="mb-2 flex items-center gap-2 text-primary"><BarChart3 className="h-5 w-5" /><span className="text-xs font-bold uppercase tracking-widest">Histórico</span></div>
-          <PageHeader title={<>Estatísticas</>} description={<>Números de todos os tempos, por competição e por time.</>} />
-          
+          <h1 className="font-display text-3xl font-bold tracking-tight text-foreground">Estatísticas</h1>
+          <p className="mt-1 text-sm text-muted-foreground">Números de todos os tempos, por competição e por time.</p>
         </div>
         <ScreenshotButton targetRef={ref} filename="estatisticas.png" title="Estatísticas" />
       </header>
@@ -135,7 +132,7 @@ export default function GlobalStatsPage() {
       <div ref={ref} className="space-y-6">
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
           {[["Jogos", summary.games], ["Gols", summary.goals], ["Média de gols", summary.avg.toFixed(2)], ["Maior goleada", summary.big ? `${teamsById.get(summary.big.match.homeTeamId)?.abbreviation || "?"} ${summary.big.match.homeScore}×${summary.big.match.awayScore} ${teamsById.get(summary.big.match.awayTeamId)?.abbreviation || "?"}` : "—"]].map(([l, v]) => (
-            <div key={l as string} className="rounded-xl border border-border surface-card p-4"><p className="text-xs text-muted-foreground">{l}</p><p className="mt-1 truncate text-xl font-bold tracking-tight text-foreground">{v}</p></div>
+            <div key={l as string} className="rounded-xl border border-border bg-card p-4"><p className="text-xs text-muted-foreground">{l}</p><p className="mt-1 truncate text-xl font-bold tracking-tight text-foreground">{v}</p></div>
           ))}
         </div>
 
@@ -151,7 +148,7 @@ export default function GlobalStatsPage() {
             <Ranking title="Assistências" rows={by((p) => p.assists)} value={(p) => String(p.assists)} teamsById={teamsById} />
             <Ranking title="Nota média (mín. 3 jogos)" rows={ratingRank} value={(p) => fmt(avgRating(p))} teamsById={teamsById} />
             <Ranking title="Cartões" rows={by((p) => p.yellow + p.red * 2)} value={(p) => `${p.yellow}A ${p.red}V`} teamsById={teamsById} />
-            <section className="rounded-xl border border-border surface-card p-4">
+            <section className="rounded-xl border border-border bg-card p-4">
               <h3 className="mb-3 text-sm font-semibold tracking-tight text-foreground">Maiores campeões</h3>
               <ol className="space-y-1.5">
                 {[...teamAgg.values()].filter((a) => a.titles > 0 && teamsById.has(a.teamId)).sort((a, b) => b.titles - a.titles).slice(0, 10).map((a, i) => (
@@ -165,7 +162,7 @@ export default function GlobalStatsPage() {
             <Input placeholder="Buscar time..." value={search} onChange={(e) => setSearch(e.target.value)} className="max-w-xs" />
             <div className="overflow-x-auto rounded-xl border border-border">
               <table className="w-full text-sm">
-                <thead className="surface-item text-xs text-muted-foreground"><tr>
+                <thead className="bg-muted/40 text-xs text-muted-foreground"><tr>
                   <th className="px-3 py-2 text-left font-medium">Time</th>
                   {([["played", "J"], ["wins", "V"], ["draws", "E"], ["losses", "D"], ["goalsFor", "GP"], ["goalsAgainst", "GC"], ["sg", "SG"], ["pct", "%"], ["titles", "Títulos"]] as const).map(([k, l]) => (
                     <th key={k} className={`${th} ${teamSort === k ? "text-foreground" : ""}`} onClick={() => setTeamSort(k)}>{l}</th>
@@ -189,7 +186,7 @@ export default function GlobalStatsPage() {
                 <h3 className="mb-2 text-sm font-semibold tracking-tight">Jogadores {tFilter ? "neste campeonato" : "em todos os campeonatos"}</h3>
                 <div className="overflow-x-auto rounded-xl border border-border">
                   <table className="w-full text-sm">
-                    <thead className="surface-item text-xs text-muted-foreground"><tr>
+                    <thead className="bg-muted/40 text-xs text-muted-foreground"><tr>
                       <th className={`px-3 py-2 text-left font-medium cursor-pointer ${pSort === "name" ? "text-foreground" : ""}`} onClick={() => setPSort("name")}>Jogador</th>
                       {([["matches", "J"], ["goals", "Gols"], ["assists", "Assist."], ["yellow", "CA"], ["red", "CV"], ["rating", "Nota"]] as const).map(([k, l]) => <th key={k} className={`${th} ${pSort === k ? "text-foreground" : ""}`} onClick={() => setPSort(k)}>{l}</th>)}
                     </tr></thead>
@@ -210,7 +207,7 @@ export default function GlobalStatsPage() {
                 <h3 className="mb-2 text-sm font-semibold tracking-tight">Campanhas</h3>
                 <div className="overflow-x-auto rounded-xl border border-border">
                   <table className="w-full text-sm">
-                    <thead className="surface-item text-xs text-muted-foreground"><tr><th className="px-3 py-2 text-left font-medium">Competição</th>{["Ano", "J", "V", "E", "D", "GP", "GC"].map((l) => <th key={l} className="px-2 py-2 text-right font-medium">{l}</th>)}</tr></thead>
+                    <thead className="bg-muted/40 text-xs text-muted-foreground"><tr><th className="px-3 py-2 text-left font-medium">Competição</th>{["Ano", "J", "V", "E", "D", "GP", "GC"].map((l) => <th key={l} className="px-2 py-2 text-right font-medium">{l}</th>)}</tr></thead>
                     <tbody>{campaigns.map((c, i) => <tr key={i} className="border-t border-border"><td className="px-3 py-2">{c.name}</td>{[c.year || "—", c.j, c.v, c.e, c.d, c.gp, c.gc].map((v, j) => <td key={j} className="px-2 py-2 text-right tabular-nums">{v}</td>)}</tr>)}</tbody>
                   </table>
                   {campaigns.length === 0 && <p className="p-4 text-sm text-muted-foreground">Sem jogos registrados.</p>}
@@ -220,6 +217,6 @@ export default function GlobalStatsPage() {
           </TabsContent>
         </Tabs>
       </div>
-    </PageContainer>
+    </main>
   );
 }

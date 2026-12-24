@@ -1,7 +1,3 @@
-import { Input } from "@/components/ui/input";
-import { PageHeader } from "@/components/PageHeader";
-import { PageContainer } from "@/components/PageContainer";
-import { Button } from "@/components/ui/button";
 import { useState, useMemo } from "react";
 import { Shield, Swords, RotateCcw, Search, FolderOpen, ChevronRight, ChevronUp, ChevronDown, Play } from "lucide-react";
 import { useTournamentStore } from "@/store/tournamentStore";
@@ -125,7 +121,7 @@ export default function FriendlyMatchPage() {
   };
 
   const renderTeamButton = (t: Team, selected: Team | null, onSelect: (t: Team) => void) => (
-    <Button variant="plain" size="plain"
+    <button
       key={t.id}
       onClick={() => onSelect(t)}
       className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-all ${
@@ -143,7 +139,7 @@ export default function FriendlyMatchPage() {
       </div>
       <span className="font-medium truncate text-xs">{t.name}</span>
       <span className="ml-auto text-[10px] text-muted-foreground font-mono">{t.rate.toFixed(1)}</span>
-    </Button>
+    </button>
   );
 
   const renderTeamList = (
@@ -184,7 +180,7 @@ export default function FriendlyMatchPage() {
 
       return (
         <div key={folder.id}>
-          <Button variant="plain" size="plain"
+          <button
             onClick={() => toggleFolder(folder.id)}
             className="w-full flex items-center gap-2 px-3 py-1.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider hover:text-foreground transition-colors"
             style={{ paddingLeft: `${12 + depth * 16}px` }}
@@ -193,7 +189,7 @@ export default function FriendlyMatchPage() {
             <FolderOpen className="w-3 h-3" />
             <span>{folder.name}</span>
             <span className="ml-auto text-[10px] font-mono">{folderTeams(folder.id).length}</span>
-          </Button>
+          </button>
           {expandedFolders.has(folder.id) && (
             <div className="space-y-0.5" style={{ marginLeft: `${12 + depth * 8}px` }}>
               {folderTeams(folder.id).map((t) => renderTeamButton(t, selected, onSelect))}
@@ -218,18 +214,18 @@ export default function FriendlyMatchPage() {
   // Team selector
   if (!started) {
     return (
-      <PageContainer width="estreita" className="space-y-6 flex flex-col items-center justify-center min-h-[calc(100vh-4rem)]">
+      <div className="max-w-3xl mx-auto space-y-6 px-4 flex flex-col items-center justify-center min-h-[calc(100vh-4rem)]">
         <div className="text-center space-y-1">
           <Swords className="w-8 h-8 text-primary mx-auto" />
-          <PageHeader title={<>Amistoso</>} description={<>Selecione dois times para simular uma partida</>} />
-          
+          <h1 className="text-xl font-display font-bold text-foreground">Amistoso</h1>
+          <p className="text-xs text-muted-foreground">Selecione dois times para simular uma partida</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Home */}
-          <div className="rounded-xl border border-border surface-card p-4 space-y-3">
+          <div className="rounded-xl border border-border bg-card p-4 space-y-3">
             <div className="flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full surface-primary" />
+              <div className="w-2 h-2 rounded-full bg-primary" />
               <p className="text-xs font-semibold text-foreground uppercase tracking-wider">Mandante</p>
             </div>
             {homeTeam && (
@@ -241,17 +237,17 @@ export default function FriendlyMatchPage() {
                   <p className="text-sm font-bold text-foreground truncate">{homeTeam.name}</p>
                   <p className="text-[10px] text-primary font-mono">{homeTeam.rate.toFixed(2)}</p>
                 </div>
-                <Button variant="plain" size="plain" onClick={() => setHomeTeam(null)} className="ml-auto text-xs text-muted-foreground hover:text-foreground">✕</Button>
+                <button onClick={() => setHomeTeam(null)} className="ml-auto text-xs text-muted-foreground hover:text-foreground">✕</button>
               </div>
             )}
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
-              <Input
+              <input
                 type="text"
                 value={searchHome}
                 onChange={(e) => setSearchHome(e.target.value)}
                 placeholder="Buscar time..."
-                className="w-full pl-8 pr-3 py-1.5 rounded-lg surface-item border border-border text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-secondary border border-border text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
               />
             </div>
             <div className="space-y-0.5 max-h-[40vh] overflow-y-auto">
@@ -260,9 +256,9 @@ export default function FriendlyMatchPage() {
           </div>
 
           {/* Away */}
-          <div className="rounded-xl border border-border surface-card p-4 space-y-3">
+          <div className="rounded-xl border border-border bg-card p-4 space-y-3">
             <div className="flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full surface-accent" />
+              <div className="w-2 h-2 rounded-full bg-accent" />
               <p className="text-xs font-semibold text-foreground uppercase tracking-wider">Visitante</p>
             </div>
             {awayTeam && (
@@ -274,17 +270,17 @@ export default function FriendlyMatchPage() {
                   <p className="text-sm font-bold text-foreground truncate">{awayTeam.name}</p>
                   <p className="text-[10px] text-accent font-mono">{awayTeam.rate.toFixed(2)}</p>
                 </div>
-                <Button variant="plain" size="plain" onClick={() => setAwayTeam(null)} className="ml-auto text-xs text-muted-foreground hover:text-foreground">✕</Button>
+                <button onClick={() => setAwayTeam(null)} className="ml-auto text-xs text-muted-foreground hover:text-foreground">✕</button>
               </div>
             )}
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
-              <Input
+              <input
                 type="text"
                 value={searchAway}
                 onChange={(e) => setSearchAway(e.target.value)}
                 placeholder="Buscar time..."
-                className="w-full pl-8 pr-3 py-1.5 rounded-lg surface-item border border-border text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-secondary border border-border text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
               />
             </div>
             <div className="space-y-0.5 max-h-[40vh] overflow-y-auto">
@@ -306,26 +302,25 @@ export default function FriendlyMatchPage() {
               Pênaltis em caso de empate
             </label>
           )}
-          <Button variant="plain" size="plain"
+          <button
             onClick={() => homeTeam && awayTeam && setStarted(true)}
             disabled={!homeTeam || !awayTeam}
-            className="px-8 py-2.5 rounded-xl skin-action surface-primary text-primary-foreground font-display font-bold text-sm hover:bg-primary/90 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+            className="px-8 py-2.5 rounded-xl bg-primary text-primary-foreground font-display font-bold text-sm hover:bg-primary/90 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
           >
             Iniciar Partida
-          </Button>
+          </button>
         </div>
-      </PageContainer>
+      </div>
     );
   }
 
   // Match simulation view
   return (
-    <PageContainer width="estreita" className="space-y-4 flex flex-col items-center justify-center min-h-[calc(100vh-4rem)]">
-      <PageHeader title="Amistoso" />
+    <div className="max-w-lg mx-auto space-y-4 px-4 flex flex-col items-center justify-center min-h-[calc(100vh-4rem)]">
       {/* Header */}
-      <div className="rounded-xl surface-card border border-border  overflow-hidden">
+      <div className="rounded-xl bg-card border border-border shadow-lg overflow-hidden">
         {/* Teams header */}
-        <div className="surface-item border-b border-border px-4 py-4">
+        <div className="bg-secondary/50 border-b border-border px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5 flex-1 min-w-0">
               <div className="w-10 h-10 flex items-center justify-center shrink-0">
@@ -358,9 +353,9 @@ export default function FriendlyMatchPage() {
         </div>
 
         {/* Half tabs */}
-        <div className="flex items-center justify-center gap-1.5 py-2 border-b border-border surface-card">
+        <div className="flex items-center justify-center gap-1.5 py-2 border-b border-border bg-card">
           {(["h1", "h2"] as HalfKey[]).map((k, i) => (
-            <Button variant="plain" size="plain"
+            <button
               key={k}
               onClick={() => !showPenalties && !finished && setActiveHalf(k)}
               className={`px-2.5 py-1 rounded-md text-[11px] font-mono font-bold transition-colors ${
@@ -370,7 +365,7 @@ export default function FriendlyMatchPage() {
               }`}
             >
               {i === 0 ? "1ºT" : "2ºT"} {scores[k][0]}:{scores[k][1]}
-            </Button>
+            </button>
           ))}
           {showPenalties && (
             <span className="px-2.5 py-1 rounded-md text-[11px] font-mono font-bold border border-primary text-primary bg-primary/10">
@@ -384,38 +379,38 @@ export default function FriendlyMatchPage() {
           <>
             <div className="flex items-center justify-center gap-3 py-5 px-4">
               <div className="flex flex-col items-center gap-0.5">
-                <Button variant="plain" size="plain" onClick={() => increment(0)} className="p-0.5 text-primary hover:text-primary/80 transition-colors">
+                <button onClick={() => increment(0)} className="p-0.5 text-primary hover:text-primary/80 transition-colors">
                   <ChevronUp className="w-6 h-6" strokeWidth={3} />
-                </Button>
-                <Button variant="plain" size="plain" onClick={() => decrement(0)} className="p-0.5 text-destructive hover:text-destructive/80 transition-colors">
+                </button>
+                <button onClick={() => decrement(0)} className="p-0.5 text-destructive hover:text-destructive/80 transition-colors">
                   <ChevronDown className="w-6 h-6" strokeWidth={3} />
-                </Button>
+                </button>
               </div>
-              <div className="w-20 h-20 rounded-xl surface-item border border-border flex items-center justify-center">
+              <div className="w-20 h-20 rounded-xl bg-secondary border border-border flex items-center justify-center">
                 <span className="text-4xl font-bold text-foreground font-display">{accumulatedHome}</span>
               </div>
               <span className="text-muted-foreground font-bold text-lg">×</span>
-              <div className="w-20 h-20 rounded-xl surface-item border border-border flex items-center justify-center">
+              <div className="w-20 h-20 rounded-xl bg-secondary border border-border flex items-center justify-center">
                 <span className="text-4xl font-bold text-foreground font-display">{accumulatedAway}</span>
               </div>
               <div className="flex flex-col items-center gap-0.5">
-                <Button variant="plain" size="plain" onClick={() => increment(1)} className="p-0.5 text-primary hover:text-primary/80 transition-colors">
+                <button onClick={() => increment(1)} className="p-0.5 text-primary hover:text-primary/80 transition-colors">
                   <ChevronUp className="w-6 h-6" strokeWidth={3} />
-                </Button>
-                <Button variant="plain" size="plain" onClick={() => decrement(1)} className="p-0.5 text-destructive hover:text-destructive/80 transition-colors">
+                </button>
+                <button onClick={() => decrement(1)} className="p-0.5 text-destructive hover:text-destructive/80 transition-colors">
                   <ChevronDown className="w-6 h-6" strokeWidth={3} />
-                </Button>
+                </button>
               </div>
             </div>
 
             {canSimulate && (
               <div className="px-4 pb-3">
-                <Button variant="plain" size="plain"
+                <button
                   onClick={handleSimulate}
                   className="w-full py-2.5 rounded-lg bg-primary/15 text-primary font-display font-bold text-sm hover:bg-primary/25 transition-colors border border-primary/20"
                 >
                   Simular {activeHalf === "h1" ? "1ºT" : "2ºT"}
-                </Button>
+                </button>
               </div>
             )}
           </>
@@ -430,7 +425,7 @@ export default function FriendlyMatchPage() {
                 <span className="text-[10px] text-muted-foreground w-14 text-right truncate">{homeTeam?.abbreviation || homeTeam?.shortName}</span>
                 <div className="flex gap-1 min-w-[120px]">
                   {penalties.home.map((p, i) => (
-                    <Button variant="plain" size="plain"
+                    <button
                       key={i}
                       onClick={() => {
                         setPenalties((prev) => {
@@ -440,11 +435,11 @@ export default function FriendlyMatchPage() {
                         });
                       }}
                       className={`w-6 h-6 rounded-full border-2 transition-all text-[10px] font-bold ${
-                        p ? "skin-action surface-primary border-primary text-primary-foreground" : "bg-destructive border-destructive text-destructive-foreground"
+                        p ? "bg-primary border-primary text-primary-foreground" : "bg-destructive border-destructive text-destructive-foreground"
                       }`}
                     >
                       {p ? "✓" : "✗"}
-                    </Button>
+                    </button>
                   ))}
                 </div>
                 <span className="text-sm font-bold text-foreground w-6 text-center">{penaltyScore("home")}</span>
@@ -453,7 +448,7 @@ export default function FriendlyMatchPage() {
                 <span className="text-[10px] text-muted-foreground w-14 text-right truncate">{awayTeam?.abbreviation || awayTeam?.shortName}</span>
                 <div className="flex gap-1 min-w-[120px]">
                   {penalties.away.map((p, i) => (
-                    <Button variant="plain" size="plain"
+                    <button
                       key={i}
                       onClick={() => {
                         setPenalties((prev) => {
@@ -463,11 +458,11 @@ export default function FriendlyMatchPage() {
                         });
                       }}
                       className={`w-6 h-6 rounded-full border-2 transition-all text-[10px] font-bold ${
-                        p ? "skin-action surface-primary border-primary text-primary-foreground" : "bg-destructive border-destructive text-destructive-foreground"
+                        p ? "bg-primary border-primary text-primary-foreground" : "bg-destructive border-destructive text-destructive-foreground"
                       }`}
                     >
                       {p ? "✓" : "✗"}
-                    </Button>
+                    </button>
                   ))}
                 </div>
                 <span className="text-sm font-bold text-foreground w-6 text-center">{penaltyScore("away")}</span>
@@ -475,13 +470,13 @@ export default function FriendlyMatchPage() {
             </div>
             {!penaltyFinished && (
               <div className="flex justify-center">
-                <Button variant="plain" size="plain"
+                <button
                   onClick={handleShootPenalty}
-                  className="flex items-center gap-1.5 px-4 py-2 rounded-lg skin-action surface-primary text-primary-foreground font-display font-bold text-xs hover:bg-primary/90 transition-colors"
+                  className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-primary-foreground font-display font-bold text-xs hover:bg-primary/90 transition-colors"
                 >
                   <Play className="w-3.5 h-3.5" />
                   Cobrar ({penaltyIndex % 2 === 0 ? homeTeam?.abbreviation || "Casa" : awayTeam?.abbreviation || "Fora"})
-                </Button>
+                </button>
               </div>
             )}
             {penaltyFinished && (
@@ -520,32 +515,32 @@ export default function FriendlyMatchPage() {
         {/* Actions */}
         <div className="px-4 pb-4 flex gap-2 justify-center">
           {!finished && allSimulated && !showPenalties && (
-            <Button variant="plain" size="plain"
+            <button
               onClick={handleFinish}
-              className="px-5 py-2 rounded-lg skin-action surface-primary text-primary-foreground font-display font-bold text-sm hover:bg-primary/90 transition-colors"
+              className="px-5 py-2 rounded-lg bg-primary text-primary-foreground font-display font-bold text-sm hover:bg-primary/90 transition-colors"
             >
               Finalizar
-            </Button>
+            </button>
           )}
           {!finished && showPenalties && penaltyFinished && (
-            <Button variant="plain" size="plain"
+            <button
               onClick={() => setFinished(true)}
-              className="px-5 py-2 rounded-lg skin-action surface-primary text-primary-foreground font-display font-bold text-sm hover:bg-primary/90 transition-colors"
+              className="px-5 py-2 rounded-lg bg-primary text-primary-foreground font-display font-bold text-sm hover:bg-primary/90 transition-colors"
             >
               Finalizar
-            </Button>
+            </button>
           )}
           {finished && (
-            <Button variant="plain" size="plain"
+            <button
               onClick={handleReset}
-              className="flex items-center gap-1.5 px-5 py-2 rounded-lg surface-item text-foreground font-display font-bold text-sm hover:bg-secondary/80 transition-colors"
+              className="flex items-center gap-1.5 px-5 py-2 rounded-lg bg-secondary text-foreground font-display font-bold text-sm hover:bg-secondary/80 transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               Novo Amistoso
-            </Button>
+            </button>
           )}
         </div>
       </div>
-    </PageContainer>
+    </div>
   );
 }

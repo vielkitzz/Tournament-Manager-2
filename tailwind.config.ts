@@ -14,9 +14,21 @@ export default {
   	},
   	extend: {
   		fontFamily: {
-  			sans: ['var(--font-sans)'],
-			display: ['var(--font-heading)'],
-			serif: [
+  			sans: [
+  				'Inter',
+  				'ui-sans-serif',
+  				'system-ui',
+  				'sans-serif',
+  				'Apple Color Emoji',
+  				'Segoe UI Emoji',
+  				'Segoe UI Symbol',
+  				'Noto Color Emoji'
+  			],
+  			display: [
+  				'Space Grotesk',
+  				'sans-serif'
+  			],
+  			serif: [
   				'ui-serif',
   				'Georgia',
   				'Cambria',
@@ -36,24 +48,7 @@ export default {
   			]
   		},
   		colors: {
-  			            'rating-excellent': 'hsl(var(--rating-excellent) / <alpha-value>)',
-            'rating-great': 'hsl(var(--rating-great) / <alpha-value>)',
-            'rating-good': 'hsl(var(--rating-good) / <alpha-value>)',
-            'rating-average': 'hsl(var(--rating-average) / <alpha-value>)',
-            'rating-low': 'hsl(var(--rating-low) / <alpha-value>)',
-            'rating-poor': 'hsl(var(--rating-poor) / <alpha-value>)',
-            'rating-none': 'hsl(var(--rating-none) / <alpha-value>)',
-            'result-win': 'hsl(var(--result-win) / <alpha-value>)',
-            'result-draw': 'hsl(var(--result-draw) / <alpha-value>)',
-            'result-loss': 'hsl(var(--result-loss) / <alpha-value>)',
-            'zone-qualified': 'hsl(var(--zone-qualified) / <alpha-value>)',
-            'zone-playoff': 'hsl(var(--zone-playoff) / <alpha-value>)',
-            'zone-relegated': 'hsl(var(--zone-relegated) / <alpha-value>)',
-            'card-yellow': 'hsl(var(--card-yellow) / <alpha-value>)',
-            'card-red': 'hsl(var(--card-red) / <alpha-value>)',
-            'overlay': 'hsl(var(--overlay) / <alpha-value>)',
-            'status-foreground': 'hsl(var(--status-foreground) / <alpha-value>)',
-            border: 'hsl(var(--border))',
+  			border: 'hsl(var(--border))',
   			input: 'hsl(var(--input))',
   			ring: 'hsl(var(--ring))',
   			background: 'hsl(var(--background))',
@@ -119,14 +114,9 @@ export default {
   			}
   		},
   		borderRadius: {
-  			DEFAULT: 'var(--radius)',
-            xs: 'calc(var(--radius) * 0.25)',
-            xl: 'calc(var(--radius) * 1.25)',
-            '2xl': 'calc(var(--radius) * 1.5)',
-            '3xl': 'calc(var(--radius) * 2)',
-            lg: 'var(--radius)',
-  			md: 'max(0px, calc(var(--radius) - 2px))',
-  			sm: 'max(0px, calc(var(--radius) - 4px))'
+  			lg: 'var(--radius)',
+  			md: 'calc(var(--radius) - 2px)',
+  			sm: 'calc(var(--radius) - 4px)'
   		},
   		keyframes: {
   			'accordion-down': {

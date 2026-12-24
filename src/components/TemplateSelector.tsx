@@ -77,12 +77,12 @@ export default function TemplateSelector({ onSelect, onCancel }: TemplateSelecto
       {/* Header / Breadcrumb */}
       <div className="flex items-center gap-2 min-h-[32px]">
         {step > 1 && (
-          <Button variant="plain" size="plain"
+          <button
             onClick={handleBack}
             className="flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors text-sm"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-          </Button>
+          </button>
         )}
         <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
           {breadcrumb.map((item, i) => (
@@ -102,10 +102,10 @@ export default function TemplateSelector({ onSelect, onCancel }: TemplateSelecto
           <motion.div key="regions" {...slideIn} className="grid gap-3">
             <p className="text-sm text-muted-foreground">Escolha a região da competição</p>
             {regions.map((region) => (
-              <Button variant="plain" size="plain"
+              <button
                 key={region}
                 onClick={() => handleRegion(region)}
-                className="flex items-center gap-4 p-4 rounded-xl surface-card border border-border hover:border-primary/50 hover:bg-secondary transition-all text-left group"
+                className="flex items-center gap-4 p-4 rounded-xl bg-secondary/50 border border-border hover:border-primary/50 hover:bg-secondary transition-all text-left group"
               >
                 <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary/20 transition-colors">
                   {REGION_ICONS[region]}
@@ -117,7 +117,7 @@ export default function TemplateSelector({ onSelect, onCancel }: TemplateSelecto
                   </p>
                 </div>
                 <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-colors" />
-              </Button>
+              </button>
             ))}
           </motion.div>
         )}
@@ -127,10 +127,10 @@ export default function TemplateSelector({ onSelect, onCancel }: TemplateSelecto
           <motion.div key="competitions" {...slideIn} className="grid gap-3">
             <p className="text-sm text-muted-foreground">Escolha a competição</p>
             {competitions.map((comp) => (
-              <Button variant="plain" size="plain"
+              <button
                 key={comp.originalName}
                 onClick={() => handleCompetition(comp.originalName)}
-                className="flex items-center gap-4 p-4 rounded-xl surface-card border border-border hover:border-primary/50 hover:bg-secondary transition-all text-left group"
+                className="flex items-center gap-4 p-4 rounded-xl bg-secondary/50 border border-border hover:border-primary/50 hover:bg-secondary transition-all text-left group"
               >
                 <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary/20 transition-colors">
                   <Trophy className="w-5 h-5" />
@@ -142,7 +142,7 @@ export default function TemplateSelector({ onSelect, onCancel }: TemplateSelecto
                   </p>
                 </div>
                 <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-colors" />
-              </Button>
+              </button>
             ))}
           </motion.div>
         )}
@@ -152,10 +152,10 @@ export default function TemplateSelector({ onSelect, onCancel }: TemplateSelecto
           <motion.div key="eras" {...slideIn} className="grid gap-3">
             <p className="text-sm text-muted-foreground">Escolha o formato / era</p>
             {eras.map((template) => (
-              <Button variant="plain" size="plain"
+              <button
                 key={template.id}
                 onClick={() => onSelect(template)}
-                className="flex items-center gap-4 p-4 rounded-xl surface-card border border-border hover:border-primary/50 hover:bg-secondary transition-all text-left group"
+                className="flex items-center gap-4 p-4 rounded-xl bg-secondary/50 border border-border hover:border-primary/50 hover:bg-secondary transition-all text-left group"
               >
                 <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary/20 transition-colors">
                   <Calendar className="w-5 h-5" />
@@ -170,7 +170,7 @@ export default function TemplateSelector({ onSelect, onCancel }: TemplateSelecto
                   </div>
                 </div>
                 <Check className="w-4 h-4 text-primary opacity-0 group-hover:opacity-100 transition-opacity" />
-              </Button>
+              </button>
             ))}
           </motion.div>
         )}

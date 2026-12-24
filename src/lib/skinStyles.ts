@@ -13,44 +13,20 @@ export function googleFontsUrl(names: string[]): string {
   return families.length ? `https://fonts.googleapis.com/css2?${families.map(n => `family=${encodeURIComponent(n).replace(/%20/g, '+')}:wght@400;500;600;700`).join('&')}&display=swap` : '';
 }
 export function surfaceProperties(extras: SkinExtras, token = 'card'): Record<string, string | number> {
-  const opacity = Math.min(1, Math.max(0, (token === 'card' ? extras.cardOpacity : undefined) ?? extras.surfaceOpacity ?? 1));
+  const opacity = Math.min(1, Math.max(0, extras.surfaceOpacity ?? 1));
   const blur = Math.max(0, extras.glassBlur ?? 0);
   const relief = Math.max(0, extras.relief ?? 0);
   const shadow = Math.max(0, extras.shadowIntensity ?? 1);
   return {
     backgroundColor: `hsl(var(--${token}) / ${opacity})`,
-    ...(token === 'card' ? extras.gradients?.card?.enabled
-      ? { backgroundImage: `linear-gradient(${extras.gradients.card.angle}deg, color-mix(in srgb, ${extras.gradients.card.from} ${opacity * 100}%, transparent), color-mix(in srgb, ${extras.gradients.card.to} ${opacity * 100}%, transparent))`, backgroundColor: 'transparent' }
-      : { backgroundImage: 'none' } : {}),
     backdropFilter: blur ? `blur(${blur}px)` : 'none',
     borderWidth: `${extras.borderWidth ?? 1}px`,
     borderRadius: `${extras.radius ?? 0.75}rem`,
     boxShadow: relief ? `0 ${relief}px 0 hsl(var(--border)), 0 ${relief + 4}px ${24 * shadow}px hsl(var(--foreground) / 0.12)` : `0 ${4 * shadow}px ${24 * shadow}px hsl(var(--foreground) / ${0.08 * shadow})`,
   };
 }
-/** Every selection sets every effect, so old skins cannot leak into defaults. */
-export function skinSurfaceVariables(extras: SkinExtras): Record<string, string> {
-  const card = surfaceProperties(extras);
-  const surface = surfaceProperties(extras, 'popover');
-  const gradient = (key: 'primary' | 'accent' | 'sidebar' | 'button') => {
-    const g = extras.gradients?.[key];
-    return g?.enabled ? `linear-gradient(${g.angle}deg, ${g.from}, ${g.to})` : 'none';
-  };
-  return {
-    '--surface-card-bg': String(card.backgroundColor),
-    '--surface-card-image': String(card.backgroundImage),
-    '--surface-popover-bg': String(surface.backgroundColor),
-    '--surface-item-bg': `hsl(var(--secondary) / ${Math.min(1, Math.max(0, extras.surfaceOpacity ?? 1))})`,
-    '--surface-blur': String(surface.backdropFilter),
-    '--surface-border-width': String(surface.borderWidth),
-    '--surface-shadow': String(surface.boxShadow),
-    '--surface-sidebar-bg': String(surfaceProperties(extras, 'sidebar-background').backgroundColor),
-    '--surface-sidebar-image': gradient('sidebar'),
-    '--surface-primary-image': gradient('primary'),
-    '--surface-accent-image': gradient('accent'),
-    '--surface-button-image': extras.gradients?.button?.enabled ? gradient('button') : gradient('primary'),
-  };
-}
 export function skinSurfaceCss(extras: SkinExtras): string {
-  return `:root{${Object.entries(skinSurfaceVariables(extras)).map(([key, value]) => `${key}:${value}`).join(';')}}`;
+  if (!['surfaceOpacity', 'glassBlur', 'borderWidth', 'relief'].some(k => k in extras)) return '';
+  const rule = (token: string) => Object.entries(surfaceProperties(extras, token)).map(([k, v]) => `${k.replace(/[A-Z]/g, c => `-${c.toLowerCase()}`)}:${v} !important`).join(';');
+  return `.bg-card{${rule('card')}}\n.bg-popover{${rule('popover')}}\n[data-sidebar="sidebar"],aside.app-sidebar{${rule('sidebar-background')}}\nbutton.bg-primary{${rule('primary')}}`;
 }
