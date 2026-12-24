@@ -31,6 +31,7 @@ const PreliminaryPhasesPage = lazy(() => import("@/pages/PreliminaryPhasesPage")
 const PlayersPage = lazy(() => import("@/pages/PlayersPage"));
 const ClubSquadPage = lazy(() => import("@/pages/ClubSquadPage"));
 const CreatePlayerPage = lazy(() => import("@/pages/CreatePlayerPage"));
+const SkinsPage = lazy(() => import("@/pages/SkinsPage"));
 const SettingsPage = lazy(() => import("@/pages/SettingsPage"));
 const RivalriesPage = lazy(() => import("@/pages/RivalriesPage"));
 const GlobalStatsPage = lazy(() => import("@/pages/GlobalStatsPage"));
@@ -98,6 +99,7 @@ const App = () => (
                     <Route path="/squads/team/:teamId/create" element={<CreatePlayerPage />} />
                     <Route path="/squads/:id/edit" element={<CreatePlayerPage />} />
                     <Route path="/settings" element={<SettingsPage />} />
+                    <Route path="/skins" element={<SkinsPage />} />
                     <Route path="/classics" element={<RivalriesPage />} />
                     <Route path="/stats" element={<GlobalStatsPage />} />
                     <Route path="/calendar" element={<Navigate to="/classics" replace />} />

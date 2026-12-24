@@ -252,6 +252,7 @@ interface SkinContextValue {
   duplicateSkin: (id: string, label?: string) => Skin | null;
   importSkins: (skins: Skin[]) => void;
   setCustomLogo: (id: string, logoUrl: string | null) => void;
+  saveCustomSkin: (skin: Skin) => Promise<void>;
 }
 
 const SkinContext = createContext<SkinContextValue | null>(null);
@@ -311,8 +312,8 @@ async function restoreSkinsFromIdb(): Promise<Skin[] | null> {
   }
 }
 
-function applySkinToDocument(skin: Skin) {
-  const root = document.documentElement;
+export function applySkinToDocument(skin: Skin, targetDocument: Document = document) {
+  const root = targetDocument.documentElement;
   root.classList.toggle("light", skin.base === "light");
   root.classList.toggle("dark", skin.base === "dark");
   root.setAttribute("data-skin", skin.id);
@@ -329,7 +330,7 @@ function applySkinToDocument(skin: Skin) {
     }
   });
 
-  applySkinExtrasToDocument(skin);
+  applySkinExtrasToDocument(skin, targetDocument);
 }
 
 /**
@@ -348,7 +349,7 @@ function buildGradientCss(g: SkinGradient): string {
   return `linear-gradient(${g.angle}deg, ${g.from}, ${g.to})`;
 }
 
-function applySkinExtrasToDocument(skin: Skin) {
+function applySkinExtrasToDocument(skin: Skin, document: Document) {
   const root = document.documentElement;
   const extras = skin.extras || {};
 
@@ -532,18 +533,8 @@ export function SkinProvider({ children }: { children: ReactNode }) {
       localStorage.setItem(STORAGE_KEY_CUSTOM, JSON.stringify(customSkins));
     } catch (error) {
       console.error("Erro ao guardar skins", error);
-      // Tenta salvar sem as imagens de fundo para não travar o app
-      try {
-        const skinsWithoutImages = customSkins.map((s) => ({
-          ...s,
-          extras: s.extras ? { ...s.extras, backgroundImage: null, uploadedFonts: [] } : s.extras,
-          logoUrl: undefined,
-        }));
-        localStorage.setItem(STORAGE_KEY_CUSTOM, JSON.stringify(skinsWithoutImages));
-        console.warn("Skins salvas sem imagens (quota excedida)");
-      } catch {
-        console.error("Não foi possível salvar skins nem sem imagens");
-      }
+      // Never replace recoverable skins with copies missing their media.
+      // Keep the complete IndexedDB backup and the previous browser value.
     }
     // Backup redundante no IndexedDB (assíncrono, best-effort).
     backupSkinsToIdb(customSkins);
@@ -665,6 +656,24 @@ export function SkinProvider({ children }: { children: ReactNode }) {
     );
   }, []);
 
+  // Commit the complete draft once; editing never touches the active theme.
+  const saveCustomSkin = useCallback(async (draft: Skin) => {
+    let saved = { ...draft, builtin: false };
+    if (saved.extras?.backgroundImage?.startsWith("data:")) {
+      const key = `background-${crypto.randomUUID()}`;
+      await saveImage(saved.id, key, saved.extras.backgroundImage);
+      saved = { ...saved, extras: { ...saved.extras, backgroundImage: `idb:${saved.id}:${key}` } };
+    }
+    const next = customSkins.some(s => s.id === saved.id)
+      ? customSkins.map(s => s.id === saved.id ? saved : s) : [...customSkins, saved];
+    // Fail before activating if browser storage is full; keep the draft intact.
+    localStorage.setItem(STORAGE_KEY_CUSTOM, JSON.stringify(next));
+    await backupSkinsToIdb(next);
+    hasMutatedRef.current = true;
+    setCustomSkins(next);
+    setActiveId(saved.id);
+  }, [customSkins]);
+
   const value: SkinContextValue = {
     skins,
     activeSkin,
@@ -680,6 +689,7 @@ export function SkinProvider({ children }: { children: ReactNode }) {
     duplicateSkin,
     importSkins,
     setCustomLogo,
+    saveCustomSkin,
   };
 
   return <SkinContext.Provider value={value}>{children}</SkinContext.Provider>;

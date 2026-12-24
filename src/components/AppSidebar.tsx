@@ -16,6 +16,7 @@ import {
   Settings,
   Flame,
   BarChart3,
+  Palette,
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
@@ -52,7 +53,7 @@ const navSections = [
   },
   {
     label: "SISTEMA",
-    items: [{ to: "/settings", icon: Settings, label: "Configurações", end: false }],
+    items: [{ to: "/skins", icon: Palette, label: "Skins", end: false }, { to: "/settings", icon: Settings, label: "Configurações", end: false }],
   },
 ];
 
