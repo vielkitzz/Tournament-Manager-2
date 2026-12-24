@@ -434,47 +434,16 @@ function applySkinExtrasToDocument(skin: Skin) {
     const pos = bgImage ? extras.backgroundPosition || "center" : "0 0";
     const blur = extras.backgroundBlur || 0;
     rules.push(
-      `body{background-image:${bgLayers.join(",")} !important;` +
-        `background-color: transparent !important;` +
+      `body{background-image:${bgLayers.join(",")};` +
+        `background-color: transparent;` +
         `background-size:${size};background-position:${pos};background-attachment:fixed;background-repeat:no-repeat;}` +
-        `body > #root > .bg-background{background-color: transparent !important;}`,
+        `body > #root > .app-shell{background-color: transparent;}`,
     );
     if (blur > 0) {
       rules.push(
         `body::before{content:'';position:fixed;inset:0;backdrop-filter:blur(${blur}px);pointer-events:none;z-index:-1;}`,
       );
     }
-  }
-
-  // Card gradient
-  if (gradients.card?.enabled && !['cardOpacity', 'surfaceOpacity', 'glassBlur', 'borderWidth', 'relief'].some(k => k in extras)) {
-    const css = buildGradientCss(gradients.card);
-    rules.push(`:root{--gradient-card:${css};}`);
-    rules.push(`.bg-card{background-image:${css} !important;}`);
-  }
-
-  // Primary gradient
-  if (gradients.primary?.enabled) {
-    const css = buildGradientCss(gradients.primary);
-    rules.push(`.bg-primary{background-image:${css} !important;}`);
-  }
-
-  // Accent gradient
-  if (gradients.accent?.enabled) {
-    const css = buildGradientCss(gradients.accent);
-    rules.push(`.bg-accent{background-image:${css} !important;}`);
-  }
-
-  // Sidebar gradient
-  if (gradients.sidebar?.enabled) {
-    const css = buildGradientCss(gradients.sidebar);
-    rules.push(`[data-sidebar="sidebar"],aside.app-sidebar{background-image:${css} !important;}`);
-  }
-
-  // Button gradient
-  if (gradients.button?.enabled) {
-    const css = buildGradientCss(gradients.button);
-    rules.push(`button.bg-primary,.btn-primary,[data-variant="default"]{background-image:${css} !important;}`);
   }
 
   // Uploaded fonts (@font-face)

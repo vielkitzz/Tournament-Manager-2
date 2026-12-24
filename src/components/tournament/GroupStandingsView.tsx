@@ -50,15 +50,15 @@ export default function GroupStandingsView({
       {Array.from({ length: groupCount }, (_, i) => i + 1).map((groupNum) => {
         const standings = standingsByGroup[groupNum] || [];
         return (
-          <div key={groupNum} className="rounded-xl border border-border bg-card shadow-sm overflow-hidden">
-            <div className="px-3 py-2 border-b border-border bg-secondary/40">
+          <div key={groupNum} className="rounded-xl border border-border surface-card  overflow-hidden">
+            <div className="px-3 py-2 border-b border-border surface-item">
               <h3 className="font-display font-bold text-sm text-foreground">
                 Grupo {String.fromCharCode(64 + groupNum)}
               </h3>
             </div>
             <table className="w-full text-xs">
               <thead>
-                <tr className="border-b border-border/40 bg-secondary/20 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+                <tr className="border-b border-border/40 surface-item text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
                   <th className="text-left py-1.5 pl-3 pr-1 w-5">#</th>
                   <th className="text-left py-1.5 px-1">Time</th>
                   <th className="text-center py-1.5 px-0.5 w-7">P</th>
@@ -98,7 +98,7 @@ export default function GroupStandingsView({
                               <span
                                 className={cn(
                                   "text-[11px] font-bold cursor-help shrink-0",
-                                  row.pointAdjustment > 0 ? "text-emerald-400" : "text-destructive"
+                                  row.pointAdjustment > 0 ? "text-success" : "text-destructive"
                                 )}
                               >
                                 *
@@ -122,7 +122,7 @@ export default function GroupStandingsView({
                     <td className="text-center py-2 px-0.5 tabular-nums text-muted-foreground">{row.losses}</td>
                     <td className={cn(
                       "text-center py-2 px-0.5 font-semibold tabular-nums",
-                      row.goalDifference > 0 ? "text-emerald-400" : row.goalDifference < 0 ? "text-red-400" : "text-muted-foreground"
+                      row.goalDifference > 0 ? "text-success" : row.goalDifference < 0 ? "text-destructive" : "text-muted-foreground"
                     )}>
                       {row.goalDifference > 0 ? `+${row.goalDifference}` : row.goalDifference}
                     </td>

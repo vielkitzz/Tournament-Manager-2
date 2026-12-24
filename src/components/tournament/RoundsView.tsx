@@ -148,34 +148,34 @@ export default function RoundsView({
       )}
       {/* Round navigation */}
       <div className="flex items-center justify-center gap-4">
-        <button
+        <Button variant="plain" size="plain"
           onClick={() => setCurrentRound((r) => Math.max(1, r - 1))}
           disabled={currentRound <= 1}
           className="p-1.5 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground disabled:opacity-30 transition-colors"
         >
           <ChevronLeft className="w-5 h-5" />
-        </button>
+        </Button>
         <span className="font-display font-bold text-foreground text-sm min-w-[100px] text-center">
           Rodada {currentRound} / {totalRounds}
         </span>
-        <button
+        <Button variant="plain" size="plain"
           onClick={() => setCurrentRound((r) => Math.min(totalRounds, r + 1))}
           disabled={currentRound >= totalRounds}
           className="p-1.5 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground disabled:opacity-30 transition-colors"
         >
           <ChevronRight className="w-5 h-5" />
-        </button>
+        </Button>
         {unplayedInRound.length > 0 && (
-          <button
+          <Button variant="plain" size="plain"
             onClick={handleSimulateRound}
             title={`Simular ${unplayedInRound.length} ${unplayedInRound.length === 1 ? "jogo" : "jogos"}`}
             className="p-1.5 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
           >
             <Play className="w-4 h-4" />
-          </button>
+          </Button>
         )}
         {onResetDraw && !tournament.finalized && noneEverPlayed && (
-          <button
+          <Button variant="plain" size="plain"
             onClick={() => {
               if (confirm("Refazer os confrontos? Os jogos atuais serão substituídos.")) onResetDraw();
             }}
@@ -183,7 +183,7 @@ export default function RoundsView({
             className="p-1.5 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors"
           >
             <Shuffle className="w-4 h-4" />
-          </button>
+          </Button>
         )}
         <ScreenshotButton targetRef={roundsRef as any} filename={`rodada-${currentRound}.png`} mode="rounds" />
       </div>
@@ -201,12 +201,12 @@ export default function RoundsView({
           const away = getTeam(match.awayTeamId);
           const rivalryLevel = getLevel(match.homeTeamId, match.awayTeamId);
           return (
-            <button
+            <Button variant="plain" size="plain"
               key={match.id}
               onClick={() => setSelectedMatch(match)}
               data-photo-match="true"
               data-photo-rivalry={rivalryLevel || undefined}
-              className="relative w-full p-3 rounded-xl bg-card/70 border border-border hover:border-primary/40 transition-all text-left"
+              className="relative w-full p-3 rounded-xl surface-card border border-border hover:border-primary/40 transition-all text-left"
             >
               {rivalryLevel > 0 && <span className="absolute right-1.5 top-1 text-xs" title={`Clássico nível ${rivalryLevel}/5`}>🔥</span>}
               <div className="flex items-center gap-3" data-photo-row="true">
@@ -247,7 +247,7 @@ export default function RoundsView({
                   </span>
                 </div>
               </div>
-            </button>
+            </Button>
           );
         };
 

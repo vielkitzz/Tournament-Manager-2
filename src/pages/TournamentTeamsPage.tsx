@@ -1,3 +1,6 @@
+import { PageHeader } from "@/components/PageHeader";
+import { Button } from "@/components/ui/button";
+import { PageContainer } from "@/components/PageContainer";
 import { useState, DragEvent, useMemo, useEffect } from "react";
 import { useParams, useNavigate, useSearchParams } from "react-router-dom";
 import { ArrowLeft, Shield, Plus, X, Trophy, Folder, FolderOpen, ChevronRight, GripVertical, Search } from "lucide-react";
@@ -90,13 +93,13 @@ export default function TournamentTeamsPage() {
 
   if (!tournament) {
     return (
-      <div className="p-6 lg:p-8 text-center py-20">
+      <PageContainer width="larga" className="text-center py-20">
         <Trophy className="w-12 h-12 text-muted-foreground/30 mx-auto mb-3" />
         <p className="text-muted-foreground">Competição não encontrada</p>
-        <button onClick={() => navigate("/")} className="text-primary text-sm mt-3 hover:underline">
+        <Button variant="plain" size="plain" onClick={() => navigate("/")} className="text-primary text-sm mt-3 hover:underline">
           Voltar ao início
-        </button>
-      </div>
+        </Button>
+      </PageContainer>
     );
   }
 
@@ -202,7 +205,7 @@ export default function TournamentTeamsPage() {
       key={team.id}
       draggable
       onDragStart={(e) => handleDragStart(e, team.id)}
-      className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-secondary/30 border border-dashed border-border hover:border-primary/40 text-sm transition-all hover:bg-primary/5 cursor-grab active:cursor-grabbing"
+      className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg surface-item border border-dashed border-border hover:border-primary/40 text-sm transition-all hover:bg-primary/5 cursor-grab active:cursor-grabbing"
     >
       <Checkbox
         checked={selectedTeams.has(team.id)}
@@ -218,12 +221,12 @@ export default function TournamentTeamsPage() {
         )}
       </div>
       <span className="text-foreground text-xs truncate flex-1">{team.name}</span>
-      <button
+      <Button variant="plain" size="plain"
         onClick={() => addTeamToTournament(team.id, team.name)}
         className="p-0.5 text-primary hover:text-primary/80"
       >
         <Plus className="w-3.5 h-3.5" />
-      </button>
+      </Button>
     </div>
   );
 
@@ -270,13 +273,13 @@ export default function TournamentTeamsPage() {
   };
 
   return (
-    <div className="p-6 lg:p-8">
+    <PageContainer width="larga" className="">
       <div className="flex items-center gap-4 mb-6">
-        <button onClick={() => navigate(`/tournament/${id}`)} className="text-muted-foreground hover:text-foreground transition-colors">
+        <Button variant="plain" size="plain" onClick={() => navigate(`/tournament/${id}`)} className="text-muted-foreground hover:text-foreground transition-colors">
           <ArrowLeft className="w-4 h-4" />
-        </button>
+        </Button>
         <div>
-          <h1 className="text-xl font-display font-bold text-foreground">Editar Times — {tournament.name}</h1>
+          <PageHeader title={<>Editar Times — {tournament.name}</>} />
           {isEditingPastSeason && (
             <p className="text-xs text-muted-foreground mt-0.5">
               Editando temporada {seasonYear} (histórico isolado)
@@ -310,7 +313,7 @@ export default function TournamentTeamsPage() {
                     <ContextMenu key={tid}>
                       <ContextMenuTrigger asChild>
                         <div
-                          className="flex items-center gap-2 px-3 py-2 rounded-lg bg-secondary/40 border border-border hover:border-primary/30 transition-all cursor-pointer group"
+                          className="flex items-center gap-2 px-3 py-2 rounded-lg surface-item border border-border hover:border-primary/30 transition-all cursor-pointer group"
                           onClick={() => navigate(`/teams/create?edit=${tid}`)}
                         >
                           <div className="w-6 h-6 flex items-center justify-center shrink-0">
@@ -322,12 +325,12 @@ export default function TournamentTeamsPage() {
                           </div>
                           <span className="text-foreground text-sm font-medium flex-1 truncate">{team.name}</span>
                           <span className="text-[10px] text-muted-foreground font-mono">{(team.rate ?? 0).toFixed(1)}</span>
-                          <button
+                          <Button variant="plain" size="plain"
                             onClick={(e) => { e.stopPropagation(); removeTeamFromTournament(tid, team.name); }}
                             className="p-1 rounded hover:bg-destructive/20 text-muted-foreground hover:text-destructive opacity-0 group-hover:opacity-100 transition-all"
                           >
                             <X className="w-3.5 h-3.5" />
-                          </button>
+                          </Button>
                         </div>
                       </ContextMenuTrigger>
                       <ContextMenuContent>
@@ -360,7 +363,7 @@ export default function TournamentTeamsPage() {
           {/* Selection controls */}
           {available.length > 0 && (
             <div className="flex items-center gap-2">
-              <button
+              <Button variant="plain" size="plain"
                 onClick={toggleSelectAll}
                 className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors"
               >
@@ -370,15 +373,15 @@ export default function TournamentTeamsPage() {
                   data-indeterminate={someSelected && !allSelected ? "true" : undefined}
                 />
                 <span>{allSelected ? "Desmarcar todos" : "Selecionar todos"}</span>
-              </button>
+              </Button>
               {selectedTeams.size > 0 && (
-                <button
+                <Button variant="plain" size="plain"
                   onClick={addSelectedTeams}
-                  className="ml-auto flex items-center gap-1 px-2.5 py-1 rounded-md bg-primary text-primary-foreground text-xs font-medium hover:bg-primary/90 transition-colors"
+                  className="ml-auto flex items-center gap-1 px-2.5 py-1 rounded-md skin-action surface-primary text-primary-foreground text-xs font-medium hover:bg-primary/90 transition-colors"
                 >
                   <Plus className="w-3 h-3" />
                   Adicionar {selectedTeams.size}
-                </button>
+                </Button>
               )}
             </div>
           )}
@@ -404,7 +407,7 @@ export default function TournamentTeamsPage() {
                   return (
                     <div key={folder.id} className="rounded-lg border border-border overflow-hidden">
                       <div
-                        className="flex items-center gap-2 px-3 py-2 bg-secondary/20 w-full cursor-pointer hover:bg-secondary/40 transition-colors"
+                        className="flex items-center gap-2 px-3 py-2 surface-item w-full cursor-pointer hover:bg-secondary/40 transition-colors"
                         onClick={() => toggleFolder(folder.id)}
                       >
                         <Checkbox
@@ -440,6 +443,6 @@ export default function TournamentTeamsPage() {
           </div>
         </div>
       </div>
-    </div>
+    </PageContainer>
   );
 }

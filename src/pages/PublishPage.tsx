@@ -1,3 +1,5 @@
+import { PageHeader } from "@/components/PageHeader";
+import { PageContainer } from "@/components/PageContainer";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Share2, Trophy, Copy, Trash2, Plus, Users, Eye, Shield as ShieldIcon, Link, Globe, Lock } from "lucide-react";
@@ -129,10 +131,10 @@ export default function PublishPage() {
   };
 
   return (
-    <div className="p-6 lg:p-10 max-w-7xl mx-auto">
+    <PageContainer width="padrao" className="">
       <div className="mb-8">
-        <h1 className="text-2xl font-display font-bold text-foreground tracking-tight">Publicar Competições</h1>
-        <p className="text-sm text-muted-foreground mt-1">Compartilhe suas competições com outros usuários</p>
+        <PageHeader title={<>Publicar Competições</>} description={<>Compartilhe suas competições com outros usuários</>} />
+        
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -146,7 +148,7 @@ export default function PublishPage() {
                 key={t.id}
                 initial={{ opacity: 0, y: 5 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="p-4 rounded-xl bg-card text-card-foreground border border-border"
+                className="p-4 rounded-xl surface-card text-card-foreground border border-border"
               >
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 flex items-center justify-center shrink-0">
@@ -164,33 +166,33 @@ export default function PublishPage() {
                   </div>
                   {pub ? (
                     <div className="flex items-center gap-1">
-                      <button
+                      <Button variant="plain" size="plain"
                         onClick={() => copyLink(pub.share_token)}
                         className="p-1.5 rounded-md hover:bg-secondary text-primary"
                         title="Copiar link"
                       >
                         <Copy className="w-4 h-4" />
-                      </button>
-                      <button
+                      </Button>
+                      <Button variant="plain" size="plain"
                         onClick={() => setSelectedPub(pub.id)}
                         className="p-1.5 rounded-md hover:bg-secondary text-muted-foreground hover:text-foreground"
                         title="Gerenciar colaboradores"
                       >
                         <Users className="w-4 h-4" />
-                      </button>
-                      <button
+                      </Button>
+                      <Button variant="plain" size="plain"
                         onClick={() => handleUnpublish(pub.id)}
                         className="p-1.5 rounded-md hover:bg-destructive/20 text-muted-foreground hover:text-destructive"
                         title="Despublicar"
                       >
                         <Trash2 className="w-4 h-4" />
-                      </button>
+                      </Button>
                     </div>
                   ) : (
                     <Button
                       size="sm"
                       onClick={() => handlePublish(t.id)}
-                      className="gap-1.5 bg-primary text-primary-foreground"
+                      className="gap-1.5 skin-action surface-primary text-primary-foreground"
                     >
                       <Share2 className="w-3.5 h-3.5" />
                       Publicar
@@ -199,14 +201,14 @@ export default function PublishPage() {
                 </div>
                 {pub && (
                   <div className="mt-2 space-y-2">
-                    <div className="flex items-center gap-2 p-2 rounded-lg bg-secondary/50">
+                    <div className="flex items-center gap-2 p-2 rounded-lg surface-item">
                       <Link className="w-3 h-3 text-primary shrink-0" />
                       <span className="text-[11px] text-muted-foreground truncate flex-1">
                         {getShareUrl(pub.share_token)}
                       </span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <button
+                      <Button variant="plain" size="plain"
                         onClick={async () => {
                           const newVis = pub.visibility === "public" ? "restricted" : "public";
                           await (supabase as any)
@@ -218,13 +220,13 @@ export default function PublishPage() {
                         }}
                         className={`flex items-center gap-1.5 text-[11px] px-2 py-1 rounded-md transition-colors ${
                           pub.visibility === "public"
-                            ? "bg-green-500/10 text-green-600 hover:bg-green-500/20"
-                            : "bg-orange-500/10 text-orange-600 hover:bg-orange-500/20"
+                            ? "bg-success/10 text-success hover:bg-success/20"
+                            : "bg-warning/10 text-warning hover:bg-warning/20"
                         }`}
                       >
                         {pub.visibility === "public" ? <Globe className="w-3 h-3" /> : <Lock className="w-3 h-3" />}
                         {pub.visibility === "public" ? "Público" : "Restrito"}
-                      </button>
+                      </Button>
                       <span className="text-[10px] text-muted-foreground">
                         {pub.visibility === "public"
                           ? "Qualquer pessoa com o link pode ver"
@@ -246,16 +248,16 @@ export default function PublishPage() {
           {selectedPub ? (
             <div className="space-y-4">
               <h2 className="text-sm font-display font-bold text-foreground uppercase tracking-wider">Colaboradores</h2>
-              <div className="p-4 rounded-xl bg-card text-card-foreground border border-border space-y-4">
+              <div className="p-4 rounded-xl surface-card text-card-foreground border border-border space-y-4">
                 <div className="flex gap-2">
                   <Input
                     placeholder="Email do colaborador"
                     value={newEmail}
                     onChange={(e) => setNewEmail(e.target.value)}
-                    className="bg-secondary border-border flex-1"
+                    className="surface-item border-border flex-1"
                   />
                   <Select value={newRole} onValueChange={setNewRole}>
-                    <SelectTrigger className="bg-secondary border-border w-[140px]">
+                    <SelectTrigger className="surface-item border-border w-[140px]">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -274,7 +276,7 @@ export default function PublishPage() {
                   <Button
                     onClick={handleAddCollaborator}
                     size="sm"
-                    className="gap-1 bg-primary text-primary-foreground"
+                    className="gap-1 skin-action surface-primary text-primary-foreground"
                   >
                     <Plus className="w-3.5 h-3.5" />
                   </Button>
@@ -285,19 +287,19 @@ export default function PublishPage() {
                 ) : (
                   <div className="space-y-2">
                     {collaborators.map((c) => (
-                      <div key={c.id} className="flex items-center gap-3 p-2 rounded-lg bg-secondary/50">
+                      <div key={c.id} className="flex items-center gap-3 p-2 rounded-lg surface-item">
                         <div className="flex-1 min-w-0">
                           <p className="text-sm text-foreground truncate">{c.email}</p>
                           <p className="text-[10px] text-muted-foreground">
                             {c.role === "admin" ? "Administrador" : "Visualizador"}
                           </p>
                         </div>
-                        <button
+                        <Button variant="plain" size="plain"
                           onClick={() => handleRemoveCollaborator(c.id)}
                           className="p-1 rounded hover:bg-destructive/20 text-muted-foreground hover:text-destructive"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
-                        </button>
+                        </Button>
                       </div>
                     ))}
                   </div>
@@ -313,6 +315,6 @@ export default function PublishPage() {
           )}
         </div>
       </div>
-    </div>
+    </PageContainer>
   );
 }

@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { NavLink, useNavigate, Link } from "react-router-dom";
 import {
   Trophy,
@@ -85,7 +86,7 @@ export default function AppSidebar({ onNavigate }: AppSidebarProps) {
   const dashboardItem = navSections[0].items[0];
 
   return (
-    <aside data-sidebar="sidebar" aria-label="Menu principal" className="w-60 h-screen bg-sidebar text-sidebar-foreground border-r border-sidebar-border flex flex-col overflow-y-auto">
+    <aside data-sidebar="sidebar" aria-label="Menu principal" className="w-60 h-screen text-sidebar-foreground border-r border-sidebar-border flex flex-col overflow-y-auto">
       {/* Logo */}
       <div className="px-5 pt-6 pb-6 flex items-center gap-2.5">
         <Link to="/" onClick={onNavigate}>
@@ -129,18 +130,18 @@ export default function AppSidebar({ onNavigate }: AppSidebarProps) {
           <div className="space-y-0.5">
             <ExportDialog
               trigger={
-                <button className={actionBtnClasses}>
+                <Button variant="plain" size="plain" className={actionBtnClasses}>
                   <Download className="w-4 h-4 shrink-0" />
                   <span>Exportar</span>
-                </button>
+                </Button>
               }
             />
             <ImportDialog
               trigger={
-                <button className={actionBtnClasses}>
+                <Button variant="plain" size="plain" className={actionBtnClasses}>
                   <Upload className="w-4 h-4 shrink-0" />
                   <span>Importar</span>
-                </button>
+                </Button>
               }
             />
           </div>
@@ -148,25 +149,25 @@ export default function AppSidebar({ onNavigate }: AppSidebarProps) {
       </nav>
 
       {/* Footer */}
-      <div className="p-3 mx-3 mb-3 rounded-lg bg-secondary/40 space-y-2">
+      <div className="p-3 mx-3 mb-3 rounded-lg surface-item space-y-2">
         {/* Theme toggle */}
-        <button
+        <Button variant="plain" size="plain"
           onClick={toggleTheme}
           className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-md text-[11px] font-medium text-sidebar-foreground/70 hover:text-sidebar-foreground hover:bg-sidebar-accent/60 transition-colors"
         >
           {theme === "dark" ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
           {theme === "dark" ? "Modo Claro" : "Modo Escuro"}
-        </button>
+        </Button>
         {user && (
           <p className="text-[11px] text-muted-foreground text-center truncate px-1">{user.email || "Conta anônima"}</p>
         )}
-        <button
+        <Button variant="plain" size="plain"
           onClick={handleSignOut}
           className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-md text-[11px] font-medium text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
         >
           <LogOut className="w-3.5 h-3.5" />
           Sair
-        </button>
+        </Button>
       </div>
     </aside>
   );

@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { Match, Team } from "@/types/tournament";
 import { Shield, Search, X, UserPlus, UserMinus } from "lucide-react";
@@ -62,22 +63,22 @@ export default function BracketTeamEditor({
   };
 
   return (
-    <div className="fixed inset-0 bg-black/60 z-[60] flex items-center justify-center p-4" onClick={onClose}>
+    <div className="fixed inset-0 bg-overlay/60 z-[60] flex items-center justify-center p-4" onClick={onClose}>
       <div
-        className="w-full max-w-sm rounded-xl bg-card border border-border shadow-2xl overflow-hidden"
+        className="w-full max-w-sm rounded-xl surface-card border border-border  overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-4 py-3 bg-secondary/50 border-b border-border">
+        <div className="flex items-center justify-between px-4 py-3 surface-item border-b border-border">
           <div className="flex items-center gap-2">
             <UserPlus className="w-4 h-4 text-primary" />
             <span className="text-sm font-bold text-foreground">
               {side === "home" ? "Mandante" : "Visitante"}
             </span>
           </div>
-          <button onClick={onClose} className="p-1 rounded hover:bg-secondary transition-colors">
+          <Button variant="plain" size="plain" onClick={onClose} className="p-1 rounded hover:bg-secondary transition-colors">
             <X className="w-4 h-4 text-muted-foreground" />
-          </button>
+          </Button>
         </div>
 
         {/* Current team */}
@@ -93,13 +94,13 @@ export default function BracketTeamEditor({
               </div>
               <span className="text-xs font-medium text-foreground">{currentTeam.name}</span>
             </div>
-            <button
+            <Button variant="plain" size="plain"
               onClick={handleRemove}
               className="flex items-center gap-1 px-2 py-1 rounded text-[10px] text-destructive hover:bg-destructive/10 transition-colors"
             >
               <UserMinus className="w-3 h-3" />
               Remover
-            </button>
+            </Button>
           </div>
         )}
 
@@ -111,7 +112,7 @@ export default function BracketTeamEditor({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Buscar time..."
-              className="pl-8 h-8 text-xs bg-secondary border-border"
+              className="pl-8 h-8 text-xs surface-item border-border"
               autoFocus
             />
           </div>
@@ -125,7 +126,7 @@ export default function BracketTeamEditor({
             </div>
           ) : (
             filtered.map((team) => (
-              <button
+              <Button variant="plain" size="plain"
                 key={team.id}
                 onClick={() => handleSelect(team.id)}
                 className={`w-full flex items-center gap-2.5 px-4 py-2 hover:bg-secondary/60 transition-colors text-left border-b border-border/30 ${
@@ -148,7 +149,7 @@ export default function BracketTeamEditor({
                 {team.id === currentTeamId && (
                   <span className="text-[10px] text-primary font-bold">Atual</span>
                 )}
-              </button>
+              </Button>
             ))
           )}
         </div>

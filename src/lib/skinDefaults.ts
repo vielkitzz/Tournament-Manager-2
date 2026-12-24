@@ -1,7 +1,17 @@
+const SEMANTIC_COLORS = {
+  'rating-excellent': '234 90% 59%', 'rating-great': '187 100% 38%',
+  'rating-good': '131 100% 38%', 'rating-average': '48 100% 43%',
+  'rating-low': '32 89% 48%', 'rating-poor': '3 90% 43%', 'rating-none': '220 9% 67%',
+  'result-win': 'var(--success)', 'result-draw': 'var(--warning)', 'result-loss': 'var(--destructive)',
+  'zone-qualified': 'var(--success)', 'zone-playoff': 'var(--warning)', 'zone-relegated': 'var(--destructive)',
+  'card-yellow': '48 96% 53%', 'card-red': 'var(--destructive)',
+  'status-foreground': '0 0% 100%', 'overlay': '222 47% 4%',
+} as const;
 /** Canonical defaults; skin resolution never reads the active document. */
 export type SkinBase = "light" | "dark";
 export const SKIN_DEFAULTS = {
   "dark": {
+    ...SEMANTIC_COLORS,
     "background": "222 47% 8%",
     "foreground": "0 0% 100%",
     "card": "222 40% 12%",
@@ -42,6 +52,7 @@ export const SKIN_DEFAULTS = {
     "font-heading": "'Space Grotesk', sans-serif"
   },
   "light": {
+    ...SEMANTIC_COLORS,
     "background": "210 20% 96%",
     "foreground": "222 47% 11%",
     "card": "0 0% 100%",

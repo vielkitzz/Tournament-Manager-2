@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useMemo, useRef, useState } from "react";
 import { SeasonRecord, Team } from "@/types/tournament";
 import type { TeamHistory } from "@/lib/teamHistoryUtils";
@@ -260,7 +261,7 @@ export default function GalleryView({
           ) : (
             <div className="space-y-0.5">
               {filteredTeams.map((t) => (
-                <button
+                <Button variant="plain" size="plain"
                   key={t.id}
                   onClick={() => handleSelectTeam(t)}
                   className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-secondary/50 transition-colors text-left"
@@ -276,7 +277,7 @@ export default function GalleryView({
                     <p className="text-xs font-medium text-foreground truncate">{t.name}</p>
                     {t.shortName && <p className="text-[10px] text-muted-foreground truncate">{t.shortName}</p>}
                   </div>
-                </button>
+                </Button>
               ))}
             </div>
           )}
@@ -286,7 +287,7 @@ export default function GalleryView({
   );
 
   const renderForm = (onSubmit: () => void) => (
-    <div className="flex flex-col gap-2 p-3 rounded-xl bg-secondary/30 border border-primary/30">
+    <div className="flex flex-col gap-2 p-3 rounded-xl surface-item border border-primary/30">
       <div className="flex items-center gap-2">
         <Input
           type="number"
@@ -295,7 +296,7 @@ export default function GalleryView({
           onChange={(e) => setFormYear(e.target.value)}
           className="w-20 h-8 text-xs"
         />
-        <button
+        <Button variant="plain" size="plain"
           type="button"
           onClick={() => openPicker("main")}
           className="flex items-center gap-2 flex-1 h-8 px-2.5 rounded-md border border-border bg-background text-xs hover:border-primary/40 transition-colors min-w-0"
@@ -308,13 +309,13 @@ export default function GalleryView({
           <span className={`truncate ${formName ? "text-foreground" : "text-muted-foreground"}`}>
             {formName || "Selecionar time..."}
           </span>
-        </button>
-        <button onClick={onSubmit} className="p-1.5 text-primary hover:text-primary/80">
+        </Button>
+        <Button variant="plain" size="plain" onClick={onSubmit} className="p-1.5 text-primary hover:text-primary/80">
           <Check className="w-4 h-4" />
-        </button>
-        <button onClick={resetForm} className="p-1.5 text-destructive hover:text-destructive/80">
+        </Button>
+        <Button variant="plain" size="plain" onClick={resetForm} className="p-1.5 text-destructive hover:text-destructive/80">
           <X className="w-4 h-4" />
-        </button>
+        </Button>
       </div>
       {formTeamId && (
         <Input
@@ -334,42 +335,42 @@ export default function GalleryView({
           >
             {c.logo ? <img src={c.logo} alt="" className="w-3.5 h-3.5 object-contain" /> : <Shield className="w-3 h-3" />}
             <span className="truncate max-w-[110px]">{c.name}</span>
-            <button
+            <Button variant="plain" size="plain"
               onClick={() => setFormCoChampions((prev) => prev.filter((x) => x.id !== c.id))}
               className="text-muted-foreground hover:text-destructive"
             >
               <X className="w-3 h-3" />
-            </button>
+            </Button>
           </span>
         ))}
-        <button
+        <Button variant="plain" size="plain"
           type="button"
           onClick={() => openPicker("co")}
           className="flex items-center gap-1 px-2 py-1 rounded-md border border-dashed border-border text-[11px] text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors"
         >
           <Plus className="w-3 h-3" />
           Adicionar co-campeão
-        </button>
+        </Button>
       </div>
 
       {/* Runner-up */}
       <div className="flex flex-wrap items-center gap-1.5">
-        <button
+        <Button variant="plain" size="plain"
           type="button"
           onClick={() => openPicker("vice")}
           className="flex items-center gap-1.5 px-2 py-1 rounded-md border border-dashed border-border text-[11px] text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors"
         >
           <Medal className="w-3 h-3" />
           {formRunnerUp ? formRunnerUp.name : "Definir vice-campeão"}
-        </button>
+        </Button>
         {formRunnerUp && (
-          <button
+          <Button variant="plain" size="plain"
             onClick={() => setFormRunnerUp(undefined)}
             className="text-muted-foreground hover:text-destructive"
             type="button"
           >
             <X className="w-3 h-3" />
-          </button>
+          </Button>
         )}
         {formCoRunnerUps.map((c) => (
           <span
@@ -378,23 +379,23 @@ export default function GalleryView({
           >
             {c.logo ? <img src={c.logo} alt="" className="w-3.5 h-3.5 object-contain" /> : <Shield className="w-3 h-3" />}
             <span className="truncate max-w-[110px]">{c.name}</span>
-            <button
+            <Button variant="plain" size="plain"
               onClick={() => setFormCoRunnerUps((prev) => prev.filter((x) => x.id !== c.id))}
               className="text-muted-foreground hover:text-destructive"
             >
               <X className="w-3 h-3" />
-            </button>
+            </Button>
           </span>
         ))}
         {formRunnerUp && (
-          <button
+          <Button variant="plain" size="plain"
             type="button"
             onClick={() => openPicker("covice")}
             className="flex items-center gap-1 px-2 py-1 rounded-md border border-dashed border-border text-[11px] text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors"
           >
             <Plus className="w-3 h-3" />
             Co-vice
-          </button>
+          </Button>
         )}
       </div>
 
@@ -431,7 +432,7 @@ export default function GalleryView({
         key={season.year}
         style={style?.container}
         data-team-tint={style ? "true" : undefined}
-        className="flex flex-wrap items-start gap-x-3 gap-y-2 p-3 rounded-xl bg-secondary/30 border border-border hover:border-primary/30 transition-colors group"
+        className="flex flex-wrap items-start gap-x-3 gap-y-2 p-3 rounded-xl surface-item border border-border hover:border-primary/30 transition-colors group"
       >
         <Trophy className="w-4 h-4 text-primary shrink-0 mt-1" style={style?.text} />
         <span className="text-xs font-bold text-muted-foreground min-w-[40px] mt-1" style={style?.subtleText}>
@@ -498,7 +499,7 @@ export default function GalleryView({
             <div className="flex flex-wrap items-center gap-1.5">
               {finalScore && (
                 <span
-                  className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-secondary/60 text-muted-foreground"
+                  className="text-[10px] font-bold px-1.5 py-0.5 rounded surface-item text-muted-foreground"
                   style={style?.accent}
                 >
                   Final {finalScore}
@@ -506,7 +507,7 @@ export default function GalleryView({
               )}
               {points != null && (
                 <span
-                  className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-secondary/60 text-muted-foreground"
+                  className="text-[10px] font-bold px-1.5 py-0.5 rounded surface-item text-muted-foreground"
                   style={style?.accent}
                 >
                   {points} pts
@@ -520,12 +521,12 @@ export default function GalleryView({
             data-photo-control="true"
             className="flex items-center gap-1 mt-0.5 opacity-0 group-hover:opacity-100 transition-opacity"
           >
-            <button onClick={() => startEdit(season)} className="p-1 text-muted-foreground hover:text-foreground">
+            <Button variant="plain" size="plain" onClick={() => startEdit(season)} className="p-1 text-muted-foreground hover:text-foreground">
               <Pencil className="w-3.5 h-3.5" />
-            </button>
-            <button onClick={() => handleDelete(season.year)} className="p-1 text-muted-foreground hover:text-destructive">
+            </Button>
+            <Button variant="plain" size="plain" onClick={() => handleDelete(season.year)} className="p-1 text-muted-foreground hover:text-destructive">
               <Trash2 className="w-3.5 h-3.5" />
-            </button>
+            </Button>
           </div>
         )}
       </div>
@@ -567,14 +568,14 @@ export default function GalleryView({
           </div>
 
           {editable && !adding && (
-            <button
+            <Button variant="plain" size="plain"
               onClick={startAdd}
               data-photo-control="true"
               className="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl border border-dashed border-border hover:border-primary/30 text-muted-foreground hover:text-primary transition-colors text-xs font-medium"
             >
               <Plus className="w-3.5 h-3.5" />
               Adicionar Campeão
-            </button>
+            </Button>
           )}
 
           {adding && renderForm(handleAdd)}
@@ -622,7 +623,7 @@ export default function GalleryView({
               <div
                 ref={rankingRef}
                 data-photo-layout="gallery"
-                className="p-4 rounded-xl bg-secondary/20 border border-border"
+                className="p-4 rounded-xl surface-card border border-border"
               >
                 <div className="space-y-1.5">
                   {topChampions.map((ch, i) => (

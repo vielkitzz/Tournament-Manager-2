@@ -314,7 +314,7 @@ export default function TeamHistoryEditor({ teamId }: TeamHistoryEditorProps) {
             value={state.startYear}
             onChange={(e) => setState({ startYear: e.target.value })}
             placeholder={state.singleYear ? "1970" : "1968"}
-            className="bg-secondary border-border h-8 text-sm"
+            className="surface-item border-border h-8 text-sm"
             min={1800}
             max={2100}
           />
@@ -327,7 +327,7 @@ export default function TeamHistoryEditor({ teamId }: TeamHistoryEditorProps) {
               value={state.endYear}
               onChange={(e) => setState({ endYear: e.target.value })}
               placeholder="1974"
-              className="bg-secondary border-border h-8 text-sm"
+              className="surface-item border-border h-8 text-sm"
               min={1800}
               max={2100}
             />
@@ -359,7 +359,7 @@ export default function TeamHistoryEditor({ teamId }: TeamHistoryEditorProps) {
               value={state.value}
               onChange={(e) => setState({ value: e.target.value })}
               placeholder="Ex: Futbol Club Barcelona"
-              className="bg-secondary border-border h-8 text-sm"
+              className="surface-item border-border h-8 text-sm"
             />
           </div>
         );
@@ -371,7 +371,7 @@ export default function TeamHistoryEditor({ teamId }: TeamHistoryEditorProps) {
               value={state.value}
               onChange={(e) => setState({ value: e.target.value })}
               placeholder="Ex: Barcelona"
-              className="bg-secondary border-border h-8 text-sm"
+              className="surface-item border-border h-8 text-sm"
             />
           </div>
         );
@@ -384,7 +384,7 @@ export default function TeamHistoryEditor({ teamId }: TeamHistoryEditorProps) {
               onChange={(e) => setState({ value: e.target.value.toUpperCase().slice(0, 4) })}
               placeholder="BAR"
               maxLength={3}
-              className="bg-secondary border-border h-8 text-sm uppercase"
+              className="surface-item border-border h-8 text-sm uppercase"
             />
           </div>
         );
@@ -407,23 +407,23 @@ export default function TeamHistoryEditor({ teamId }: TeamHistoryEditorProps) {
                     }}
                     className="w-8 h-8 rounded cursor-pointer border border-border bg-transparent"
                   />
-                  <button
+                  <Button variant="plain" size="plain"
                     type="button"
                     onClick={() => setState({ colors: state.colors.filter((_, j) => j !== i) })}
                     className="p-0.5 text-muted-foreground hover:text-destructive transition-colors"
                   >
                     <Trash2 className="w-3 h-3" />
-                  </button>
+                  </Button>
                 </div>
               ))}
               {state.colors.length < 5 && (
-                <button
+                <Button variant="plain" size="plain"
                   type="button"
                   onClick={() => setState({ colors: [...state.colors, "#888888"] })}
                   className="w-8 h-8 rounded border-2 border-dashed border-border flex items-center justify-center text-muted-foreground hover:border-primary hover:text-primary transition-colors"
                 >
                   <Plus className="w-3 h-3" />
-                </button>
+                </Button>
               )}
             </div>
           </div>
@@ -440,7 +440,7 @@ export default function TeamHistoryEditor({ teamId }: TeamHistoryEditorProps) {
               min="0.01"
               max="9.99"
               placeholder="Ex: 5.50"
-              className="bg-secondary border-border h-8 text-sm font-mono"
+              className="surface-item border-border h-8 text-sm font-mono"
             />
           </div>
         );
@@ -459,7 +459,7 @@ export default function TeamHistoryEditor({ teamId }: TeamHistoryEditorProps) {
             <span className="text-xs font-bold">{FIELD_TYPE_LABELS[ft]}</span>
           </div>
           {!isAddingThis && editingId === null && (
-            <button
+            <Button variant="plain" size="plain"
               type="button"
               onClick={() => {
                 setAdding(emptyAdding(ft));
@@ -467,7 +467,7 @@ export default function TeamHistoryEditor({ teamId }: TeamHistoryEditorProps) {
               className="flex items-center gap-1 text-[10px] text-primary hover:underline"
             >
               <Plus className="w-3 h-3" /> Adicionar
-            </button>
+            </Button>
           )}
         </div>
 
@@ -475,7 +475,7 @@ export default function TeamHistoryEditor({ teamId }: TeamHistoryEditorProps) {
         {entries.map((h) => {
           const isEditing = editingId === h.id && editState?.fieldType === ft;
           return (
-            <div key={h.id} className="rounded-md bg-secondary/30 border border-border overflow-hidden">
+            <div key={h.id} className="rounded-md surface-item border border-border overflow-hidden">
               {isEditing && editState ? (
                 <div className="p-3 space-y-3">
                   {renderPeriodFields(editState, (patch) => setEditState((p) => (p ? { ...p, ...patch } : p)))}
@@ -486,7 +486,7 @@ export default function TeamHistoryEditor({ teamId }: TeamHistoryEditorProps) {
                       size="sm"
                       onClick={handleSaveEdit}
                       disabled={uploading}
-                      className="gap-1.5 bg-primary text-primary-foreground h-7 text-xs"
+                      className="gap-1.5 skin-action surface-primary text-primary-foreground h-7 text-xs"
                     >
                       {uploading ? <Loader2 className="w-3 h-3 animate-spin" /> : <Check className="w-3 h-3" />} Salvar
                     </Button>
@@ -524,18 +524,18 @@ export default function TeamHistoryEditor({ teamId }: TeamHistoryEditorProps) {
                     </div>
                   </div>
                   <div className="flex items-center gap-2 shrink-0 ml-2">
-                    <button
+                    <Button variant="plain" size="plain"
                       onClick={() => handleStartEdit(h, ft)}
                       className="p-1 text-muted-foreground hover:text-primary transition-colors"
                     >
                       <Pencil className="w-3 h-3" />
-                    </button>
-                    <button
+                    </Button>
+                    <Button variant="plain" size="plain"
                       onClick={() => setDeleteId(h.id)}
                       className="p-1 text-muted-foreground hover:text-destructive transition-colors"
                     >
                       <Trash2 className="w-3 h-3" />
-                    </button>
+                    </Button>
                   </div>
                 </div>
               )}
@@ -554,7 +554,7 @@ export default function TeamHistoryEditor({ teamId }: TeamHistoryEditorProps) {
                 size="sm"
                 onClick={handleAdd}
                 disabled={uploading}
-                className="gap-1.5 bg-primary text-primary-foreground h-7 text-xs"
+                className="gap-1.5 skin-action surface-primary text-primary-foreground h-7 text-xs"
               >
                 {uploading ? <Loader2 className="w-3 h-3 animate-spin" /> : <Plus className="w-3 h-3" />} Salvar
               </Button>

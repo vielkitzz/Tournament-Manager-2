@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useState, useRef } from "react";
 import { Shield, X } from "lucide-react";
 import { StandingRow } from "@/lib/standings";
@@ -151,7 +152,7 @@ export default function StandingsTable({ standings, promotions = [], qualifyUnti
                             <span
                               className={cn(
                                 "text-xs font-bold cursor-help shrink-0",
-                                row.pointAdjustment > 0 ? "text-emerald-400" : "text-destructive"
+                                row.pointAdjustment > 0 ? "text-success" : "text-destructive"
                               )}
                               onClick={(e) => e.stopPropagation()}
                             >
@@ -220,13 +221,13 @@ export default function StandingsTable({ standings, promotions = [], qualifyUnti
                   </td>
                   {onRemoveTeam && (
                     <td className="text-center py-2.5 px-1">
-                      <button
+                      <Button variant="plain" size="plain"
                         onClick={(e) => { e.stopPropagation(); onRemoveTeam(row.teamId); }}
                         className="p-0.5 rounded hover:bg-destructive/10 text-muted-foreground/40 hover:text-destructive transition-colors"
                         title="Remover do grupo"
                       >
                         <X className="w-3 h-3" />
-                      </button>
+                      </Button>
                     </td>
                   )}
                 </tr>

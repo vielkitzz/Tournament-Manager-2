@@ -1,3 +1,5 @@
+import { PageHeader } from "@/components/PageHeader";
+import { PageContainer } from "@/components/PageContainer";
 import React, { useState, useRef, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import {
@@ -108,13 +110,13 @@ export default function TournamentDetailPage() {
 
   if (!tournament) {
     return (
-      <div className="p-6 lg:p-8 text-center py-20">
+      <PageContainer width="larga" className="text-center py-20">
         <Trophy className="w-12 h-12 text-muted-foreground/30 mx-auto mb-3" />
         <p className="text-muted-foreground">Competição não encontrada</p>
-        <button onClick={() => navigate("/")} className="text-primary text-sm mt-3 hover:underline">
+        <Button variant="plain" size="plain" onClick={() => navigate("/")} className="text-primary text-sm mt-3 hover:underline">
           Voltar ao início
-        </button>
-      </div>
+        </Button>
+      </PageContainer>
     );
   }
 
@@ -1148,17 +1150,17 @@ export default function TournamentDetailPage() {
   ];
 
   return (
-    <div className="p-4 lg:p-8">
+    <PageContainer width="larga" className="">
       <input ref={fileInputRef} type="file" accept="image/*" onChange={handleLogoChange} className="hidden" />
 
       <div className="flex items-start justify-between mb-6 gap-2 flex-wrap">
         <div className="flex items-center gap-3">
-          <button
+          <Button variant="plain" size="plain"
             onClick={() => navigate("/")}
             className="text-muted-foreground hover:text-foreground transition-colors shrink-0"
           >
             <ArrowLeft className="w-4 h-4" />
-          </button>
+          </Button>
           <div className="flex items-center gap-2">
             <div
               onClick={() => fileInputRef.current?.click()}
@@ -1172,19 +1174,19 @@ export default function TournamentDetailPage() {
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-1.5 flex-wrap">
-                <h1 className="text-base lg:text-xl font-display font-bold text-foreground truncate max-w-[160px] sm:max-w-none">
+                <PageHeader title={<>
                   {tournament.name}
-                </h1>
+                </>} titleClassName="truncate" />
                 <div className="flex items-center gap-1">
                   {optionIcons.map((item) => (
-                    <button
+                    <Button variant="plain" size="plain"
                       key={item.label}
                       onClick={item.action}
                       title={item.label}
                       className="p-1.5 rounded-md transition-colors text-muted-foreground hover:text-primary hover:bg-primary/10"
                     >
                       <item.icon className="w-4 h-4" />
-                    </button>
+                    </Button>
                   ))}
                 </div>
               </div>
@@ -1197,19 +1199,19 @@ export default function TournamentDetailPage() {
         <div className="flex items-center gap-2 shrink-0">
           <Popover open={showYearPicker} onOpenChange={setShowYearPicker}>
             <PopoverTrigger asChild>
-              <button
-                className="flex items-center gap-1 px-3 py-2 rounded-lg bg-secondary border border-border text-sm font-display font-bold text-foreground hover:border-primary/40 transition-colors"
+              <Button variant="plain" size="plain"
+                className="flex items-center gap-1 px-3 py-2 rounded-lg surface-item border border-border text-sm font-display font-bold text-foreground hover:border-primary/40 transition-colors"
               >
                 <Calendar className="w-3.5 h-3.5 text-primary" />
                 {activeYear}
                 <ChevronDown className="w-3.5 h-3.5 text-muted-foreground" />
-              </button>
+              </Button>
             </PopoverTrigger>
             <PopoverContent
               align="end"
               sideOffset={6}
               collisionPadding={12}
-              className="w-[min(88vw,260px)] max-h-[60vh] overflow-y-auto bg-card border border-border rounded-lg shadow-xl z-50 p-2"
+              className="w-[min(88vw,260px)] max-h-[60vh] overflow-y-auto surface-card border border-border rounded-lg  z-50 p-2"
             >
               <div>
 
@@ -1220,7 +1222,7 @@ export default function TournamentDetailPage() {
                     <>
                       {allYears.map((year) => (
                         <div key={year} className="flex items-center gap-1">
-                          <button
+                          <Button variant="plain" size="plain"
                             onClick={() => {
                               setViewingYear(year === tournament.year ? null : year);
                               setShowYearPicker(false);
@@ -1236,15 +1238,15 @@ export default function TournamentDetailPage() {
                             {seasonYears.includes(year) && year !== tournament.year && (
                               <Check className="w-3 h-3 text-muted-foreground ml-1.5 shrink-0" strokeWidth={3} />
                             )}
-                          </button>
+                          </Button>
                           <AlertDialog>
                             <AlertDialogTrigger asChild>
-                              <button
+                              <Button variant="plain" size="plain"
                                 className="p-1 rounded hover:bg-destructive/20 text-muted-foreground hover:text-destructive transition-colors"
                                 title="Excluir temporada"
                               >
                                 <Trash2 className="w-3 h-3" />
-                              </button>
+                              </Button>
                             </AlertDialogTrigger>
                             <AlertDialogContent>
                               <AlertDialogHeader>
@@ -1275,7 +1277,7 @@ export default function TournamentDetailPage() {
                             placeholder="Novo ano"
                             value={newSeasonYear}
                             onChange={(e) => setNewSeasonYear(e.target.value)}
-                            className="h-8 text-xs bg-secondary border-border"
+                            className="h-8 text-xs surface-item border-border"
                           />
                           <Button onClick={() => handleCreateSeason()} size="sm" className="h-8 px-2">
                             <Plus className="w-3.5 h-3.5" />
@@ -1290,7 +1292,7 @@ export default function TournamentDetailPage() {
           </Popover>
 
           {!isViewingPastSeason && tournament.finalized && (
-            <Button onClick={handleNewSeason} size="sm" className="gap-1.5 bg-primary text-primary-foreground">
+            <Button onClick={handleNewSeason} size="sm" className="gap-1.5 skin-action surface-primary text-primary-foreground">
               <Plus className="w-3.5 h-3.5" />
               Nova Temporada
             </Button>
@@ -1325,7 +1327,7 @@ export default function TournamentDetailPage() {
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
         <div className="flex items-center justify-between gap-4 flex-wrap">
-          <TabsList className="bg-secondary/50 border border-border p-1">
+          <TabsList className="surface-item border border-border p-1">
             {!isMataMata && (
               <TabsTrigger
                 value="standings"
@@ -1363,7 +1365,7 @@ export default function TournamentDetailPage() {
               isLiga &&
               standings.length > 0 &&
               standings.every((s) => s.played > 0) && (
-                <Button onClick={handleFinalizeSeason} size="sm" className="gap-1.5 bg-primary text-primary-foreground">
+                <Button onClick={handleFinalizeSeason} size="sm" className="gap-1.5 skin-action surface-primary text-primary-foreground">
                   <Trophy className="w-4 h-4" />
                   Finalizar Temporada
                 </Button>
@@ -1424,7 +1426,7 @@ export default function TournamentDetailPage() {
 
                   {/* 2. BANNER DE ANDAMENTO */}
                   {!tournament.groupsFinalized && groupMatches.length > 0 && (
-                    <div className="p-4 rounded-xl bg-card/90 backdrop-blur-md border border-primary/40 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
+                    <div className="p-4 rounded-xl surface-card backdrop-blur-md border border-primary/40 flex flex-col sm:flex-row items-center justify-between gap-4 ">
                       <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
                           <Play className="w-5 h-5 text-primary" />
@@ -1442,7 +1444,7 @@ export default function TournamentDetailPage() {
                         <Button
                           onClick={() => setActiveTab("bracket")}
                           size="sm"
-                          className="gap-1.5 bg-primary text-primary-foreground w-full sm:w-auto"
+                          className="gap-1.5 skin-action surface-primary text-primary-foreground w-full sm:w-auto"
                         >
                           Confirmar Classificados
                         </Button>
@@ -1486,7 +1488,7 @@ export default function TournamentDetailPage() {
                                             t.abbreviation?.toLowerCase().includes(groupTeamSearch.toLowerCase()),
                                         )
                                         .map((team) => (
-                                          <button
+                                          <Button variant="plain" size="plain"
                                             key={team.id}
                                             onClick={() => {
                                               addTeamToGroup(team.id, groupNum);
@@ -1502,7 +1504,7 @@ export default function TournamentDetailPage() {
                                               )}
                                             </div>
                                             <span className="text-xs text-foreground truncate">{team.name}</span>
-                                          </button>
+                                          </Button>
                                         ))}
                                       {unassignedTeamIds.length === 0 && (
                                         <p className="text-xs text-muted-foreground text-center py-2">
@@ -1515,7 +1517,7 @@ export default function TournamentDetailPage() {
                               </Popover>
                             )}
                           </div>
-                          <div className="rounded-xl border border-border bg-card shadow-sm overflow-hidden">
+                          <div className="rounded-xl border border-border surface-card  overflow-hidden">
                             <StandingsTable
                               standings={
                                 isViewingPastSeason
@@ -1547,7 +1549,7 @@ export default function TournamentDetailPage() {
           ) : (
             <div className="space-y-4">
               {isSuico && !tournament.groupsFinalized && suicoLeagueMatches.length > 0 && (
-                <div className="p-4 rounded-xl bg-card border border-primary/40 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
+                <div className="p-4 rounded-xl surface-card border border-primary/40 flex flex-col sm:flex-row items-center justify-between gap-4 ">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
                       <Play className="w-5 h-5 text-primary" />
@@ -1565,14 +1567,14 @@ export default function TournamentDetailPage() {
                     <Button
                       onClick={() => setActiveTab("bracket")}
                       size="sm"
-                      className="gap-1.5 bg-primary text-primary-foreground w-full sm:w-auto"
+                      className="gap-1.5 skin-action surface-primary text-primary-foreground w-full sm:w-auto"
                     >
                       Confirmar Classificados
                     </Button>
                   )}
                 </div>
               )}
-              <div className="rounded-xl border border-border bg-card shadow-sm overflow-hidden">
+              <div className="rounded-xl border border-border surface-card  overflow-hidden">
                 <StandingsTable
                   standings={isViewingPastSeason ? seasonStandings : standings}
                   promotions={settings.promotions}
@@ -1624,7 +1626,7 @@ export default function TournamentDetailPage() {
               {hasKnockout && (
                 <div className="space-y-4">
                   {isGrupos && !tournament.groupsFinalized && allGroupMatchesPlayed && (
-                    <div className="flex items-center justify-between p-3 rounded-lg border border-border bg-card">
+                    <div className="flex items-center justify-between p-3 rounded-lg border border-border surface-card">
                       <span className="text-sm text-muted-foreground">
                         Fase de grupos concluída. Confirme os classificados para gerar o chaveamento.
                       </span>
@@ -1635,7 +1637,7 @@ export default function TournamentDetailPage() {
                     </div>
                   )}
                   {isSuico && !tournament.groupsFinalized && allSuicoLeagueMatchesPlayed && (
-                    <div className="flex items-center justify-between p-3 rounded-lg border border-border bg-card">
+                    <div className="flex items-center justify-between p-3 rounded-lg border border-border surface-card">
                       <span className="text-sm text-muted-foreground">
                         Fase de liga concluída. Confirme os classificados para os play-offs.
                       </span>
@@ -1646,7 +1648,7 @@ export default function TournamentDetailPage() {
                     </div>
                   )}
                   {(isGrupos || isSuico) && tournament.groupsFinalized && (
-                    <div className="flex items-center justify-between p-3 rounded-lg border border-border bg-card">
+                    <div className="flex items-center justify-between p-3 rounded-lg border border-border surface-card">
                       <span className="text-sm text-muted-foreground">Classificados confirmados</span>
                       <Button onClick={handleResetQualification} size="sm" variant="outline">
                         Resetar
@@ -1732,6 +1734,6 @@ export default function TournamentDetailPage() {
           onConfirm={handleDrawConfirm}
         />
       )}
-    </div>
+    </PageContainer>
   );
 }

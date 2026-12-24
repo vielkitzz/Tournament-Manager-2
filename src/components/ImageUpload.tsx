@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useRef, useState, useCallback, type DragEvent, type ClipboardEvent } from "react";
 import { Upload, X } from "lucide-react";
 import { processImage, revokeImagePreview } from "@/lib/imageUtils";
@@ -131,7 +132,7 @@ export default function ImageUpload({
       />
       <div className="flex flex-col gap-1">
         {previewUrl && (
-          <button
+          <Button variant="plain" size="plain"
             type="button"
             onClick={(e) => {
               e.stopPropagation();
@@ -140,7 +141,7 @@ export default function ImageUpload({
             className="text-[10px] text-destructive hover:underline flex items-center gap-0.5"
           >
             <X className="w-3 h-3" /> Remover
-          </button>
+          </Button>
         )}
         <p className="text-[10px] text-muted-foreground">
           Clique, arraste ou cole (Ctrl+V)

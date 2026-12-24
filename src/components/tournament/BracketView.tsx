@@ -131,7 +131,7 @@ export default function BracketView({
             : `Adicione pelo menos 2 times (${tournament.teamIds.length} adicionados)`}
         </p>
         {hasEnoughTeams && (
-          <Button onClick={onGenerateBracket} className="gap-2 bg-primary text-primary-foreground">
+          <Button onClick={onGenerateBracket} className="gap-2 skin-action surface-primary text-primary-foreground">
             <Shuffle className="w-4 h-4" />
             Sortear Times
           </Button>
@@ -754,7 +754,7 @@ function getPairs(stageMatches: Match[]): TiePair[] {
       (m.homePenalties !== undefined ? ` (${m.homePenalties}-${m.awayPenalties} pên.)` : "");
 
     return (
-      <div className="border-t border-border/30 bg-secondary/30">
+      <div className="border-t border-border/30 surface-item">
         {hasAggregate && (
           <div className="px-2 py-1 flex items-center justify-between gap-1">
             <span className="text-[9px] font-bold text-foreground">
@@ -770,7 +770,7 @@ function getPairs(stageMatches: Match[]): TiePair[] {
 
         {(replays.length > 0 || res.reason === "coin-toss") && (
           <>
-            <button
+            <Button variant="plain" size="plain"
               onClick={() => setOpenReplays((p) => ({ ...p, [pair.leg1.id]: !open }))}
               className="w-full px-2 py-1 flex items-center justify-between gap-1 hover:bg-secondary/60 transition-colors"
             >
@@ -785,22 +785,22 @@ function getPairs(stageMatches: Match[]): TiePair[] {
                 data-photo-control="true"
                 className={cn("w-3 h-3 text-muted-foreground transition-transform", open && "rotate-180")}
               />
-            </button>
+            </Button>
             <div
               data-photo-expand="true"
               className={cn("px-2 pb-1 space-y-1", !open && "hidden")}
             >
               {replays.map((r) => (
-                <button
+                <Button variant="plain" size="plain"
                   key={r.id}
                   onClick={() => setSelectedMatch(r)}
-                  className="w-full flex items-center justify-between gap-2 rounded bg-card px-1.5 py-1 text-left hover:bg-secondary/50"
+                  className="w-full flex items-center justify-between gap-2 rounded surface-card px-1.5 py-1 text-left hover:bg-secondary/50"
                 >
                   <span className="text-[8px] text-muted-foreground">Jogo extra {r.replayIndex}</span>
                   <span className="text-[9px] font-bold text-foreground">
                     {r.played ? scoreOf(r) : "—"}
                   </span>
-                </button>
+                </Button>
               ))}
               {res.reason === "coin-toss" && (
                 <div className="text-[8px] text-muted-foreground px-1">
@@ -814,28 +814,28 @@ function getPairs(stageMatches: Match[]): TiePair[] {
         {res.needsTiebreak && (
           <div data-photo-control="true" className="px-2 py-1 flex flex-wrap items-center gap-1">
             {canReplay && (
-              <button
+              <Button variant="plain" size="plain"
                 onClick={() => handleAddReplay(pair)}
                 className="px-1.5 py-0.5 rounded bg-primary/10 text-primary text-[9px] font-bold hover:bg-primary/20"
               >
                 + Jogo extra
-              </button>
+              </Button>
             )}
             {replays.some((r) => !r.played) && (
-              <button
+              <Button variant="plain" size="plain"
                 onClick={() => handleSimulateReplay(pair, replays.find((r) => !r.played)!)}
-                className="px-1.5 py-0.5 rounded bg-secondary text-foreground text-[9px] hover:bg-secondary/70 border border-border"
+                className="px-1.5 py-0.5 rounded surface-item text-foreground text-[9px] hover:bg-secondary/70 border border-border"
               >
                 Simular extra
-              </button>
+              </Button>
             )}
             {canCoinToss && (
-              <button
+              <Button variant="plain" size="plain"
                 onClick={() => handleCoinToss(pair)}
                 className="px-1.5 py-0.5 rounded bg-warning/15 text-warning text-[9px] font-bold hover:bg-warning/25"
               >
                 Sorteio
-              </button>
+              </Button>
             )}
             {!canReplay && (
               <span className="text-[8px] text-muted-foreground">Limite de jogos extras atingido</span>
@@ -868,7 +868,7 @@ function getPairs(stageMatches: Match[]): TiePair[] {
       if (hasPenalties(match)) parts.push(`Pên: ${match.homePenalties}×${match.awayPenalties}`);
       if (parts.length === 0) return null;
       return (
-        <div className="text-center py-0.5 bg-secondary/50 border-t border-border/10">
+        <div className="text-center py-0.5 surface-item border-t border-border/10">
           <span className="text-[9px] text-muted-foreground">{parts.join(" • ")}</span>
         </div>
       );
@@ -879,11 +879,11 @@ function getPairs(stageMatches: Match[]): TiePair[] {
         key={pair.leg1.id}
         data-photo-match="true"
         data-photo-rivalry={rivalryLevel || undefined}
-        className="relative group/pair w-[220px] rounded-lg bg-card shadow-sm border border-border overflow-visible"
+        className="relative group/pair w-[220px] rounded-lg surface-card  border border-border overflow-visible"
       >
         {rivalryLevel > 0 && <span className="absolute right-1 top-1 z-10 text-xs" title={`Clássico nível ${rivalryLevel}/5`}>🔥</span>}
         {onRemoveMatch && !tournament.finalized && (
-          <button
+          <Button variant="plain" size="plain"
             data-photo-control="true"
             onClick={(e) => {
               e.stopPropagation();
@@ -893,11 +893,11 @@ function getPairs(stageMatches: Match[]): TiePair[] {
             title="Remover confronto"
           >
             <Trash2 className="w-3 h-3" />
-          </button>
+          </Button>
         )}
         <ContextMenu>
           <ContextMenuTrigger>
-            <button
+            <Button variant="plain" size="plain"
               className="w-full text-left hover:bg-secondary/30 transition-all duration-150"
               onClick={() => setSelectedMatch(pair.leg1)}
             >
@@ -922,7 +922,7 @@ function getPairs(stageMatches: Match[]): TiePair[] {
                 onEditTeam={() => setEditingTeam({ match: pair.leg1, side: "away" })}
               />
               {!pair.leg2 && renderMatchFooter(pair.leg1)}
-            </button>
+            </Button>
           </ContextMenuTrigger>
           <ContextMenuContent className="w-48">
             <ContextMenuItem onClick={() => setSelectedMatch(pair.leg1)} className="gap-2">
@@ -950,7 +950,7 @@ function getPairs(stageMatches: Match[]): TiePair[] {
         {pair.leg2 && (
           <ContextMenu>
             <ContextMenuTrigger>
-              <button
+              <Button variant="plain" size="plain"
                 className="w-full text-left hover:bg-secondary/30 transition-all duration-150 border-t border-border/20"
                 onClick={() => setSelectedMatch(pair.leg2!)}
               >
@@ -973,7 +973,7 @@ function getPairs(stageMatches: Match[]): TiePair[] {
                   onEditTeam={() => setEditingTeam({ match: pair.leg2!, side: "away" })}
                 />
                 {renderMatchFooter(pair.leg2!)}
-              </button>
+              </Button>
             </ContextMenuTrigger>
             <ContextMenuContent className="w-48">
               <ContextMenuItem onClick={() => setSelectedMatch(pair.leg2!)} className="gap-2">
@@ -1022,9 +1022,9 @@ function getPairs(stageMatches: Match[]): TiePair[] {
       {rivalryLevel > 0 && <span className="absolute right-1 top-1 z-10 text-xs" title={`Clássico nível ${rivalryLevel}/5`}>🔥</span>}
       <ContextMenu>
         <ContextMenuTrigger>
-          <button
+          <Button variant="plain" size="plain"
             onClick={() => setSelectedMatch(match)}
-            className="w-[220px] rounded-lg bg-card shadow-sm border border-warning/30 hover:border-warning/60 transition-all text-left overflow-hidden block"
+            className="w-[220px] rounded-lg surface-card  border border-warning/30 hover:border-warning/60 transition-all text-left overflow-hidden block"
           >
             <TeamRow
               team={home}
@@ -1042,7 +1042,7 @@ function getPairs(stageMatches: Match[]): TiePair[] {
               onEditTeam={() => setEditingTeam({ match, side: "away" })}
             />
             {(hasET || hasPens) && (
-              <div className="text-center py-0.5 bg-secondary/50 border-t border-border/10">
+              <div className="text-center py-0.5 surface-item border-t border-border/10">
                 <span className="text-[9px] text-muted-foreground">
                   {[hasET && "AET", hasPens && `Pên: ${match.homePenalties}×${match.awayPenalties}`]
                     .filter(Boolean)
@@ -1050,7 +1050,7 @@ function getPairs(stageMatches: Match[]): TiePair[] {
                 </span>
               </div>
             )}
-          </button>
+          </Button>
         </ContextMenuTrigger>
         <ContextMenuContent className="w-48">
           <ContextMenuItem onClick={() => setSelectedMatch(match)} className="gap-2">
@@ -1092,30 +1092,30 @@ function getPairs(stageMatches: Match[]): TiePair[] {
     return (
       <div data-photo-control="true" className="mb-2 flex flex-wrap items-center justify-center gap-2">
         {unplayed.length > 0 && (
-          <button
+          <Button variant="plain" size="plain"
             onClick={() => handleSimulateStage(stage)}
             className="flex items-center gap-1 px-2 py-1 rounded-md bg-primary/10 text-primary hover:bg-primary/20 text-[10px] font-bold transition-colors"
           >
             <Play className="w-3 h-3" />
             Simular ({unplayed.length})
-          </button>
+          </Button>
         )}
         {allResolved && nextStage && !nextHasMatches && (
-          <button
+          <Button variant="plain" size="plain"
             onClick={() => handleAdvanceStage(stageIdx)}
-            className="flex items-center gap-1 px-2 py-1 rounded-md bg-secondary text-foreground hover:bg-secondary/80 text-[10px] transition-colors border border-border"
+            className="flex items-center gap-1 px-2 py-1 rounded-md surface-item text-foreground hover:bg-secondary/80 text-[10px] transition-colors border border-border"
           >
             Avançar →
-          </button>
+          </Button>
         )}
         {onAddMatch && !tournament.finalized && (
-          <button
+          <Button variant="plain" size="plain"
             onClick={() => handleAddMatch(stageIdx)}
-            className="flex items-center gap-1 px-2 py-1 rounded-md border border-dashed border-border/60 hover:border-primary/40 bg-secondary/10 hover:bg-secondary/30 transition-colors text-[10px] text-muted-foreground"
+            className="flex items-center gap-1 px-2 py-1 rounded-md border border-dashed border-border/60 hover:border-primary/40 surface-item hover:bg-secondary/30 transition-colors text-[10px] text-muted-foreground"
           >
             <Plus className="w-3 h-3" />
             Adicionar
-          </button>
+          </Button>
         )}
       </div>
     );
@@ -1267,9 +1267,9 @@ function getPairs(stageMatches: Match[]): TiePair[] {
           style={champStyle?.container}
           data-team-tint={champStyle ? "true" : undefined}
           className={cn(
-            "rounded-xl border-2 overflow-hidden shadow-xl",
+            "rounded-xl border-2 overflow-hidden ",
             champStyle
-              ? "bg-card shadow-black/25"
+              ? "surface-card shadow-black/25"
               : "border-primary/50 bg-gradient-to-b from-primary/15 via-primary/5 to-secondary/40 shadow-primary/20"
           )}
         >
@@ -1307,7 +1307,7 @@ function getPairs(stageMatches: Match[]): TiePair[] {
               style={champStyle?.divider}
               className={cn(
                 "flex items-center justify-center gap-1.5 px-3 py-1.5 border-t",
-                !champStyle && "border-border/30 bg-secondary/20"
+                !champStyle && "border-border/30 surface-item"
               )}
             >
               <span
@@ -1327,7 +1327,7 @@ function getPairs(stageMatches: Match[]): TiePair[] {
           {runnerUpTeam && (
             <div
               style={champStyle?.divider}
-              className={cn("flex items-center gap-2.5 px-4 py-2.5 border-t", !champStyle && "border-border/30 bg-secondary/20")}
+              className={cn("flex items-center gap-2.5 px-4 py-2.5 border-t", !champStyle && "border-border/30 surface-item")}
             >
               <span style={champStyle?.subtleText} className={cn("text-[10px] font-bold w-5 text-center", !champStyle && "text-muted-foreground")}>2º</span>
               <div className="w-5 h-5 flex items-center justify-center shrink-0">
@@ -1345,7 +1345,7 @@ function getPairs(stageMatches: Match[]): TiePair[] {
           {thirdTeam && (
             <div
               style={champStyle?.divider}
-              className={cn("flex items-center gap-2.5 px-4 py-2.5 border-t", !champStyle && "border-border/30 bg-secondary/20")}
+              className={cn("flex items-center gap-2.5 px-4 py-2.5 border-t", !champStyle && "border-border/30 surface-item")}
             >
               <span style={champStyle?.subtleText} className={cn("text-[10px] font-bold w-5 text-center", !champStyle && "text-highlight")}>3º</span>
               <div className="w-5 h-5 flex items-center justify-center shrink-0">
@@ -1377,7 +1377,7 @@ function getPairs(stageMatches: Match[]): TiePair[] {
           <div className="flex items-center justify-start gap-3 p-3 rounded-xl bg-primary/70 border border-primary/20">
             <Trophy className="w-4 h-4 text-primary" />
             <span className="text-sm font-medium text-foreground">Chaveamento concluído!</span>
-            <Button onClick={onFinalize} size="sm" className="gap-1.5 bg-primary text-primary-foreground">
+            <Button onClick={onFinalize} size="sm" className="gap-1.5 skin-action surface-primary text-primary-foreground">
               <Trophy className="w-3.5 h-3.5" />
               Finalizar
             </Button>
@@ -1387,7 +1387,7 @@ function getPairs(stageMatches: Match[]): TiePair[] {
 
       <div className="flex justify-end mb-1">
         {onResetDraw && !tournament.finalized && matches.every((m) => !m.played) && (
-          <button
+          <Button variant="plain" size="plain"
             onClick={() => {
               if (confirm("Refazer o sorteio? O chaveamento atual será substituído.")) onResetDraw();
             }}
@@ -1395,7 +1395,7 @@ function getPairs(stageMatches: Match[]): TiePair[] {
             className="p-1 mr-1 text-muted-foreground/40 hover:text-muted-foreground hover:bg-secondary/50 rounded-lg transition-colors"
           >
             <Shuffle className="w-3.5 h-3.5" />
-          </button>
+          </Button>
         )}
         <ScreenshotButton targetRef={bracketRef as any} filename="chaveamento.png" mode="bracket" discrete skinImage={skinImage} />
       </div>
@@ -1527,13 +1527,13 @@ function getPairs(stageMatches: Match[]): TiePair[] {
                       <Medal className="w-3.5 h-3.5 text-highlight" />
                       <span className="text-[10px] font-bold text-primary">3º Lugar</span>
                       {thirdPlaceMainMatches.some((m) => !m.played) && (
-                        <button
+                        <Button variant="plain" size="plain"
                           data-photo-control="true"
                           onClick={handleSimulateThirdPlace}
                           className="flex items-center gap-1 px-1.5 py-0.5 rounded bg-primary/10 text-primary hover:bg-primary/20 text-[9px] font-bold transition-colors"
                         >
                           <Play className="w-2 h-2" /> Simular
-                        </button>
+                        </Button>
                       )}
                     </div>
                     <div className="flex flex-col gap-2">{thirdPlaceMainMatches.map(renderThirdPlaceMatch)}</div>
@@ -1568,13 +1568,13 @@ function getPairs(stageMatches: Match[]): TiePair[] {
                         <Medal className="w-3.5 h-3.5 text-highlight" />
                         <span className="text-[10px] font-bold text-primary">3º Lugar</span>
                         {thirdPlaceMainMatches.some((m) => !m.played) && (
-                          <button
+                          <Button variant="plain" size="plain"
                           data-photo-control="true"
                             onClick={handleSimulateThirdPlace}
                             className="flex items-center gap-1 px-1.5 py-0.5 rounded bg-primary/10 text-primary hover:bg-primary/20 text-[9px] font-bold transition-colors"
                           >
                             <Play className="w-2 h-2" /> Simular
-                          </button>
+                          </Button>
                         )}
                       </div>
                       <div className="flex flex-col gap-2">{thirdPlaceMainMatches.map(renderThirdPlaceMatch)}</div>
@@ -1706,7 +1706,7 @@ function TeamRow({
           {score !== undefined ? score : "—"}
         </span>
         {!hideEdit && (
-          <button
+          <Button variant="plain" size="plain"
             data-photo-control="true"
             onClick={(e) => {
               e.stopPropagation();
@@ -1715,7 +1715,7 @@ function TeamRow({
             className="p-1 rounded hover:bg-secondary text-muted-foreground/30 hover:text-primary transition-colors"
           >
             <UserPlus className="w-2.5 h-2.5" />
-          </button>
+          </Button>
         )}
       </div>
     </div>

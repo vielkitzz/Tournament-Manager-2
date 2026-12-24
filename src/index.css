@@ -26,7 +26,8 @@
   }
 
   .card-gradient {
-    background: var(--gradient-card);
+    background-color: var(--surface-card-bg, hsl(var(--card)));
+    background-image: var(--surface-card-image, none);
   }
 
   .shadow-glow {
@@ -67,4 +68,67 @@
 * {
   scrollbar-width: thin;
   scrollbar-color: hsl(var(--border)) hsl(var(--muted));
+}
+
+@layer base {
+  :root {
+    --rating-excellent: 234 90% 59%;
+    --rating-great: 187 100% 38%;
+    --rating-good: 131 100% 38%;
+    --rating-average: 48 100% 43%;
+    --rating-low: 32 89% 48%;
+    --rating-poor: 3 90% 43%;
+    --rating-none: 220 9% 67%;
+    --result-win: var(--success);
+    --result-draw: var(--warning);
+    --result-loss: var(--destructive);
+    --zone-qualified: var(--success);
+    --zone-playoff: var(--warning);
+    --zone-relegated: var(--destructive);
+    --card-yellow: 48 96% 53%;
+    --card-red: var(--destructive);
+    --status-foreground: 0 0% 100%;
+    --overlay: 222 47% 4%;
+  }
+}
+
+@layer components {
+  .surface-page { color: hsl(var(--foreground)); }
+  .page-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+  .surface-card, .card-gradient {
+    background-color: var(--surface-card-bg, hsl(var(--card)));
+    background-image: var(--surface-card-image, none);
+    color: hsl(var(--card-foreground));
+    border-width: var(--surface-border-width, 1px);
+    backdrop-filter: var(--surface-blur, none);
+    box-shadow: var(--surface-shadow, var(--shadow-card));
+  }
+  .surface-item {
+    background-color: var(--surface-item-bg, hsl(var(--secondary)));
+    color: hsl(var(--secondary-foreground));
+  }
+  .surface-popover {
+    background-color: var(--surface-popover-bg, hsl(var(--popover)));
+    color: hsl(var(--popover-foreground));
+    border-width: var(--surface-border-width, 1px);
+    backdrop-filter: var(--surface-blur, none);
+    box-shadow: var(--surface-shadow, var(--shadow-card));
+  }
+  [data-sidebar="sidebar"] {
+    background-color: var(--surface-sidebar-bg, hsl(var(--sidebar-background)));
+    background-image: var(--surface-sidebar-image, none);
+    backdrop-filter: var(--surface-blur, none);
+    border-width: var(--surface-border-width, 1px);
+    box-shadow: var(--surface-shadow, none);
+  }
+  .surface-primary { background-color: hsl(var(--primary)); background-image: var(--surface-primary-image, none); }
+  .surface-accent { background-color: hsl(var(--accent)); background-image: var(--surface-accent-image, none); }
+  .skin-action {
+    background-image: var(--surface-button-image, none);
+    box-shadow: var(--surface-shadow, none);
+    border-width: var(--surface-border-width, 1px);
+    border-color: hsl(var(--primary) / 0.3);
+    backdrop-filter: var(--surface-blur, none);
+  }
+  .skin-input { background-color: hsl(var(--background) / 0.8); }
 }

@@ -143,7 +143,7 @@ export default function GroupQualificationView({
               "gap-2 shrink-0",
               isReadonly
                 ? "bg-primary/20 text-primary cursor-default"
-                : "bg-primary text-primary-foreground"
+                : "skin-action surface-primary text-primary-foreground"
             )}
           >
             <Trophy className="w-4 h-4" />
@@ -160,10 +160,10 @@ export default function GroupQualificationView({
           return (
             <div
               key={groupNum}
-              className="rounded-xl border border-border bg-card shadow-sm overflow-hidden"
+              className="rounded-xl border border-border surface-card  overflow-hidden"
             >
               {/* Card header */}
-              <div className="px-3 py-2 border-b border-border bg-secondary/40">
+              <div className="px-3 py-2 border-b border-border surface-item">
                 <h3 className="font-display font-bold text-sm text-foreground">
                   Grupo {String.fromCharCode(64 + groupNum)}
                 </h3>
@@ -172,7 +172,7 @@ export default function GroupQualificationView({
               {/* Compact table */}
               <table className="w-full text-xs">
                 <thead>
-                  <tr className="border-b border-border/40 bg-secondary/20 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+                  <tr className="border-b border-border/40 surface-item text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
                     <th className="text-left py-1.5 pl-3 pr-1 w-5">#</th>
                     <th className="text-left py-1.5 px-1">Time</th>
                     <th className="text-center py-1.5 px-0.5 w-7">P</th>

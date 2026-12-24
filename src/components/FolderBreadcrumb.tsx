@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { ChevronRight, Home } from "lucide-react";
 
 interface BreadcrumbFolder {
@@ -28,17 +29,17 @@ export default function FolderBreadcrumb({ currentFolderId, folders, rootLabel, 
 
   return (
     <nav className="flex items-center gap-1 text-sm mb-4 flex-wrap">
-      <button
+      <Button variant="plain" size="plain"
         onClick={() => onNavigate(null)}
         className="flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors px-1.5 py-0.5 rounded hover:bg-secondary/60"
       >
         <Home className="w-3.5 h-3.5" />
         <span className="text-xs font-medium">{rootLabel}</span>
-      </button>
+      </Button>
       {path.map((folder) => (
         <span key={folder.id} className="flex items-center gap-1">
           <ChevronRight className="w-3 h-3 text-muted-foreground/50" />
-          <button
+          <Button variant="plain" size="plain"
             onClick={() => onNavigate(folder.id)}
             className={`text-xs font-medium px-1.5 py-0.5 rounded transition-colors ${
               folder.id === currentFolderId
@@ -47,7 +48,7 @@ export default function FolderBreadcrumb({ currentFolderId, folders, rootLabel, 
             }`}
           >
             {folder.name}
-          </button>
+          </Button>
         </span>
       ))}
     </nav>

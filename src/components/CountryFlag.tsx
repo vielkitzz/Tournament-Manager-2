@@ -15,7 +15,7 @@ export default function CountryFlag({ country, size = 28, className = "" }: Coun
       alt={country}
       width={size}
       height={Math.round(size * 0.75)}
-      className={`inline-block object-cover rounded-[2px] ${className}`}
+      className={`inline-block object-cover rounded-lg ${className}`}
       loading="lazy"
       onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
     />

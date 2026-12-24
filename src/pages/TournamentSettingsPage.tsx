@@ -1,3 +1,5 @@
+import { PageHeader } from "@/components/PageHeader";
+import { PageContainer } from "@/components/PageContainer";
 import { useParams, useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
@@ -36,7 +38,7 @@ function SectionCard({
   className?: string;
 }) {
   return (
-    <div className={`rounded-xl border border-border bg-card p-5 space-y-4 ${className}`}>
+    <div className={`rounded-xl border border-border surface-card p-5 space-y-4 ${className}`}>
       <div className="flex items-center gap-2.5">
         <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
           <Icon className="w-4 h-4 text-primary" />
@@ -60,7 +62,7 @@ function SettingToggle({
   onChange: (v: boolean) => void;
 }) {
   return (
-    <div className="flex items-center justify-between p-3 rounded-lg bg-secondary/40 hover:bg-secondary/60 transition-colors">
+    <div className="flex items-center justify-between p-3 rounded-lg surface-item hover:bg-secondary/60 transition-colors">
       <div className="space-y-0.5">
         <Label className="text-sm text-foreground cursor-pointer">{label}</Label>
         {description && <p className="text-[11px] text-muted-foreground">{description}</p>}
@@ -78,13 +80,13 @@ export default function TournamentSettingsPage() {
 
   if (!tournament) {
     return (
-      <div className="p-6 lg:p-8 text-center py-20">
+      <PageContainer width="padrao" className="text-center py-20">
         <Trophy className="w-12 h-12 text-muted-foreground/30 mx-auto mb-3" />
         <p className="text-muted-foreground">Competição não encontrada</p>
-        <button onClick={() => navigate("/")} className="text-primary text-sm mt-3 hover:underline">
+        <Button variant="plain" size="plain" onClick={() => navigate("/")} className="text-primary text-sm mt-3 hover:underline">
           Voltar ao início
-        </button>
-      </div>
+        </Button>
+      </PageContainer>
     );
   }
 
@@ -168,17 +170,17 @@ export default function TournamentSettingsPage() {
     updateTournament(tournament.id, { settings: { ...settings, ...partial } });
 
   return (
-    <div className="p-6 lg:p-10 max-w-7xl mx-auto">
+    <PageContainer width="padrao" className="">
       {/* Header */}
       <div className="flex items-center gap-4 mb-8">
-        <button
+        <Button variant="plain" size="plain"
           onClick={() => navigate(`/tournament/${id}`)}
           className="text-muted-foreground hover:text-foreground transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
-        </button>
+        </Button>
         <div className="flex-1 min-w-0">
-          <h1 className="text-xl font-display font-bold text-foreground truncate">Editar Sistemas</h1>
+          <PageHeader title={<>Editar Sistemas</>} titleClassName="truncate" />
           <div className="flex items-center gap-2 mt-1">
             <span className="text-xs text-muted-foreground">{tournament.name}</span>
             <span className="text-xs px-1.5 py-0.5 rounded bg-primary/10 text-primary font-medium">{formatLabel}</span>
@@ -210,7 +212,7 @@ export default function TournamentSettingsPage() {
                     type="number"
                     value={settings[key]}
                     onChange={(e) => update({ [key]: parseInt(e.target.value) || 0 })}
-                    className="bg-secondary border-border"
+                    className="surface-item border-border"
                   />
                 </div>
               ))}
@@ -225,12 +227,12 @@ export default function TournamentSettingsPage() {
               {safeTiebreakers.map((tb, i) => (
                 <div
                   key={i}
-                  className="flex items-center gap-2 p-2.5 rounded-lg bg-secondary/40 text-sm text-foreground group"
+                  className="flex items-center gap-2 p-2.5 rounded-lg surface-item text-sm text-foreground group"
                 >
                   <span className="text-[11px] text-muted-foreground w-5 font-mono">{i + 1}.</span>
                   <span className="flex-1">{tb}</span>
                   <div className="flex gap-0.5 opacity-50 group-hover:opacity-100 transition-opacity">
-                    <button
+                    <Button variant="plain" size="plain"
                       onClick={() => {
                         if (i === 0) return;
                         const arr = [...safeTiebreakers];
@@ -240,8 +242,8 @@ export default function TournamentSettingsPage() {
                       className="text-xs text-muted-foreground hover:text-foreground px-1"
                     >
                       ▲
-                    </button>
-                    <button
+                    </Button>
+                    <Button variant="plain" size="plain"
                       onClick={() => {
                         if (i === safeTiebreakers.length - 1) return;
                         const arr = [...safeTiebreakers];
@@ -251,7 +253,7 @@ export default function TournamentSettingsPage() {
                       className="text-xs text-muted-foreground hover:text-foreground px-1"
                     >
                       ▼
-                    </button>
+                    </Button>
                   </div>
                 </div>
               ))}
@@ -334,7 +336,7 @@ export default function TournamentSettingsPage() {
                   { value: "replay", label: "Jogos extras (replay)" },
                   { value: "golden-goal", label: "Gol de ouro" },
                 ] as const).map((opt) => (
-                  <button
+                  <Button variant="plain" size="plain"
                     key={opt.value}
                     onClick={() =>
                       update({
@@ -347,11 +349,11 @@ export default function TournamentSettingsPage() {
                       "rounded-lg border px-3 py-2 text-xs text-left transition-colors " +
                       ((settings.knockoutTiebreakMode || "penalties") === opt.value
                         ? "border-primary bg-primary/10 text-foreground"
-                        : "border-border bg-secondary/40 text-muted-foreground hover:bg-secondary/60")
+                        : "border-border surface-item text-muted-foreground hover:bg-secondary/60")
                     }
                   >
                     {opt.label}
-                  </button>
+                  </Button>
                 ))}
               </div>
             </div>
@@ -367,7 +369,7 @@ export default function TournamentSettingsPage() {
                     max={10}
                     value={settings.maxReplays ?? 2}
                     onChange={(e) => update({ maxReplays: Math.max(0, parseInt(e.target.value) || 0) })}
-                    className="bg-secondary border-border"
+                    className="surface-item border-border"
                   />
                   <p className="text-[11px] text-muted-foreground">
                     Ao atingir o limite, o confronto é decidido no sorteio (cara ou coroa).
@@ -401,7 +403,7 @@ export default function TournamentSettingsPage() {
                 min={1}
                 max={10}
                 onChange={(e) => update({ yellowCardsToSuspend: parseInt(e.target.value) || 3 })}
-                className="bg-secondary border-border"
+                className="surface-item border-border"
               />
             </div>
             <div className="space-y-1.5">
@@ -412,7 +414,7 @@ export default function TournamentSettingsPage() {
                 min={1}
                 max={5}
                 onChange={(e) => update({ yellowSuspensionDuration: parseInt(e.target.value) || 1 })}
-                className="bg-secondary border-border"
+                className="surface-item border-border"
               />
             </div>
             <div className="space-y-1.5">
@@ -423,7 +425,7 @@ export default function TournamentSettingsPage() {
                 min={1}
                 max={10}
                 onChange={(e) => update({ redSuspensionDuration: parseInt(e.target.value) || 1 })}
-                className="bg-secondary border-border"
+                className="surface-item border-border"
               />
             </div>
           </div>
@@ -432,7 +434,7 @@ export default function TournamentSettingsPage() {
         {/* Groups → Knockout qualification */}
         {isGrupos && (
           <SectionCard icon={ShieldCheck} title="Classificação Grupos → Mata-Mata" className="lg:col-span-2">
-            <div className="text-xs text-muted-foreground space-y-1.5 p-3 rounded-lg bg-secondary/30">
+            <div className="text-xs text-muted-foreground space-y-1.5 p-3 rounded-lg surface-item">
               <p>
                 Com <strong className="text-foreground">{groupCount} grupos</strong> e {totalKnockoutTeams} vagas no
                 mata-mata (
@@ -459,7 +461,7 @@ export default function TournamentSettingsPage() {
             </div>
 
             {remainderSlots > 0 && (
-              <div className="space-y-3 p-3 rounded-lg border border-border bg-secondary/20">
+              <div className="space-y-3 p-3 rounded-lg border border-border surface-item">
                 <p className="text-xs text-foreground font-medium">Melhores classificados por posição</p>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-1.5">
@@ -470,7 +472,7 @@ export default function TournamentSettingsPage() {
                       min={1}
                       max={10}
                       onChange={(e) => update({ bestOfPosition: parseInt(e.target.value) || 3 })}
-                      className="bg-secondary border-border h-9 text-xs"
+                      className="surface-item border-border h-9 text-xs"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -481,7 +483,7 @@ export default function TournamentSettingsPage() {
                       min={0}
                       max={groupCount}
                       onChange={(e) => update({ bestOfQualifiers: parseInt(e.target.value) || 0 })}
-                      className="bg-secondary border-border h-9 text-xs"
+                      className="surface-item border-border h-9 text-xs"
                     />
                   </div>
                 </div>
@@ -522,7 +524,7 @@ export default function TournamentSettingsPage() {
                 {participantTeams.map((team) => {
                   const value = pointAdjustments[team.id] ?? 0;
                   return (
-                    <div key={team.id} className="flex items-center gap-2 p-2 rounded-lg bg-secondary/40">
+                    <div key={team.id} className="flex items-center gap-2 p-2 rounded-lg surface-item">
                       <div className="w-6 h-6 flex items-center justify-center shrink-0">
                         {team.logo ? (
                           <img src={team.logo} alt="" className="w-6 h-6 object-contain" />
@@ -532,28 +534,28 @@ export default function TournamentSettingsPage() {
                       </div>
                       <span className="flex-1 text-xs text-foreground truncate">{team.shortName || team.name}</span>
                       <div className="flex items-center gap-1">
-                        <button
+                        <Button variant="plain" size="plain"
                           type="button"
                           onClick={() => setAdjustment(team.id, value - 1)}
                           className="w-6 h-6 rounded bg-background hover:bg-destructive/20 text-destructive flex items-center justify-center transition-colors"
                           title="Deduzir 1 ponto"
                         >
                           <Minus className="w-3 h-3" />
-                        </button>
+                        </Button>
                         <Input
                           type="number"
                           value={value}
                           onChange={(e) => setAdjustment(team.id, parseInt(e.target.value) || 0)}
-                          className={`h-7 w-16 text-center text-xs bg-background border-border ${value > 0 ? "text-emerald-400" : value < 0 ? "text-destructive" : ""}`}
+                          className={`h-7 w-16 text-center text-xs bg-background border-border ${value > 0 ? "text-success" : value < 0 ? "text-destructive" : ""}`}
                         />
-                        <button
+                        <Button variant="plain" size="plain"
                           type="button"
                           onClick={() => setAdjustment(team.id, value + 1)}
-                          className="w-6 h-6 rounded bg-background hover:bg-emerald-500/20 text-emerald-400 flex items-center justify-center transition-colors"
+                          className="w-6 h-6 rounded bg-background hover:bg-success/20 text-success flex items-center justify-center transition-colors"
                           title="Adicionar 1 ponto"
                         >
                           <Plus className="w-3 h-3" />
-                        </button>
+                        </Button>
                       </div>
                     </div>
                   );
@@ -563,6 +565,6 @@ export default function TournamentSettingsPage() {
           </SectionCard>
         )}
       </div>
-    </div>
+    </PageContainer>
   );
 }

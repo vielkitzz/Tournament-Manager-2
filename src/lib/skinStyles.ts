@@ -28,10 +28,29 @@ export function surfaceProperties(extras: SkinExtras, token = 'card'): Record<st
     boxShadow: relief ? `0 ${relief}px 0 hsl(var(--border)), 0 ${relief + 4}px ${24 * shadow}px hsl(var(--foreground) / 0.12)` : `0 ${4 * shadow}px ${24 * shadow}px hsl(var(--foreground) / ${0.08 * shadow})`,
   };
 }
+/** Every selection sets every effect, so old skins cannot leak into defaults. */
+export function skinSurfaceVariables(extras: SkinExtras): Record<string, string> {
+  const card = surfaceProperties(extras);
+  const surface = surfaceProperties(extras, 'popover');
+  const gradient = (key: 'primary' | 'accent' | 'sidebar' | 'button') => {
+    const g = extras.gradients?.[key];
+    return g?.enabled ? `linear-gradient(${g.angle}deg, ${g.from}, ${g.to})` : 'none';
+  };
+  return {
+    '--surface-card-bg': String(card.backgroundColor),
+    '--surface-card-image': String(card.backgroundImage),
+    '--surface-popover-bg': String(surface.backgroundColor),
+    '--surface-item-bg': `hsl(var(--secondary) / ${Math.min(1, Math.max(0, extras.surfaceOpacity ?? 1))})`,
+    '--surface-blur': String(surface.backdropFilter),
+    '--surface-border-width': String(surface.borderWidth),
+    '--surface-shadow': String(surface.boxShadow),
+    '--surface-sidebar-bg': String(surfaceProperties(extras, 'sidebar-background').backgroundColor),
+    '--surface-sidebar-image': gradient('sidebar'),
+    '--surface-primary-image': gradient('primary'),
+    '--surface-accent-image': gradient('accent'),
+    '--surface-button-image': extras.gradients?.button?.enabled ? gradient('button') : gradient('primary'),
+  };
+}
 export function skinSurfaceCss(extras: SkinExtras): string {
-  if (!['cardOpacity', 'surfaceOpacity', 'glassBlur', 'borderWidth', 'relief'].some(k => k in extras)) return '';
-  const rule = (token: string) => Object.entries(surfaceProperties(extras, token)).map(([k, v]) => `${k.replace(/[A-Z]/g, c => `-${c.toLowerCase()}`)}:${v} !important`).join(';');
-  const cards = `.bg-card,[class*="bg-card/"],.card-gradient{${rule('card')}}`;
-  if (!['surfaceOpacity', 'glassBlur', 'borderWidth', 'relief'].some(k => k in extras)) return cards;
-  return `${cards}\n.bg-popover{${rule('popover')}}\n[data-sidebar="sidebar"],aside.app-sidebar{${rule('sidebar-background')}}\nbutton.bg-primary{${rule('primary')}}`;
+  return `:root{${Object.entries(skinSurfaceVariables(extras)).map(([key, value]) => `${key}:${value}`).join(';')}}`;
 }

@@ -1,3 +1,5 @@
+import { PageHeader } from "@/components/PageHeader";
+import { PageContainer } from "@/components/PageContainer";
 import React, { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import {
@@ -62,10 +64,10 @@ export default function PreliminaryPhasesPage() {
 
   if (!tournament) {
     return (
-      <div className="p-6 lg:p-8 text-center py-20">
+      <PageContainer width="larga" className="text-center py-20">
         <Trophy className="w-12 h-12 text-muted-foreground/30 mx-auto mb-3" />
         <p className="text-muted-foreground">Competição não encontrada</p>
-      </div>
+      </PageContainer>
     );
   }
 
@@ -330,14 +332,14 @@ export default function PreliminaryPhasesPage() {
   );
 
   return (
-    <div className="p-4 lg:p-8 max-w-5xl">
+    <PageContainer width="larga" className="">
       <div className="flex items-center gap-3 mb-6">
-        <button onClick={() => navigate(`/tournament/${id}`)} className="text-muted-foreground hover:text-foreground transition-colors">
+        <Button variant="plain" size="plain" onClick={() => navigate(`/tournament/${id}`)} className="text-muted-foreground hover:text-foreground transition-colors">
           <ArrowLeft className="w-4 h-4" />
-        </button>
+        </Button>
         <div>
-          <h1 className="text-xl font-display font-bold text-foreground">Fases Preliminares</h1>
-          <p className="text-xs text-muted-foreground">{tournament.name} · {tournament.year}</p>
+          <PageHeader title={<>Fases Preliminares</>} description={<>{tournament.name} · {tournament.year}</>} />
+          
         </div>
       </div>
 
@@ -360,13 +362,13 @@ export default function PreliminaryPhasesPage() {
       ) : (
         <div className="space-y-4">
           {/* Flow diagram */}
-          <div className="flex items-center gap-2 p-3 rounded-lg bg-secondary/50 border border-border overflow-x-auto">
+          <div className="flex items-center gap-2 p-3 rounded-lg surface-item border border-border overflow-x-auto">
             {phases.map((phase, i) => (
               <React.Fragment key={phase.id}>
                 <div className={`shrink-0 px-3 py-1.5 rounded-md text-xs font-medium ${
                   phase.finalized
                     ? "bg-primary/15 text-primary border border-primary/30"
-                    : "bg-secondary border border-border text-foreground"
+                    : "surface-item border border-border text-foreground"
                 }`}>
                   {phase.name}
                   {phase.finalized && <Check className="w-3 h-3 inline ml-1" />}
@@ -389,7 +391,7 @@ export default function PreliminaryPhasesPage() {
             const tab = getPhaseTab(phase.id);
 
             return (
-              <div key={phase.id} className="rounded-xl border border-border bg-card overflow-hidden">
+              <div key={phase.id} className="rounded-xl border border-border surface-card overflow-hidden">
                 {/* Header */}
                 <div
                   className="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-secondary/30 transition-colors"
@@ -397,7 +399,7 @@ export default function PreliminaryPhasesPage() {
                 >
                   <div className="flex items-center gap-3">
                     <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
-                      phase.finalized ? "bg-primary/15 text-primary" : "bg-secondary text-muted-foreground"
+                      phase.finalized ? "bg-primary/15 text-primary" : "surface-item text-muted-foreground"
                     }`}>
                       {phase.finalized ? <Check className="w-4 h-4" /> : <Trophy className="w-4 h-4" />}
                     </div>
@@ -432,7 +434,7 @@ export default function PreliminaryPhasesPage() {
                           <Input
                             value={phase.name}
                             onChange={(e) => updatePhase(phase.id, { name: e.target.value })}
-                            className="h-8 text-xs bg-secondary border-border"
+                            className="h-8 text-xs surface-item border-border"
                           />
                         </div>
                         <div className="space-y-1">
@@ -446,7 +448,7 @@ export default function PreliminaryPhasesPage() {
                               groupsFinalized: false,
                             })}
                           >
-                            <SelectTrigger className="h-8 text-xs bg-secondary border-border"><SelectValue /></SelectTrigger>
+                            <SelectTrigger className="h-8 text-xs surface-item border-border"><SelectValue /></SelectTrigger>
                             <SelectContent>
                               <SelectItem value="mata-mata">Mata-Mata</SelectItem>
                               <SelectItem value="grupos">Grupos</SelectItem>
@@ -459,7 +461,7 @@ export default function PreliminaryPhasesPage() {
                             type="number"
                             value={phase.qualifiedCount}
                             onChange={(e) => updatePhase(phase.id, { qualifiedCount: parseInt(e.target.value) || 1 })}
-                            className="h-8 text-xs bg-secondary border-border"
+                            className="h-8 text-xs surface-item border-border"
                             min={1}
                           />
                         </div>
@@ -469,7 +471,7 @@ export default function PreliminaryPhasesPage() {
                             value={phase.legMode}
                             onValueChange={(v) => updatePhase(phase.id, { legMode: v as KnockoutLegMode, matches: [] })}
                           >
-                            <SelectTrigger className="h-8 text-xs bg-secondary border-border"><SelectValue /></SelectTrigger>
+                            <SelectTrigger className="h-8 text-xs surface-item border-border"><SelectValue /></SelectTrigger>
                             <SelectContent>
                               <SelectItem value="single">Jogo Único</SelectItem>
                               <SelectItem value="home-away">Ida e Volta</SelectItem>
@@ -484,7 +486,7 @@ export default function PreliminaryPhasesPage() {
                                 type="number"
                                 value={phase.groupCount || 2}
                                 onChange={(e) => updatePhase(phase.id, { groupCount: parseInt(e.target.value) || 2, matches: [], groupAssignments: undefined })}
-                                className="h-8 text-xs bg-secondary border-border"
+                                className="h-8 text-xs surface-item border-border"
                                 min={2} max={8}
                               />
                             </div>
@@ -494,7 +496,7 @@ export default function PreliminaryPhasesPage() {
                                 value={String(phase.groupTurnos || 1)}
                                 onValueChange={(v) => updatePhase(phase.id, { groupTurnos: parseInt(v) as 1 | 2, matches: [] })}
                               >
-                                <SelectTrigger className="h-8 text-xs bg-secondary border-border"><SelectValue /></SelectTrigger>
+                                <SelectTrigger className="h-8 text-xs surface-item border-border"><SelectValue /></SelectTrigger>
                                 <SelectContent>
                                   <SelectItem value="1">1 Turno</SelectItem>
                                   <SelectItem value="2">2 Turnos</SelectItem>
@@ -533,7 +535,7 @@ export default function PreliminaryPhasesPage() {
                                     .filter((t) => !phase.teamIds.includes(t.id))
                                     .filter((t) => !teamSearch || t.name.toLowerCase().includes(teamSearch.toLowerCase()))
                                     .map((team) => (
-                                      <button
+                                      <Button variant="plain" size="plain"
                                         key={team.id}
                                         onClick={() => { addTeamToPhase(phase.id, team.id); setTeamSearch(""); }}
                                         className="w-full flex items-center gap-2 px-2 py-1.5 rounded hover:bg-secondary/60 transition-colors text-left"
@@ -546,7 +548,7 @@ export default function PreliminaryPhasesPage() {
                                           )}
                                         </div>
                                         <span className="text-xs text-foreground truncate">{team.name}</span>
-                                      </button>
+                                      </Button>
                                     ))}
                                   {availableTeams.filter((t) => !phase.teamIds.includes(t.id)).length === 0 && (
                                     <p className="text-xs text-muted-foreground text-center py-2">Nenhum time disponível</p>
@@ -560,7 +562,7 @@ export default function PreliminaryPhasesPage() {
                           {phase.teamIds.map((tid) => {
                             const team = resolvedTeams.find((t) => t.id === tid);
                             return (
-                              <div key={tid} className="flex items-center gap-1.5 px-2 py-1 rounded-md bg-secondary border border-border text-xs">
+                              <div key={tid} className="flex items-center gap-1.5 px-2 py-1 rounded-md surface-item border border-border text-xs">
                                 <div className="w-4 h-4 flex items-center justify-center shrink-0">
                                   {team?.logo ? (
                                     <img src={team.logo} alt="" className="w-4 h-4 object-contain" />
@@ -569,12 +571,12 @@ export default function PreliminaryPhasesPage() {
                                   )}
                                 </div>
                                 <span className="text-foreground">{team?.abbreviation || team?.name || "?"}</span>
-                                <button
+                                <Button variant="plain" size="plain"
                                   onClick={() => removeTeamFromPhase(phase.id, tid)}
                                   className="text-muted-foreground hover:text-destructive transition-colors"
                                 >
                                   <Trash2 className="w-3 h-3" />
-                                </button>
+                                </Button>
                               </div>
                             );
                           })}
@@ -618,7 +620,7 @@ export default function PreliminaryPhasesPage() {
                         </Button>
                       )}
                       {!phase.finalized && allPlayed && phase.matches.length > 0 && (
-                        <Button onClick={() => finalizePhase(phase.id)} size="sm" className="gap-1.5 bg-primary text-primary-foreground">
+                        <Button onClick={() => finalizePhase(phase.id)} size="sm" className="gap-1.5 skin-action surface-primary text-primary-foreground">
                           <Trophy className="w-3.5 h-3.5" />
                           Finalizar Fase
                         </Button>
@@ -668,7 +670,7 @@ export default function PreliminaryPhasesPage() {
                           value={tab}
                           onValueChange={(v) => setActivePhaseTab((prev) => ({ ...prev, [phase.id]: v }))}
                         >
-                          <TabsList className="bg-secondary/50 border border-border p-1 mb-4">
+                          <TabsList className="surface-item border border-border p-1 mb-4">
                             {phase.format === "grupos" && (
                               <TabsTrigger value="standings" className="data-[state=active]:bg-card data-[state=active]:shadow-sm text-xs">
                                 Classificação
@@ -696,7 +698,7 @@ export default function PreliminaryPhasesPage() {
                                       <h4 className="font-display font-bold text-sm text-foreground px-1">
                                         Grupo {String.fromCharCode(64 + gNum)}
                                       </h4>
-                                      <div className="rounded-xl border border-border bg-card shadow-sm overflow-hidden">
+                                      <div className="rounded-xl border border-border surface-card  overflow-hidden">
                                         <StandingsTable
                                           standings={gStandings}
                                           promotions={[]}
@@ -807,6 +809,6 @@ export default function PreliminaryPhasesPage() {
           </Button>
         </div>
       )}
-    </div>
+    </PageContainer>
   );
 }

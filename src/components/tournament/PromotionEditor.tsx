@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { Tournament, PromotionRule } from "@/types/tournament";
 import { Shield } from "lucide-react";
@@ -95,13 +96,13 @@ export default function PromotionEditor({
   const renderPositionTable = (rows: StandingRow[], label?: string) => (
     <div className="rounded-lg border border-border overflow-hidden">
       {label && (
-        <div className="px-3 py-1.5 bg-secondary/40 border-b border-border">
+        <div className="px-3 py-1.5 surface-item border-b border-border">
           <span className="text-xs font-bold text-foreground">{label}</span>
         </div>
       )}
       <table className="w-full text-xs">
         <thead>
-          <tr className="bg-secondary/50 text-muted-foreground">
+          <tr className="surface-item text-muted-foreground">
             <th className="py-1.5 px-2 text-left w-8">#</th>
             <th className="py-1.5 px-2 text-left">Time</th>
             <th className="py-1.5 px-2 text-left">Zona</th>
@@ -146,11 +147,11 @@ export default function PromotionEditor({
                 <td className="py-2 px-2 text-right">
                   {promo ? (
                     <div className="flex items-center justify-end gap-1">
-                      <button onClick={() => openEdit(pos)} className="text-primary text-[10px] hover:underline">Editar</button>
-                      <button onClick={() => handleRemove(pos)} className="text-destructive text-[10px] hover:underline">×</button>
+                      <Button variant="plain" size="plain" onClick={() => openEdit(pos)} className="text-primary text-[10px] hover:underline">Editar</Button>
+                      <Button variant="plain" size="plain" onClick={() => handleRemove(pos)} className="text-destructive text-[10px] hover:underline">×</Button>
                     </div>
                   ) : (
-                    <button onClick={() => openEdit(pos)} className="text-primary text-[10px] hover:underline">Definir</button>
+                    <Button variant="plain" size="plain" onClick={() => openEdit(pos)} className="text-primary text-[10px] hover:underline">Definir</Button>
                   )}
                 </td>
               </tr>
@@ -196,13 +197,13 @@ export default function PromotionEditor({
 
       {/* Inline editor */}
       {editingPos !== null && (
-        <div className="p-3 rounded-lg bg-secondary/50 border border-border space-y-3">
+        <div className="p-3 rounded-lg surface-item border border-border space-y-3">
           <p className="text-xs font-medium text-foreground">
             Posição {editingPos} {isGrupos ? "(todos os grupos)" : ""}
           </p>
           <div className="flex gap-2 flex-wrap">
             {(["promotion", "relegation", "playoff"] as const).map((t) => (
-              <button
+              <Button variant="plain" size="plain"
                 key={t}
                 onClick={() => setEditType(t)}
                 className={`px-2 py-1 rounded text-[11px] font-medium border transition-colors ${
@@ -210,14 +211,14 @@ export default function PromotionEditor({
                 }`}
               >
                 {t === "promotion" ? "Promoção" : t === "relegation" ? "Rebaixamento" : "Playoff"}
-              </button>
+              </Button>
             ))}
           </div>
           <div className="space-y-2">
             <div className="flex gap-1.5 items-center">
               <span className="text-[11px] text-muted-foreground">Cor:</span>
               {ZONE_COLORS.map((c) => (
-                <button
+                <Button variant="plain" size="plain"
                   key={c.value}
                   onClick={() => { setEditColor(c.value); setCustomHex(c.value); }}
                   className={`w-5 h-5 rounded-full border-2 transition-all ${
@@ -240,7 +241,7 @@ export default function PromotionEditor({
                   value={customHex}
                   onChange={(e) => handleHexChange(e.target.value)}
                   placeholder="#000000"
-                  className="w-24 h-7 text-xs bg-secondary border-border"
+                  className="w-24 h-7 text-xs surface-item border-border"
                 />
               </div>
             </div>
@@ -250,7 +251,7 @@ export default function PromotionEditor({
             <select
               value={editTargetId}
               onChange={(e) => setEditTargetId(e.target.value)}
-              className="w-full text-xs bg-secondary border border-border rounded px-2 py-1.5 text-foreground"
+              className="w-full text-xs surface-item border border-border rounded px-2 py-1.5 text-foreground"
             >
               <option value="">Nenhuma</option>
               {otherTournaments.map((t) => (
@@ -259,8 +260,8 @@ export default function PromotionEditor({
             </select>
           </div>
           <div className="flex gap-2">
-            <button onClick={() => handleSave(editingPos)} className="px-3 py-1 text-xs bg-primary text-primary-foreground rounded font-medium">Salvar</button>
-            <button onClick={() => setEditingPos(null)} className="px-3 py-1 text-xs text-muted-foreground hover:text-foreground">Cancelar</button>
+            <Button variant="plain" size="plain" onClick={() => handleSave(editingPos)} className="px-3 py-1 text-xs skin-action surface-primary text-primary-foreground rounded font-medium">Salvar</Button>
+            <Button variant="plain" size="plain" onClick={() => setEditingPos(null)} className="px-3 py-1 text-xs text-muted-foreground hover:text-foreground">Cancelar</Button>
           </div>
         </div>
       )}

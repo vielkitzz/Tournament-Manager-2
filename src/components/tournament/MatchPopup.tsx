@@ -1,3 +1,5 @@
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { Match, Team, Tournament, TeamMatchStats, Player, MatchEvent } from "@/types/tournament";
 import { Shield, ChevronUp, ChevronDown, Play, Clock, Pause, FastForward, Target } from "lucide-react";
@@ -90,8 +92,8 @@ function StatRow({
 
   const homeBetter = homeValue > awayValue;
   const awayBetter = awayValue > homeValue;
-  const homeBarClass = homeBetter ? "bg-primary" : awayBetter ? "bg-primary/35" : "bg-primary/60";
-  const awayBarClass = awayBetter ? "bg-primary" : homeBetter ? "bg-primary/35" : "bg-primary/60";
+  const homeBarClass = homeBetter ? "surface-primary" : awayBetter ? "bg-primary/35" : "bg-primary/60";
+  const awayBarClass = awayBetter ? "surface-primary" : homeBetter ? "bg-primary/35" : "bg-primary/60";
 
   return (
     <div className="space-y-2">
@@ -128,10 +130,10 @@ function CardIndicators({ yellowCards, redCards }: { yellowCards: number; redCar
   return (
     <div className="flex gap-1 justify-center mt-1">
       {Array.from({ length: yellowCards }, (_, i) => (
-        <div key={`y${i}`} className="w-2.5 h-3.5 rounded-[1px] bg-yellow-400" />
+        <div key={`y${i}`} className="w-2.5 h-3.5 rounded-xs bg-card-yellow" />
       ))}
       {Array.from({ length: redCards }, (_, i) => (
-        <div key={`r${i}`} className="w-2.5 h-3.5 rounded-[1px] bg-red-500" />
+        <div key={`r${i}`} className="w-2.5 h-3.5 rounded-xs bg-card-red" />
       ))}
     </div>
   );
@@ -998,14 +1000,14 @@ export default function MatchPopup({
     .replace(/[^a-z0-9.-]+/g, "-");
 
   return (
-    <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4" onClick={onCancel}>
+    <Dialog open onOpenChange={(open) => { if (!open) onCancel(); }}>
       <div
         ref={photoRef}
         data-photo-layout="match"
-        className="fixed left-[-10000px] top-0 w-[520px] overflow-visible bg-card text-card-foreground"
+        className="fixed left-[-10000px] top-0 w-[520px] overflow-visible surface-card text-card-foreground"
       >
-        <div className="relative overflow-hidden rounded-lg border border-border bg-card">
-          <div className="relative border-b border-border bg-secondary/50 px-7 py-6" data-photo-rivalry={rivalryLevel || undefined}>
+        <div className="relative overflow-hidden rounded-lg border border-border surface-card">
+          <div className="relative border-b border-border surface-item px-7 py-6" data-photo-rivalry={rivalryLevel || undefined}>
             {rivalryLevel > 0 && (
               <div className="absolute right-4 top-3 flex items-center gap-1 text-xs font-bold text-foreground">
                 <span aria-hidden="true">🔥</span> Clássico {rivalryLevel}/5
@@ -1060,11 +1062,11 @@ export default function MatchPopup({
           )}
 
           <div className="grid grid-cols-2 gap-3 border-b border-border px-7 py-4 text-center">
-            <div className="rounded-md bg-secondary/60 px-3 py-2">
+            <div className="rounded-md surface-item px-3 py-2">
               <p className="text-xs font-bold text-foreground">{homeTeam?.abbreviation || homeTeam?.shortName || "Casa"}</p>
               <p className="text-xs text-muted-foreground">{displayYellowHome} amarelos · {displayRedHome} vermelhos</p>
             </div>
-            <div className="rounded-md bg-secondary/60 px-3 py-2">
+            <div className="rounded-md surface-item px-3 py-2">
               <p className="text-xs font-bold text-foreground">{awayTeam?.abbreviation || awayTeam?.shortName || "Fora"}</p>
               <p className="text-xs text-muted-foreground">{displayYellowAway} amarelos · {displayRedAway} vermelhos</p>
             </div>
@@ -1079,7 +1081,7 @@ export default function MatchPopup({
                   const scorer = event.playerName || (event.playerId ? photoPlayerNames.get(event.playerId) : undefined) || "Jogador";
                   const assist = event.assistName || (event.assistId ? photoPlayerNames.get(event.assistId) : undefined);
                   return (
-                    <div key={event.id} className="grid grid-cols-[44px_1fr_auto] items-center gap-3 rounded-md border border-border bg-secondary/30 px-3 py-2">
+                    <div key={event.id} className="grid grid-cols-[44px_1fr_auto] items-center gap-3 rounded-md border border-border surface-item px-3 py-2">
                       <span className="font-mono text-sm font-bold text-primary">{event.minute}'</span>
                       <div className="min-w-0">
                         <p className="text-sm font-semibold text-foreground">{scorer}</p>
@@ -1096,12 +1098,14 @@ export default function MatchPopup({
           </div>
         </div>
       </div>
-      <div
-        className="w-full max-w-2xl rounded-xl bg-card border border-border shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto"
+      <DialogContent
+        aria-describedby={undefined}
+        className="block max-w-2xl rounded-xl border border-border p-0 overflow-hidden max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
+        <DialogTitle className="sr-only">Partida: {homeTeam?.name || "Casa"} × {awayTeam?.name || "Visitante"}</DialogTitle>
         {/* Header - Teams */}
-        <div className="relative bg-secondary/50 border-b border-border px-6 py-5" data-photo-rivalry={rivalryLevel || undefined}>
+        <div className="relative surface-item border-b border-border px-6 py-5" data-photo-rivalry={rivalryLevel || undefined}>
           {rivalryLevel > 0 && <span className="absolute right-2 top-2 text-base" title={`Clássico nível ${rivalryLevel}/5`}>🔥</span>}
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3 flex-1">
@@ -1157,7 +1161,7 @@ export default function MatchPopup({
           className={`flex items-center justify-center gap-2 py-3 border-b border-border flex-wrap ${isLiveSimulating ? "hidden" : ""}`}
         >
           {halfTabs.map((tab) => (
-            <button
+            <Button variant="plain" size="plain"
               key={tab.key}
               onClick={() => !showPenalties && !isLiveSimulating && setActiveHalf(tab.key)}
               className={`px-3 py-1 rounded-md text-xs font-mono font-bold transition-colors ${
@@ -1167,7 +1171,7 @@ export default function MatchPopup({
               }`}
             >
               {tab.label} {scores[tab.key][0]}:{scores[tab.key][1]}
-            </button>
+            </Button>
           ))}
           {showPenalties && (
             <span className="px-3 py-1 rounded-md text-xs font-mono font-bold border border-primary text-primary">
@@ -1181,58 +1185,58 @@ export default function MatchPopup({
           <>
             <div className="flex items-center justify-center gap-4 py-6 px-6">
               <div className="flex flex-col items-center gap-1">
-                <button
+                <Button variant="plain" size="plain"
                   onClick={() => increment(0)}
                   className="p-1 text-primary hover:text-primary/80 transition-colors"
                 >
                   <ChevronUp className="w-8 h-8" strokeWidth={3} />
-                </button>
-                <button
+                </Button>
+                <Button variant="plain" size="plain"
                   onClick={() => decrement(0)}
                   className="p-1 text-destructive hover:text-destructive/80 transition-colors"
                 >
                   <ChevronDown className="w-8 h-8" strokeWidth={3} />
-                </button>
+                </Button>
               </div>
-              <div className="w-28 h-28 rounded-xl bg-secondary border border-border flex items-center justify-center">
+              <div className="w-28 h-28 rounded-xl surface-item border border-border flex items-center justify-center">
                 <span className="text-6xl font-bold text-foreground font-display">{accumulatedHome}</span>
               </div>
-              <div className="w-28 h-28 rounded-xl bg-secondary border border-border flex items-center justify-center">
+              <div className="w-28 h-28 rounded-xl surface-item border border-border flex items-center justify-center">
                 <span className="text-6xl font-bold text-foreground font-display">{accumulatedAway}</span>
               </div>
               <div className="flex flex-col items-center gap-1">
-                <button
+                <Button variant="plain" size="plain"
                   onClick={() => increment(1)}
                   className="p-1 text-primary hover:text-primary/80 transition-colors"
                 >
                   <ChevronUp className="w-8 h-8" strokeWidth={3} />
-                </button>
-                <button
+                </Button>
+                <Button variant="plain" size="plain"
                   onClick={() => decrement(1)}
                   className="p-1 text-destructive hover:text-destructive/80 transition-colors"
                 >
                   <ChevronDown className="w-8 h-8" strokeWidth={3} />
-                </button>
+                </Button>
               </div>
             </div>
 
             <div className="px-6 pb-4 flex flex-col gap-2 items-center">
               {canSimulate && (
-                <button
+                <Button variant="plain" size="plain"
                   onClick={handleSimulate}
                   className="w-full max-w-xs py-3 rounded-xl bg-primary/20 text-primary font-display font-bold text-lg hover:bg-primary/30 transition-colors"
                 >
                   Simular {halfTabs.find((t) => t.key === activeHalf)?.label}
-                </button>
+                </Button>
               )}
               {!match.played && !liveFinished && !simulatedHalves.has("h1") && canLiveSimulate && (
-                <button
+                <Button variant="plain" size="plain"
                   onClick={handleLiveSimulate}
-                  className="w-full max-w-xs py-3 rounded-xl bg-accent text-accent-foreground font-display font-bold text-sm hover:bg-accent/80 transition-colors flex items-center justify-center gap-2"
+                  className="w-full max-w-xs py-3 rounded-xl surface-accent text-accent-foreground font-display font-bold text-sm hover:bg-accent/80 transition-colors flex items-center justify-center gap-2"
                 >
                   <Play className="w-4 h-4" />
                   Simular Minuto a Minuto
-                </button>
+                </Button>
               )}
             </div>
           </>
@@ -1242,36 +1246,36 @@ export default function MatchPopup({
         {isLiveSimulating && (
           <div className="py-6 px-6 space-y-4">
             <div className="flex items-center justify-center gap-4">
-              <div className="w-28 h-28 rounded-xl bg-secondary border border-border flex items-center justify-center">
+              <div className="w-28 h-28 rounded-xl surface-item border border-border flex items-center justify-center">
                 <span className="text-6xl font-bold text-foreground font-display">{displayHome}</span>
               </div>
-              <div className="w-28 h-28 rounded-xl bg-secondary border border-border flex items-center justify-center">
+              <div className="w-28 h-28 rounded-xl surface-item border border-border flex items-center justify-center">
                 <span className="text-6xl font-bold text-foreground font-display">{displayAway}</span>
               </div>
             </div>
             <div className="flex items-center justify-center gap-2">
-              <button
+              <Button variant="plain" size="plain"
                 onClick={() => setIsPaused(!isPaused)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors flex items-center gap-1.5 ${
-                  isPaused ? "bg-primary text-primary-foreground" : "bg-secondary text-foreground hover:bg-secondary/80"
+                  isPaused ? "skin-action surface-primary text-primary-foreground" : "surface-item text-foreground hover:bg-secondary/80"
                 }`}
               >
                 {isPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
                 {isPaused ? "Retomar" : "Pausar"}
-              </button>
+              </Button>
               {[1, 2, 4].map((speed) => (
-                <button
+                <Button variant="plain" size="plain"
                   key={speed}
                   onClick={() => setSimSpeed(speed)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors flex items-center gap-1 ${
                     simSpeed === speed
-                      ? "bg-primary text-primary-foreground"
-                      : "bg-secondary text-foreground hover:bg-secondary/80"
+                      ? "skin-action surface-primary text-primary-foreground"
+                      : "surface-item text-foreground hover:bg-secondary/80"
                   }`}
                 >
                   <FastForward className="w-3.5 h-3.5" />
                   {speed}x
-                </button>
+                </Button>
               ))}
             </div>
           </div>
@@ -1280,10 +1284,10 @@ export default function MatchPopup({
         {/* Live finished score display */}
         {(liveFinished || match.played) && !isLiveSimulating && (
           <div className="flex items-center justify-center gap-4 py-6 px-6">
-            <div className="w-28 h-28 rounded-xl bg-secondary border border-border flex items-center justify-center">
+            <div className="w-28 h-28 rounded-xl surface-item border border-border flex items-center justify-center">
               <span className="text-6xl font-bold text-foreground font-display">{accumulatedHome}</span>
             </div>
-            <div className="w-28 h-28 rounded-xl bg-secondary border border-border flex items-center justify-center">
+            <div className="w-28 h-28 rounded-xl surface-item border border-border flex items-center justify-center">
               <span className="text-6xl font-bold text-foreground font-display">{accumulatedAway}</span>
             </div>
           </div>
@@ -1291,7 +1295,7 @@ export default function MatchPopup({
 
         {isLeg2OfPair && regularTieContext && (
           <div className="px-6 pb-2">
-            <div className="rounded-lg bg-secondary/50 border border-border px-3 py-2 flex items-center justify-between">
+            <div className="rounded-lg surface-item border border-border px-3 py-2 flex items-center justify-between">
               <span className="text-[11px] uppercase tracking-widest text-muted-foreground">Agregado</span>
               <span className="text-sm font-bold text-foreground">
                 {(homeTeam?.abbreviation || homeTeam?.shortName) ?? "Casa"}{" "}
@@ -1316,10 +1320,10 @@ export default function MatchPopup({
                 </span>
                 <div className="flex gap-1.5 min-w-[140px]">
                   {penalties.home.map((p, i) => (
-                    <button
+                    <Button variant="plain" size="plain"
                       key={i}
                       onClick={() => togglePenalty("home", i)}
-                      className={`w-7 h-7 rounded-full border-2 transition-all ${p === true ? "bg-primary border-primary" : "bg-destructive border-destructive"}`}
+                      className={`w-7 h-7 rounded-full border-2 transition-all ${p === true ? "skin-action surface-primary border-primary" : "bg-destructive border-destructive"}`}
                     />
                   ))}
                 </div>
@@ -1331,10 +1335,10 @@ export default function MatchPopup({
                 </span>
                 <div className="flex gap-1.5 min-w-[140px]">
                   {penalties.away.map((p, i) => (
-                    <button
+                    <Button variant="plain" size="plain"
                       key={i}
                       onClick={() => togglePenalty("away", i)}
-                      className={`w-7 h-7 rounded-full border-2 transition-all ${p === true ? "bg-primary border-primary" : "bg-destructive border-destructive"}`}
+                      className={`w-7 h-7 rounded-full border-2 transition-all ${p === true ? "skin-action surface-primary border-primary" : "bg-destructive border-destructive"}`}
                     />
                   ))}
                 </div>
@@ -1343,14 +1347,14 @@ export default function MatchPopup({
             </div>
             {!penaltyFinished && (
               <div className="flex justify-center">
-                <button
+                <Button variant="plain" size="plain"
                   onClick={handleShootPenalty}
-                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-display font-bold text-sm hover:bg-primary/90 transition-colors"
+                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl skin-action surface-primary text-primary-foreground font-display font-bold text-sm hover:bg-primary/90 transition-colors"
                 >
                   <Play className="w-4 h-4" />
                   Cobrar ({penaltyIndex % 2 === 0 ? homeTeam?.abbreviation || "Casa" : awayTeam?.abbreviation || "Fora"}
                   )
-                </button>
+                </Button>
               </div>
             )}
             {penaltyFinished && (
@@ -1594,13 +1598,13 @@ export default function MatchPopup({
                     );
 
                     const ratingColor = (r: number) => {
-                      if (r >= 9.0) return "bg-[#374DF5] text-white border-[#374DF5]"; // Excellent
-                      if (r >= 8.0) return "bg-[#00ADC4] text-white border-[#00ADC4]"; // Very good
-                      if (r >= 7.0) return "bg-[#00C424] text-white border-[#00C424]"; // Good
-                      if (r >= 6.5) return "bg-[#D9AF00] text-white border-[#D9AF00]"; // Average
-                      if (r >= 6.0) return "bg-[#ED7E07] text-white border-[#ED7E07]"; // Below average
-                      if (r >= 3.0) return "bg-[#DC0C00] text-white border-[#DC0C00]"; // Poor
-                      return "bg-[#A4A9B3] text-white border-[#A4A9B3]"; // No rating
+                      if (r >= 9.0) return "bg-rating-excellent text-status-foreground border-rating-excellent"; // Excellent
+                      if (r >= 8.0) return "bg-rating-great text-status-foreground border-rating-great"; // Very good
+                      if (r >= 7.0) return "bg-rating-good text-status-foreground border-rating-good"; // Good
+                      if (r >= 6.5) return "bg-rating-average text-status-foreground border-rating-average"; // Average
+                      if (r >= 6.0) return "bg-rating-low text-status-foreground border-rating-low"; // Below average
+                      if (r >= 3.0) return "bg-rating-poor text-status-foreground border-rating-poor"; // Poor
+                      return "bg-rating-none text-status-foreground border-rating-none"; // No rating
                     };
 
                     const renderTeamColumn = (team: Team | undefined, participants: Player[]) => {
@@ -1637,18 +1641,18 @@ export default function MatchPopup({
                             <span
                               className={`text-xs font-bold tabular-nums px-1 py-0.5 rounded border-2 border-solid flex items-center justify-center w-8 h-6 ${
                                 r == null
-                                  ? "text-[#A4A9B3] border-[#A4A9B3] bg-transparent"
+                                  ? "text-rating-none border-rating-none bg-transparent"
                                   : displayRating >= 9.0
-                                    ? "text-[#374DF5] border-[#374DF5] bg-transparent"
+                                    ? "text-rating-excellent border-rating-excellent bg-transparent"
                                     : displayRating >= 8.0
-                                      ? "text-[#00ADC4] border-[#00ADC4] bg-transparent"
+                                      ? "text-rating-great border-rating-great bg-transparent"
                                       : displayRating >= 7.0
-                                        ? "text-[#00C424] border-[#00C424] bg-transparent"
+                                        ? "text-rating-good border-rating-good bg-transparent"
                                         : displayRating >= 6.5
-                                          ? "text-[#D9AF00] border-[#D9AF00] bg-transparent"
+                                          ? "text-rating-average border-rating-average bg-transparent"
                                           : displayRating >= 6.0
-                                            ? "text-[#ED7E07] border-[#ED7E07] bg-transparent"
-                                            : "text-[#DC0C00] border-[#DC0C00] bg-transparent"
+                                            ? "text-rating-low border-rating-low bg-transparent"
+                                            : "text-rating-poor border-rating-poor bg-transparent"
                               }`}
                             >
                               {r !== null && displayRating >= 10 ? "10" : (r?.toFixed(1) ?? "-")}
@@ -1714,7 +1718,7 @@ export default function MatchPopup({
             <div className="rounded-lg border border-border overflow-hidden max-h-48 overflow-y-auto">
               <table className="w-full text-xs">
                 <thead className="sticky top-0">
-                  <tr className="bg-secondary/50 text-muted-foreground">
+                  <tr className="surface-item text-muted-foreground">
                     <th className="py-1.5 px-2 text-left w-8">#</th>
                     <th className="py-1.5 px-2 text-left">Time</th>
                     <th className="py-1.5 px-2 text-center w-8">P</th>
@@ -1776,18 +1780,18 @@ export default function MatchPopup({
 
         {/* Footer Actions */}
         <div className="flex items-center justify-between border-t border-border px-6 py-4">
-          <button
+          <Button variant="plain" size="plain"
             onClick={onCancel}
             className="text-destructive font-display font-bold text-sm hover:text-destructive/80 transition-colors"
           >
             Cancelar
-          </button>
-          <button
+          </Button>
+          <Button variant="plain" size="plain"
             onClick={() => setShowBottomPanel((prev) => !prev)}
             className={`font-display font-bold text-sm transition-colors ${showBottomPanel ? "text-primary" : "text-foreground hover:text-foreground/80"}`}
           >
             {showBottomPanel ? "Ocultar" : "Detalhes"}
-          </button>
+          </Button>
           <ScreenshotButton
             targetRef={photoRef}
             filename={photoFilename}
@@ -1798,22 +1802,22 @@ export default function MatchPopup({
             className="p-2 rounded-lg text-muted-foreground hover:bg-secondary hover:text-foreground"
           />
           {liveFinished && !match.played ? (
-            <button
+            <Button variant="plain" size="plain"
               onClick={handleFinish}
               className="text-primary font-display font-bold text-sm hover:text-primary/80 transition-colors flex items-center gap-1.5"
             >
               Salvar
-            </button>
+            </Button>
           ) : (
-            <button
+            <Button variant="plain" size="plain"
               onClick={handleFinish}
               className="text-primary font-display font-bold text-sm hover:text-primary/80 transition-colors"
             >
               Finalizar
-            </button>
+            </Button>
           )}
         </div>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 }

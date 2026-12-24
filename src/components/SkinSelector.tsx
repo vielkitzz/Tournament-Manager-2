@@ -75,7 +75,7 @@ function TokenRow({
           className="h-7 w-9 rounded border border-border bg-transparent cursor-pointer"
           aria-label={`Cor para ${label}`}
         />
-        <button
+        <Button variant="plain" size="plain"
           type="button"
           onClick={onReset}
           disabled={!isOverridden}
@@ -87,7 +87,7 @@ function TokenRow({
           aria-label={`Restaurar ${label}`}
         >
           <RotateCcw className="w-3.5 h-3.5" />
-        </button>
+        </Button>
       </div>
     </div>
   );
@@ -208,19 +208,19 @@ function SkinEditor({
               <label className="text-xs text-muted-foreground block mb-1">Modo base</label>
               <div className="inline-flex rounded-md border border-border overflow-hidden">
                 {(["light", "dark"] as const).map((b) => (
-                  <button
+                  <Button variant="plain" size="plain"
                     key={b}
                     type="button"
                     onClick={() => updateCustomSkin(skin.id, { base: b })}
                     className={cn(
                       "px-3 py-1.5 text-xs transition-colors",
                       skin.base === b
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-card text-muted-foreground hover:text-foreground",
+                        ? "skin-action surface-primary text-primary-foreground"
+                        : "surface-card text-muted-foreground hover:text-foreground",
                     )}
                   >
                     {b === "light" ? "Claro" : "Escuro"}
-                  </button>
+                  </Button>
                 ))}
               </div>
             </div>
@@ -229,10 +229,10 @@ function SkinEditor({
           {section === "styles" && <section className="space-y-3">
             <h3 className="text-sm font-semibold">Escolha um ponto de partida</h3>
             <p className="text-xs text-muted-foreground">Os estilos se aplicam à interface, incluindo cards, menus e botões. Ajustam efeitos, bordas e tipografia, sem apagar suas cores, imagens ou fontes importadas. Tudo continua editável.</p>
-            <div className="grid grid-cols-2 gap-3">{SKIN_STYLES.map(style => <button key={style.id} type="button" aria-pressed={extras.stylePreset === style.id} onClick={() => updateExtras(skin.id, { ...style.extras, stylePreset: style.id })} className={cn("rounded-xl border p-4 text-left transition-colors", extras.stylePreset === style.id ? "border-primary bg-primary/10" : "border-border bg-card hover:border-primary/50")}><span className="block text-sm font-semibold">{style.label}</span><span className="block mt-1 text-xs text-muted-foreground">{style.description}</span></button>)}</div>
+            <div className="grid grid-cols-2 gap-3">{SKIN_STYLES.map(style => <Button variant="plain" size="plain" key={style.id} type="button" aria-pressed={extras.stylePreset === style.id} onClick={() => updateExtras(skin.id, { ...style.extras, stylePreset: style.id })} className={cn("rounded-xl border p-4 text-left transition-colors", extras.stylePreset === style.id ? "border-primary bg-primary/10" : "border-border surface-card hover:border-primary/50")}><span className="block text-sm font-semibold">{style.label}</span><span className="block mt-1 text-xs text-muted-foreground">{style.description}</span></Button>)}</div>
           </section>}
           {section === "colors" && SKIN_TOKEN_GROUPS.map((group) => (
-            <section key={group.label} className="rounded-lg border border-border bg-card/50">
+            <section key={group.label} className="rounded-lg border border-border surface-card">
               <header className="px-3 py-2 border-b border-border">
                 <h4 className="text-xs font-bold tracking-tight text-muted-foreground">{group.label}</h4>
               </header>
@@ -260,7 +260,7 @@ function SkinEditor({
           ))}
 
           {/* Bordas */}
-          <section hidden={section !== "effects"} className="rounded-lg border border-border bg-card/50 p-3 space-y-3">
+          <section hidden={section !== "effects"} className="rounded-lg border border-border surface-card p-3 space-y-3">
             <h4 className="text-xs font-bold tracking-tight text-muted-foreground">Bordas</h4>
             <div>
               <div className="flex items-center justify-between mb-1.5">
@@ -278,7 +278,7 @@ function SkinEditor({
             </div>
           </section>
 
-          {section === "effects" && <section className="rounded-lg border border-border bg-card/50 p-3 space-y-4">
+          {section === "effects" && <section className="rounded-lg border border-border surface-card p-3 space-y-4">
             <h4 className="text-sm font-semibold">Transparência dos cards</h4>
             <p className="text-xs text-muted-foreground">Altera apenas o fundo dos cards, inclusive com gradiente. Textos e escudos permanecem nítidos.</p>
             <div>
@@ -289,7 +289,7 @@ function SkinEditor({
             {([{key:'surfaceOpacity',label:'Opacidade das superfícies',min:0.1,max:1,step:0.05,value:extras.surfaceOpacity ?? 1,unit:'%'},{key:'glassBlur',label:'Desfoque do vidro',min:0,max:40,step:1,value:extras.glassBlur ?? 0,unit:'px'},{key:'borderWidth',label:'Espessura das bordas',min:0,max:5,step:0.5,value:extras.borderWidth ?? 1,unit:'px'},{key:'relief',label:'Relevo 3D',min:0,max:12,step:1,value:extras.relief ?? 0,unit:'px'}] as const).map(control => <div key={control.key}><div className="flex justify-between text-xs mb-2"><span>{control.label}</span><span>{control.unit === '%' ? Math.round(control.value*100) : control.value}{control.unit}</span></div><Slider aria-label={control.label} value={[control.value]} min={control.min} max={control.max} step={control.step} onValueChange={([v]) => updateExtras(skin.id,{[control.key]:v})} /></div>)}
           </section>}
           {/* Tipografia */}
-          <section hidden={section !== "type"} className="rounded-lg border border-border bg-card/50 p-3 space-y-3">
+          <section hidden={section !== "type"} className="rounded-lg border border-border surface-card p-3 space-y-3">
             <h4 className="text-xs font-bold tracking-tight text-muted-foreground">Tipografia</h4>
             <Input aria-label="Buscar fonte" placeholder="Buscar na lista de Google Fonts…" value={fontSearch} onChange={e => setFontSearch(e.target.value)} />
             <div className="grid grid-cols-2 gap-3">{(['fontSans','fontHeading'] as const).map(key => <div key={key}><label className="text-xs text-muted-foreground">{key === 'fontSans' ? 'Fonte dos textos' : 'Fonte dos títulos'}</label><Select value={extras[key] || '__default'} onValueChange={v => updateExtras(skin.id, { [key]: v === '__default' ? undefined : v })}><SelectTrigger aria-label={key === 'fontSans' ? 'Fonte dos textos' : 'Fonte dos títulos'}><SelectValue /></SelectTrigger><SelectContent><SelectItem value="__default">Padrão do aplicativo</SelectItem>{[...new Set([...GOOGLE_FONTS,...(extras.uploadedFonts || []).map(f => f.name), ...(extras[key] ? [extras[key]] : [])])].filter(n => n.toLowerCase().includes(fontSearch.toLowerCase())).map(name => <SelectItem key={name} value={name}>{name}</SelectItem>)}</SelectContent></Select></div>)}</div>
@@ -413,7 +413,7 @@ function SkinEditor({
                       <span className="font-mono">
                         {f.name} <span className="text-muted-foreground">({f.format})</span>
                       </span>
-                      <button
+                      <Button variant="plain" size="plain"
                         type="button"
                         onClick={async () => {
                           await deleteFont(f.url);
@@ -425,7 +425,7 @@ function SkinEditor({
                         className="text-destructive hover:text-destructive/80"
                       >
                         <X className="w-3.5 h-3.5" />
-                      </button>
+                      </Button>
                     </div>
                   ))}
                 </div>
@@ -437,7 +437,7 @@ function SkinEditor({
           </section>
 
           {/* Plano de fundo */}
-          <section hidden={section !== "background"} className="rounded-lg border border-border bg-card/50 p-3 space-y-3">
+          <section hidden={section !== "background"} className="rounded-lg border border-border surface-card p-3 space-y-3">
             <h4 className="text-xs font-bold tracking-tight text-muted-foreground">Plano de fundo</h4>
             <div className="flex items-center gap-3">
               {bgPreview ? (
@@ -475,19 +475,19 @@ function SkinEditor({
                     <label className="text-xs text-muted-foreground block mb-1">Ajuste</label>
                     <div className="inline-flex rounded-md border border-border overflow-hidden">
                       {(["cover", "contain", "auto"] as const).map((s) => (
-                        <button
+                        <Button variant="plain" size="plain"
                           key={s}
                           type="button"
                           onClick={() => updateExtras(skin.id, { backgroundSize: s })}
                           className={cn(
                             "px-2.5 py-1 text-[11px] transition-colors",
                             (extras.backgroundSize || "cover") === s
-                              ? "bg-primary text-primary-foreground"
-                              : "bg-card text-muted-foreground hover:text-foreground",
+                              ? "skin-action surface-primary text-primary-foreground"
+                              : "surface-card text-muted-foreground hover:text-foreground",
                           )}
                         >
                           {{ cover: "Preencher", contain: "Ajustar", auto: "Original" }[s]}
-                        </button>
+                        </Button>
                       ))}
                     </div>
                   </div>
@@ -533,7 +533,7 @@ function SkinEditor({
           </section>
 
           {/* Gradientes */}
-          <section hidden={section !== "gradients"} className="rounded-lg border border-border bg-card/50 p-3 space-y-2">
+          <section hidden={section !== "gradients"} className="rounded-lg border border-border surface-card p-3 space-y-2">
             <h4 className="text-xs font-bold tracking-tight text-muted-foreground">Gradientes</h4>
             <p className="text-[11px] text-muted-foreground">
               Aplique gradientes coloridos a elementos específicos da interface.
@@ -556,18 +556,18 @@ function SkinEditor({
                       />
                       <span className="text-xs font-medium">{g.label}</span>
                     </div>
-                    <button
+                    <Button variant="plain" size="plain"
                       type="button"
                       onClick={() => setGradient(skin.id, g.key, enabled ? null : { ...current, enabled: true })}
                       className={cn(
                         "text-[11px] px-2 py-0.5 rounded border transition-colors",
                         enabled
-                          ? "bg-primary text-primary-foreground border-primary"
-                          : "bg-card text-muted-foreground border-border hover:text-foreground",
+                          ? "skin-action surface-primary text-primary-foreground border-primary"
+                          : "surface-card text-muted-foreground border-border hover:text-foreground",
                       )}
                     >
                       {enabled ? "Ativo" : "Desligado"}
-                    </button>
+                    </Button>
                   </div>
                   {enabled && (
                     <div className="mt-2 grid grid-cols-[auto_auto_1fr] gap-2 items-center">
@@ -608,7 +608,7 @@ function SkinEditor({
           </section>
 
           {/* Sombras */}
-          <section hidden={section !== "effects"} className="rounded-lg border border-border bg-card/50 p-3 space-y-3">
+          <section hidden={section !== "effects"} className="rounded-lg border border-border surface-card p-3 space-y-3">
             <h4 className="text-xs font-bold tracking-tight text-muted-foreground">Sombras</h4>
             <div>
               <div className="flex items-center justify-between mb-1.5">
@@ -666,11 +666,11 @@ export default function SkinSelector() {
             <div
               key={skin.id}
               className={cn(
-                "group relative rounded-xl border bg-card text-card-foreground p-3 transition-colors duration-300",
+                "group relative rounded-xl border surface-card text-card-foreground p-3 transition-colors duration-300",
                 isActive ? "border-primary ring-2 ring-primary/40" : "border-border hover:border-primary/50",
               )}
             >
-              <button
+              <Button variant="plain" size="plain"
                 type="button"
                 onClick={() => setActiveSkin(skin.id)}
                 className="w-full text-left"
@@ -685,12 +685,12 @@ export default function SkinSelector() {
                     </p>
                   </div>
                   {isActive && (
-                    <span className="shrink-0 h-5 w-5 rounded-full bg-primary text-primary-foreground flex items-center justify-center">
+                    <span className="shrink-0 h-5 w-5 rounded-full surface-primary text-primary-foreground flex items-center justify-center">
                       <Check className="w-3 h-3" />
                     </span>
                   )}
                 </div>
-              </button>
+              </Button>
 
               <div className="mt-3 pt-3 border-t border-border flex items-center gap-1">
                 {!skin.builtin && (
@@ -745,7 +745,7 @@ export default function SkinSelector() {
           );
         })}
 
-        <button
+        <Button variant="plain" size="plain"
           type="button"
           onClick={() => {
             const created = createCustomSkin({
@@ -761,7 +761,7 @@ export default function SkinSelector() {
           <Plus className="w-5 h-5" />
           <span className="text-xs font-medium">Criar skin</span>
 
-        </button>
+        </Button>
       </div>
 
       {editing && <SkinEditor skin={editing} open={!!editingId} onOpenChange={(o) => !o && setEditingId(null)} />}

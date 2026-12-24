@@ -1,3 +1,6 @@
+import { Input } from "@/components/ui/input";
+import { PageHeader } from "@/components/PageHeader";
+import { PageContainer } from "@/components/PageContainer";
 import { motion } from "framer-motion";
 import { Settings as SettingsIcon, Moon, Sun, LogOut, User, Database, Palette } from "lucide-react";
 import { useTheme } from "@/hooks/useTheme";
@@ -101,21 +104,21 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="p-6 lg:p-10 max-w-3xl">
+    <PageContainer width="estreita" className="">
       <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
         <div className="flex items-center gap-3 mb-8">
           <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
             <SettingsIcon className="w-5 h-5" />
           </div>
           <div>
-            <h1 className="text-2xl font-display font-bold tracking-tight text-foreground">Configurações</h1>
-            <p className="text-sm text-muted-foreground">Personalize sua experiência no app</p>
+            <PageHeader title={<>Configurações</>} description={<>Personalize sua experiência no app</>} />
+            
           </div>
         </div>
 
         <div className="space-y-6">
           {/* Conta */}
-          <section className="rounded-xl border border-border bg-card p-5">
+          <section className="rounded-xl border border-border surface-card p-5">
             <div className="flex items-center gap-2 mb-4">
               <User className="w-4 h-4 text-muted-foreground" />
               <h2 className="text-sm font-bold text-foreground uppercase tracking-wider">Conta</h2>
@@ -135,7 +138,7 @@ export default function SettingsPage() {
           </section>
 
           {/* Aparência */}
-          <section className="rounded-xl border border-border bg-card p-5">
+          <section className="rounded-xl border border-border surface-card p-5">
             <div className="flex items-center gap-2 mb-4">
               <Palette className="w-4 h-4 text-muted-foreground" />
               <h2 className="text-sm font-bold text-foreground uppercase tracking-wider">Aparência</h2>
@@ -253,7 +256,7 @@ export default function SettingsPage() {
           </section>
 
           {/* Dados */}
-          <section className="rounded-xl border border-border bg-card p-5">
+          <section className="rounded-xl border border-border surface-card p-5">
             <div className="flex items-center gap-2 mb-4">
               <Database className="w-4 h-4 text-muted-foreground" />
               <h2 className="text-sm font-bold text-foreground uppercase tracking-wider">Dados</h2>
@@ -292,7 +295,7 @@ export default function SettingsPage() {
           </section>
 
           {/* Zona de risco */}
-          <section className="rounded-xl border border-destructive/40 bg-card p-5">
+          <section className="rounded-xl border border-destructive/40 surface-card p-5">
             <div className="flex items-center gap-2 mb-4">
               <Trash2 className="w-4 h-4 text-destructive" />
               <h2 className="text-sm font-bold text-destructive uppercase tracking-wider">Zona de risco</h2>
@@ -310,7 +313,7 @@ export default function SettingsPage() {
                 <p className="text-xs text-muted-foreground">
                   Digite <span className="font-bold text-foreground">APAGAR</span> para liberar o botão.
                 </p>
-                <input
+                <Input
                   value={wipeWord}
                   onChange={(e) => setWipeWord(e.target.value)}
                   placeholder="APAGAR"
@@ -342,6 +345,6 @@ export default function SettingsPage() {
           </section>
         </div>
       </motion.div>
-    </div>
+    </PageContainer>
   );
 }

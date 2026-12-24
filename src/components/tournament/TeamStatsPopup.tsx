@@ -190,7 +190,7 @@ export default function TeamStatsPopup({
     { id: "individual" as const, label: "Estatísticas Individuais", icon: User },
   ];
 
-  const StatBar = ({ value, max, color = "bg-primary" }: { value: number; max: number; color?: string }) => {
+  const StatBar = ({ value, max, color = "surface-primary" }: { value: number; max: number; color?: string }) => {
     const pct = max > 0 ? Math.min((value / max) * 100, 100) : 0;
     return (
       <div className="h-1.5 rounded-full bg-muted overflow-hidden">
@@ -202,12 +202,12 @@ export default function TeamStatsPopup({
   const renderMatchResult = (m: Match) => {
     const opp = getOpponent(m);
     const result = getResult(m);
-    const resultColor = result === "W" ? "bg-emerald-500" : result === "D" ? "bg-amber-500" : "bg-destructive";
+    const resultColor = result === "W" ? "bg-result-win" : result === "D" ? "bg-result-draw" : "bg-result-loss";
     const resultLabel = result === "W" ? "V" : result === "D" ? "E" : "D";
     return (
-      <div key={m.id} className="flex items-center gap-2 py-1.5 px-2 rounded-lg bg-muted/30">
+      <div key={m.id} className="flex items-center gap-2 py-1.5 px-2 rounded-lg surface-item">
         <div
-          className={`w-5 h-5 rounded ${resultColor} text-white text-[10px] font-bold flex items-center justify-center shrink-0`}
+          className={`w-5 h-5 rounded ${resultColor} text-status-foreground text-[10px] font-bold flex items-center justify-center shrink-0`}
         >
           {resultLabel}
         </div>
@@ -228,7 +228,7 @@ export default function TeamStatsPopup({
   return (
     <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
       <DialogContent
-        className={`p-0 gap-0 overflow-hidden rounded-2xl border-0 shadow-2xl ${
+        className={`p-0 gap-0 overflow-hidden rounded-2xl   ${
           activeTab === "individual" ? "max-w-4xl" : "max-w-md"
         }`}
       >
@@ -269,8 +269,8 @@ export default function TeamStatsPopup({
               {recentForm.map((r, i) => (
                 <div
                   key={i}
-                  className={`w-5 h-5 rounded-md text-[10px] font-bold flex items-center justify-center text-white ${
-                    r === "W" ? "bg-emerald-500" : r === "D" ? "bg-amber-500" : "bg-destructive"
+                  className={`w-5 h-5 rounded-md text-[10px] font-bold flex items-center justify-center text-status-foreground ${
+                    r === "W" ? "bg-result-win" : r === "D" ? "bg-result-draw" : "bg-result-loss"
                   }`}
                 >
                   {r === "W" ? "V" : r === "D" ? "E" : "D"}
@@ -283,7 +283,7 @@ export default function TeamStatsPopup({
         {/* Tabs */}
         <div className="flex border-b border-border">
           {tabs.map((tab) => (
-            <button
+            <Button variant="plain" size="plain"
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 text-[11px] font-medium transition-colors relative whitespace-nowrap ${
@@ -293,9 +293,9 @@ export default function TeamStatsPopup({
               <tab.icon className="w-3.5 h-3.5" />
               {tab.label}
               {activeTab === tab.id && (
-                <div className="absolute bottom-0 left-1/4 right-1/4 h-0.5 bg-primary rounded-full" />
+                <div className="absolute bottom-0 left-1/4 right-1/4 h-0.5 surface-primary rounded-full" />
               )}
-            </button>
+            </Button>
           ))}
         </div>
 
@@ -307,22 +307,22 @@ export default function TeamStatsPopup({
               {/* Key stats grid */}
               <div className="grid grid-cols-4 gap-1.5">
                 {[
-                  { label: "V", value: standing.wins, color: "text-emerald-500" },
-                  { label: "E", value: standing.draws, color: "text-amber-500" },
+                  { label: "V", value: standing.wins, color: "text-success" },
+                  { label: "E", value: standing.draws, color: "text-warning" },
                   { label: "D", value: standing.losses, color: "text-destructive" },
                   {
                     label: "SG",
                     value: standing.goalDifference,
                     color:
                       standing.goalDifference > 0
-                        ? "text-emerald-500"
+                        ? "text-success"
                         : standing.goalDifference < 0
                           ? "text-destructive"
                           : "text-muted-foreground",
                     prefix: standing.goalDifference > 0 ? "+" : "",
                   },
                 ].map((s) => (
-                  <div key={s.label} className="text-center py-2.5 rounded-xl bg-muted/30">
+                  <div key={s.label} className="text-center py-2.5 rounded-xl surface-item">
                     <p className={`text-lg font-bold ${s.color}`}>
                       {(s as any).prefix || ""}
                       {s.value}
@@ -348,29 +348,29 @@ export default function TeamStatsPopup({
                     <span className="text-muted-foreground flex items-center gap-1">
                       <Award className="w-3 h-3" /> Vitórias
                     </span>
-                    <span className="font-bold text-emerald-500">{winRate.toFixed(0)}%</span>
+                    <span className="font-bold text-success">{winRate.toFixed(0)}%</span>
                   </div>
-                  <StatBar value={winRate} max={100} color="bg-emerald-500" />
+                  <StatBar value={winRate} max={100} color="bg-success" />
                 </div>
               </div>
 
               {/* Goals */}
               <div className="flex gap-1.5">
-                <div className="flex-1 text-center py-2 rounded-xl bg-muted/30">
+                <div className="flex-1 text-center py-2 rounded-xl surface-item">
                   <div className="flex items-center justify-center gap-1">
-                    <Target className="w-3 h-3 text-emerald-500" />
+                    <Target className="w-3 h-3 text-success" />
                     <span className="text-sm font-bold text-foreground">{standing.goalsFor}</span>
                   </div>
                   <p className="text-[9px] text-muted-foreground uppercase mt-0.5">Gols Pró</p>
                 </div>
-                <div className="flex-1 text-center py-2 rounded-xl bg-muted/30">
+                <div className="flex-1 text-center py-2 rounded-xl surface-item">
                   <div className="flex items-center justify-center gap-1">
                     <Target className="w-3 h-3 text-destructive" />
                     <span className="text-sm font-bold text-foreground">{standing.goalsAgainst}</span>
                   </div>
                   <p className="text-[9px] text-muted-foreground uppercase mt-0.5">Gols Contra</p>
                 </div>
-                <div className="flex-1 text-center py-2 rounded-xl bg-muted/30">
+                <div className="flex-1 text-center py-2 rounded-xl surface-item">
                   <span className="text-sm font-bold text-foreground">
                     {standing.played > 0 ? (standing.goalsFor / standing.played).toFixed(1) : "0.0"}
                   </span>
@@ -381,8 +381,8 @@ export default function TeamStatsPopup({
               {/* Match history by category */}
               <div className="space-y-1.5">
                 {[
-                  { label: "Vitórias", list: wins, icon: TrendingUp, color: "text-emerald-500" },
-                  { label: "Empates", list: draws, icon: Minus, color: "text-amber-500" },
+                  { label: "Vitórias", list: wins, icon: TrendingUp, color: "text-success" },
+                  { label: "Empates", list: draws, icon: Minus, color: "text-warning" },
                   { label: "Derrotas", list: losses, icon: TrendingDown, color: "text-destructive" },
                 ].map(({ label, list, icon: Icon, color }) => (
                   <details key={label} className="group">
@@ -414,13 +414,13 @@ export default function TeamStatsPopup({
                 <p className="text-xs text-muted-foreground mb-2">Selecione um adversário:</p>
                 <div className="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto">
                   {opponents.map((opp) => (
-                    <button
+                    <Button variant="plain" size="plain"
                       key={opp.id}
                       onClick={() => setH2hTeamId(opp.id)}
                       className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-xs border transition-all ${
                         h2hTeamId === opp.id
                           ? "border-primary bg-primary/10 text-primary shadow-sm"
-                          : "border-border bg-muted/20 text-foreground hover:border-primary/40"
+                          : "border-border surface-item text-foreground hover:border-primary/40"
                       }`}
                     >
                       <div className="w-4 h-4 shrink-0 flex items-center justify-center">
@@ -431,7 +431,7 @@ export default function TeamStatsPopup({
                         )}
                       </div>
                       {opp.shortName || opp.name}
-                    </button>
+                    </Button>
                   ))}
                 </div>
               </div>
@@ -441,7 +441,7 @@ export default function TeamStatsPopup({
                   {/* VS header */}
                   <div className="flex items-center justify-center gap-5 py-3">
                     <div className="flex flex-col items-center gap-1">
-                      <div className="w-10 h-10 rounded-xl bg-muted/30 flex items-center justify-center">
+                      <div className="w-10 h-10 rounded-xl surface-item flex items-center justify-center">
                         {team.logo ? (
                           <img src={team.logo} alt="" className="w-8 h-8 object-contain" />
                         ) : (
@@ -453,14 +453,14 @@ export default function TeamStatsPopup({
                       </span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="text-2xl font-bold text-emerald-500">{h2hData.wins}</span>
+                      <span className="text-2xl font-bold text-success">{h2hData.wins}</span>
                       <span className="text-lg text-muted-foreground">-</span>
-                      <span className="text-sm font-bold text-amber-500">{h2hData.draws}</span>
+                      <span className="text-sm font-bold text-warning">{h2hData.draws}</span>
                       <span className="text-lg text-muted-foreground">-</span>
                       <span className="text-2xl font-bold text-destructive">{h2hData.losses}</span>
                     </div>
                     <div className="flex flex-col items-center gap-1">
-                      <div className="w-10 h-10 rounded-xl bg-muted/30 flex items-center justify-center">
+                      <div className="w-10 h-10 rounded-xl surface-item flex items-center justify-center">
                         {h2hTeam.logo ? (
                           <img src={h2hTeam.logo} alt="" className="w-8 h-8 object-contain" />
                         ) : (
@@ -475,15 +475,15 @@ export default function TeamStatsPopup({
 
                   {/* H2H Stats */}
                   <div className="flex gap-1.5">
-                    <div className="flex-1 text-center py-2 rounded-xl bg-muted/30">
+                    <div className="flex-1 text-center py-2 rounded-xl surface-item">
                       <p className="text-sm font-bold text-foreground">{h2hData.goalsFor}</p>
                       <p className="text-[9px] text-muted-foreground uppercase">Gols</p>
                     </div>
-                    <div className="flex-1 text-center py-2 rounded-xl bg-muted/30">
+                    <div className="flex-1 text-center py-2 rounded-xl surface-item">
                       <p className="text-sm font-bold text-foreground">{h2hData.goalsAgainst}</p>
                       <p className="text-[9px] text-muted-foreground uppercase">Sofridos</p>
                     </div>
-                    <div className="flex-1 text-center py-2 rounded-xl bg-muted/30">
+                    <div className="flex-1 text-center py-2 rounded-xl surface-item">
                       <p className="text-sm font-bold text-foreground">{h2hData.matches.length}</p>
                       <p className="text-[9px] text-muted-foreground uppercase">Jogos</p>
                     </div>
@@ -511,13 +511,13 @@ export default function TeamStatsPopup({
                     .map((t) => {
                       const isSelected = compareTeamIds.includes(t.id);
                       return (
-                        <button
+                        <Button variant="plain" size="plain"
                           key={t.id}
                           onClick={() => toggleCompareTeam(t.id)}
                           className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-xs border transition-all ${
                             isSelected
                               ? "border-primary bg-primary/10 text-primary shadow-sm"
-                              : "border-border bg-muted/20 text-foreground hover:border-primary/40"
+                              : "border-border surface-item text-foreground hover:border-primary/40"
                           }`}
                         >
                           <div className="w-4 h-4 shrink-0 flex items-center justify-center">
@@ -528,7 +528,7 @@ export default function TeamStatsPopup({
                             )}
                           </div>
                           {t.shortName || t.name}
-                        </button>
+                        </Button>
                       );
                     })}
                 </div>
@@ -538,7 +538,7 @@ export default function TeamStatsPopup({
                 <div className="overflow-x-auto rounded-xl border border-border">
                   <table className="w-full text-xs">
                     <thead>
-                      <tr className="bg-muted/30 text-muted-foreground">
+                      <tr className="surface-item text-muted-foreground">
                         <th className="text-left py-2 px-2.5 font-medium">Time</th>
                         <th className="text-center py-2 px-1 font-medium">P</th>
                         <th className="text-center py-2 px-1 font-medium">J</th>
@@ -574,8 +574,8 @@ export default function TeamStatsPopup({
                             </td>
                             <td className="text-center py-2 px-1 font-bold text-foreground">{cs.points}</td>
                             <td className="text-center py-2 px-1 text-muted-foreground">{cs.played}</td>
-                            <td className="text-center py-2 px-1 text-emerald-500 font-medium">{cs.wins}</td>
-                            <td className="text-center py-2 px-1 text-amber-500 font-medium">{cs.draws}</td>
+                            <td className="text-center py-2 px-1 text-success font-medium">{cs.wins}</td>
+                            <td className="text-center py-2 px-1 text-warning font-medium">{cs.draws}</td>
                             <td className="text-center py-2 px-1 text-destructive font-medium">{cs.losses}</td>
                             <td className="text-center py-2 px-1 text-muted-foreground">{cs.goalsFor}</td>
                             <td className="text-center py-2 px-1 text-muted-foreground">{cs.goalsAgainst}</td>
@@ -841,7 +841,7 @@ function IndividualStatsTab({
       <div className="overflow-x-auto rounded-xl border border-border">
         <table className="w-full text-xs">
           <thead>
-            <tr className="bg-muted/30 text-muted-foreground">
+            <tr className="surface-item text-muted-foreground">
               <SortHeader k="name" label="Jogador" className="text-left" />
               <th className="py-2 px-2 font-medium text-left">Posição</th>
               <SortHeader k="matches" label="J" className="text-center w-12" />
@@ -883,7 +883,7 @@ function IndividualStatsTab({
                   {assists}
                 </td>
                 <td
-                  className={`py-2 px-2 text-center ${yellows > 0 ? "text-amber-500 font-medium" : "text-muted-foreground"}`}
+                  className={`py-2 px-2 text-center ${yellows > 0 ? "text-warning font-medium" : "text-muted-foreground"}`}
                 >
                   {yellows}
                 </td>
@@ -896,18 +896,18 @@ function IndividualStatsTab({
                   <span
                     className={`px-2 py-0.5 rounded border-2 font-bold ${
                       rating == null
-                        ? "text-[#A4A9B3] border-[#A4A9B3] bg-transparent"
+                        ? "text-rating-none border-rating-none bg-transparent"
                         : rating >= 9.0
-                          ? "text-[#374DF5] border-[#374DF5] bg-transparent"
+                          ? "text-rating-excellent border-rating-excellent bg-transparent"
                           : rating >= 8.0
-                            ? "text-[#00ADC4] border-[#00ADC4] bg-transparent"
+                            ? "text-rating-great border-rating-great bg-transparent"
                             : rating >= 7.0
-                              ? "text-[#00C424] border-[#00C424] bg-transparent"
+                              ? "text-rating-good border-rating-good bg-transparent"
                               : rating >= 6.5
-                                ? "text-[#D9AF00] border-[#D9AF00] bg-transparent"
+                                ? "text-rating-average border-rating-average bg-transparent"
                                 : rating >= 6.0
-                                  ? "text-[#ED7E07] border-[#ED7E07] bg-transparent"
-                                  : "text-[#DC0C00] border-[#DC0C00] bg-transparent"
+                                  ? "text-rating-low border-rating-low bg-transparent"
+                                  : "text-rating-poor border-rating-poor bg-transparent"
                     }`}
                   >
                     {formatAverageRating(rating)}

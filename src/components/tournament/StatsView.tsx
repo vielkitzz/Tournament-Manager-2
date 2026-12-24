@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useState, useRef } from "react";
 import { Match, Team, Tournament, Player, MatchEvent } from "@/types/tournament";
 import { Shield, Swords, ShieldCheck, TrendingUp, ChevronDown, ChevronUp, Award, Handshake, Star } from "lucide-react";
@@ -326,8 +327,8 @@ function StatCard({ icon: Icon, title, items, valueAccessor }: StatCardProps) {
   const canExpand = items.length > INITIAL_COUNT;
 
   return (
-    <div className="rounded-xl border border-border bg-card/70 overflow-hidden">
-      <div className="flex items-center gap-2 px-3 py-2 bg-secondary/70 border-b border-border">
+    <div className="rounded-xl border border-border surface-card overflow-hidden">
+      <div className="flex items-center gap-2 px-3 py-2 surface-item border-b border-border">
         <Icon className="w-3.5 h-3.5 text-primary" />
         <h3 className="text-xs font-bold text-foreground">{title}</h3>
       </div>
@@ -337,7 +338,7 @@ function StatCard({ icon: Icon, title, items, valueAccessor }: StatCardProps) {
         ))}
       </div>
       {canExpand && (
-        <button
+        <Button variant="plain" size="plain"
           onClick={() => setExpanded(!expanded)}
           className="w-full flex items-center justify-center gap-1 py-1.5 text-[11px] font-medium text-primary hover:bg-secondary transition-colors border-t border-border/30"
         >
@@ -350,7 +351,7 @@ function StatCard({ icon: Icon, title, items, valueAccessor }: StatCardProps) {
               Ver mais <ChevronDown className="w-3 h-3" />
             </>
           )}
-        </button>
+        </Button>
       )}
     </div>
   );
@@ -371,8 +372,8 @@ function PlayerStatCard({ icon: Icon, title, items, valueAccessor }: PlayerStatC
   if (items.length === 0) return null;
 
   return (
-    <div className="rounded-xl border border-border bg-card/70 overflow-hidden">
-      <div className="flex items-center gap-2 px-3 py-2 bg-secondary/70 border-b border-border">
+    <div className="rounded-xl border border-border surface-card overflow-hidden">
+      <div className="flex items-center gap-2 px-3 py-2 surface-item border-b border-border">
         <Icon className="w-3.5 h-3.5 text-primary" />
         <h3 className="text-xs font-bold text-foreground">{title}</h3>
       </div>
@@ -382,7 +383,7 @@ function PlayerStatCard({ icon: Icon, title, items, valueAccessor }: PlayerStatC
         ))}
       </div>
       {canExpand && (
-        <button
+        <Button variant="plain" size="plain"
           onClick={() => setExpanded(!expanded)}
           className="w-full flex items-center justify-center gap-1 py-1.5 text-[11px] font-medium text-primary hover:bg-secondary transition-colors border-t border-border/30"
         >
@@ -395,7 +396,7 @@ function PlayerStatCard({ icon: Icon, title, items, valueAccessor }: PlayerStatC
               Ver mais <ChevronDown className="w-3 h-3" />
             </>
           )}
-        </button>
+        </Button>
       )}
     </div>
   );

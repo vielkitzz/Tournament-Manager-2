@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { Camera } from "lucide-react";
 import { RefObject, useCallback, useState } from "react";
 import { captureScreenshotDataUrl } from "@/lib/screenshotUtils";
@@ -73,7 +74,7 @@ export default function ScreenshotButton({
 
   return (
     <>
-      <button
+      <Button variant="plain" size="plain"
         onClick={handleCapture}
         title="Capturar imagem"
         data-screenshot-ignore="true"
@@ -85,7 +86,7 @@ export default function ScreenshotButton({
         )}
       >
         <Camera className={discrete ? "w-3.5 h-3.5" : "w-4 h-4"} />
-      </button>
+      </Button>
       <ScreenshotPreviewDialog
         open={open}
         onOpenChange={setOpen}

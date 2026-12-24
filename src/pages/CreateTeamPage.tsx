@@ -1,3 +1,5 @@
+import { PageHeader } from "@/components/PageHeader";
+import { PageContainer } from "@/components/PageContainer";
 import { useState, useEffect, useCallback } from "react";
 import { motion, Reorder } from "framer-motion";
 import { ArrowLeft, Loader2, Trash2, Plus, GripVertical } from "lucide-react";
@@ -234,7 +236,7 @@ export default function CreateTeamPage() {
 
   if (editId && loading) {
     return (
-      <div className="p-6 lg:p-8 max-w-lg space-y-6">
+      <PageContainer width="estreita" className="space-y-6">
         <div className="h-4 w-20 bg-muted animate-pulse rounded" />
         <div className="h-8 w-48 bg-muted animate-pulse rounded" />
         <div className="space-y-4">
@@ -242,27 +244,27 @@ export default function CreateTeamPage() {
             <div key={i} className="h-10 bg-muted animate-pulse rounded" />
           ))}
         </div>
-      </div>
+      </PageContainer>
     );
   }
 
   const displayLogo = previewUrl;
 
   return (
-    <div className="p-6 lg:p-10 max-w-lg">
-      <button
+    <PageContainer width="estreita" className="">
+      <Button variant="plain" size="plain"
         onClick={() => navigate("/teams")}
         className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-6"
       >
         <ArrowLeft className="w-4 h-4" />
         <span className="text-sm">Voltar</span>
-      </button>
+      </Button>
 
       <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-        <h2 className="text-2xl font-display font-bold text-foreground">{editId ? "Editar Time" : "Criar Time"}</h2>
-        <p className="text-sm text-muted-foreground mt-1 mb-6">
+        <PageHeader className="mb-6" title={<>{editId ? "Editar Time" : "Criar Time"}</>} description={<>
           {editId ? "Atualize as informações do time" : "Preencha as informações do time"}
-        </p>
+        </>} />
+        
 
         <form onSubmit={handleSubmit} className="space-y-5">
           {/* Logo Upload */}
@@ -291,7 +293,7 @@ export default function CreateTeamPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Ex: Futbol Club Barcelona"
-              className="bg-secondary border-border"
+              className="surface-item border-border"
               required
             />
           </div>
@@ -304,7 +306,7 @@ export default function CreateTeamPage() {
                 value={shortName}
                 onChange={(e) => setShortName(e.target.value)}
                 placeholder="Ex: Barcelona"
-                className="bg-secondary border-border"
+                className="surface-item border-border"
               />
             </div>
             <div className="space-y-2">
@@ -314,7 +316,7 @@ export default function CreateTeamPage() {
                 onChange={(e) => setAbbreviation(e.target.value.toUpperCase().slice(0, 4))}
                 placeholder="BAR"
                 maxLength={4}
-                className="bg-secondary border-border uppercase"
+                className="surface-item border-border uppercase"
               />
             </div>
           </div>
@@ -327,7 +329,7 @@ export default function CreateTeamPage() {
               value={foundingYear}
               onChange={(e) => setFoundingYear(e.target.value)}
               placeholder="Ex: 1899"
-              className="bg-secondary border-border"
+              className="surface-item border-border"
               min={1800}
               max={2100}
             />
@@ -372,27 +374,27 @@ export default function CreateTeamPage() {
                       setColorItems(next);
                     }}
                     placeholder="#000000"
-                    className="bg-secondary border-border w-24 text-xs font-mono"
+                    className="surface-item border-border w-24 text-xs font-mono"
                   />
                   {colorItems.length > 1 && (
-                    <button
+                    <Button variant="plain" size="plain"
                       type="button"
                       onClick={() => setColorItems(colorItems.filter((_, j) => j !== i))}
                       className="p-1 text-muted-foreground hover:text-destructive transition-colors"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
-                    </button>
+                    </Button>
                   )}
                 </Reorder.Item>
               ))}
               {colorItems.length < 5 && (
-                <button
+                <Button variant="plain" size="plain"
                   type="button"
                   onClick={() => setColorItems([...colorItems, { id: crypto.randomUUID(), value: "#888888" }])}
                   className="w-10 h-10 rounded-lg border-2 border-dashed border-border flex items-center justify-center text-muted-foreground hover:border-primary hover:text-primary transition-colors"
                 >
                   <Plus className="w-4 h-4" />
-                </button>
+                </Button>
               )}
             </Reorder.Group>
           </div>
@@ -409,14 +411,14 @@ export default function CreateTeamPage() {
               step="0.01"
               min="0.01"
               max="9.99"
-              className="bg-secondary border-border w-32 font-mono"
+              className="surface-item border-border w-32 font-mono"
             />
           </div>
 
           <Button
             type="submit"
             disabled={uploading}
-            className="w-full font-display font-semibold text-base h-12 bg-primary text-primary-foreground hover:bg-primary/90 shadow-glow transition-all"
+            className="w-full font-display font-semibold text-base h-12 skin-action surface-primary text-primary-foreground hover:bg-primary/90 shadow-glow transition-all"
           >
             {uploading ? (
               <span className="flex items-center gap-2">
@@ -438,6 +440,6 @@ export default function CreateTeamPage() {
           </div>
         )}
       </motion.div>
-    </div>
+    </PageContainer>
   );
 }
